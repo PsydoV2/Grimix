@@ -1,0 +1,44 @@
+{
+  "name": "@grimix/widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "<grimix-captcha>: a playful on-device AI captcha web component (make a face or a gesture).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/grimix-captcha.js",
+  "module": "./dist/grimix-captcha.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/grimix-captcha.js"
+    },
+    "./iife": "./dist/grimix-captcha.iife.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/grimix-captcha.js",
+    "./dist/grimix-captcha.iife.js",
+    "./src/index.ts"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --config vite.iife.config.ts && tsc -p tsconfig.build.json && node scripts/check-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "assets": "node ../vision/scripts/fetch-assets.mjs examples/public",
+    "dev": "node ../vision/scripts/fetch-assets.mjs examples/public && vite --config examples/vite.config.ts"
+  },
+  "dependencies": {
+    "@grimix/shared": "workspace:*",
+    "@grimix/vision": "workspace:*"
+  },
+  "devDependencies": {
+    "@grimix/server": "workspace:*",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "happy-dom": "^21.0.4",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.4"
+  }
+}
