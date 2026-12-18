@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "model": "hand",
+  "createdAt": "2026-12-18T00:00:00.000Z",
+  "note": "Synthetic recording-style fixture: thumbs up ~1.4 s with an 80 ms flicker to None, then victory only 0.6 s (too short), then hand gone",
+  "frames": [
+    {
+      "t": 0,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 40,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 80,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 120,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 160,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 200,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 240,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 280,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 320,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 360,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 400,
+      "present": true,
+      "gestures": {
+        "None": 0.1345,
+        "Thumb_Up": 0.8355,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 440,
+      "present": true,
+      "gestures": {
+        "None": 0.179,
+        "Thumb_Up": 0.791,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 480,
+      "present": true,
+      "gestures": {
+        "None": 0.2347,
+        "Thumb_Up": 0.7353,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 520,
+      "present": true,
+      "gestures": {
+        "None": 0.2083,
+        "Thumb_Up": 0.7617,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 560,
+      "present": true,
+      "gestures": {
+        "None": 0.1324,
+        "Thumb_Up": 0.8376,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 600,
+      "present": true,
+      "gestures": {
+        "None": 0.2242,
+        "Thumb_Up": 0.7458,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 640,
+      "present": true,
+      "gestures": {
+        "None": 0.1894,
+        "Thumb_Up": 0.7806,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 680,
+      "present": true,
+      "gestures": {
+        "None": 0.1091,
+        "Thumb_Up": 0.8609,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 720,
+      "present": true,
+      "gestures": {
+        "None": 0.2095,
+        "Thumb_Up": 0.7605,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 760,
+      "present": true,
+      "gestures": {
+        "None": 0.1872,
+        "Thumb_Up": 0.7828,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 800,
+      "present": true,
+      "gestures": {
+        "None": 0.152,
+        "Thumb_Up": 0.818,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 840,
+      "present": true,
+      "gestures": {
+        "None": 0.1713,
+        "Thumb_Up": 0.7987,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 880,
+      "present": true,
+      "gestures": {
+        "None": 0.1418,
+        "Thumb_Up": 0.8282,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 920,
+      "present": true,
+      "gestures": {
+        "None": 0.1848,
+        "Thumb_Up": 0.7852,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 960,
+      "present": true,
+      "gestures": {
+        "None": 0.2532,
+        "Thumb_Up": 0.7168,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1000,
+      "present": true,
+      "gestures": {
+        "None": 0.55,
+        "Thumb_Up": 0.42,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1040,
+      "present": true,
+      "gestures": {
+        "None": 0.55,
+        "Thumb_Up": 0.42,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1080,
+      "present": true,
+      "gestures": {
+        "None": 0.2616,
+        "Thumb_Up": 0.7084,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1120,
+      "present": true,
+      "gestures": {
+        "None": 0.1501,
+        "Thumb_Up": 0.8199,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1160,
+      "present": true,
+      "gestures": {
+        "None": 0.1971,
+        "Thumb_Up": 0.7729,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1200,
+      "present": true,
+      "gestures": {
+        "None": 0.127,
+        "Thumb_Up": 0.843,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1240,
+      "present": true,
+      "gestures": {
+        "None": 0.1551,
+        "Thumb_Up": 0.8149,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1280,
+      "present": true,
+      "gestures": {
+        "None": 0.2774,
+        "Thumb_Up": 0.6926,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1320,
+      "present": true,
+      "gestures": {
+        "None": 0.2166,
+        "Thumb_Up": 0.7534,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1360,
+      "present": true,
+      "gestures": {
+        "None": 0.2647,
+        "Thumb_Up": 0.7053,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1400,
+      "present": true,
+      "gestures": {
+        "None": 0.1818,
+        "Thumb_Up": 0.7882,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1440,
+      "present": true,
+      "gestures": {
+        "None": 0.1838,
+        "Thumb_Up": 0.7862,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1480,
+      "present": true,
+      "gestures": {
+        "None": 0.1117,
+        "Thumb_Up": 0.8583,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1520,
+      "present": true,
+      "gestures": {
+        "None": 0.1986,
+        "Thumb_Up": 0.7714,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1560,
+      "present": true,
+      "gestures": {
+        "None": 0.2371,
+        "Thumb_Up": 0.7329,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1600,
+      "present": true,
+      "gestures": {
+        "None": 0.1866,
+        "Thumb_Up": 0.7834,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1640,
+      "present": true,
+      "gestures": {
+        "None": 0.2864,
+        "Thumb_Up": 0.6836,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1680,
+      "present": true,
+      "gestures": {
+        "None": 0.1602,
+        "Thumb_Up": 0.8098,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1720,
+      "present": true,
+      "gestures": {
+        "None": 0.1316,
+        "Thumb_Up": 0.8384,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1760,
+      "present": true,
+      "gestures": {
+        "None": 0.243,
+        "Thumb_Up": 0.727,
+        "Victory": 0.03
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1800,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1840,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1880,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1920,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 1960,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2000,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2040,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2080,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2120,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2160,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2200,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2240,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2280,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2320,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2360,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2400,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2440,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2480,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2520,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2560,
+      "present": true,
+      "gestures": {
+        "None": 0.2,
+        "Thumb_Up": 0.1,
+        "Victory": 0.7
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2600,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2640,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2680,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2720,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2760,
+      "present": true,
+      "gestures": {
+        "None": 0.9,
+        "Thumb_Up": 0.05,
+        "Victory": 0.05
+      },
+      "handedness": "Right"
+    },
+    {
+      "t": 2800,
+      "present": false
+    },
+    {
+      "t": 2840,
+      "present": false
+    },
+    {
+      "t": 2880,
+      "present": false
+    },
+    {
+      "t": 2920,
+      "present": false
+    },
+    {
+      "t": 2960,
+      "present": false
+    },
+    {
+      "t": 3000,
+      "present": false
+    }
+  ]
+}

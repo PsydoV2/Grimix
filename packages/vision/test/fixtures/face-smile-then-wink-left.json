@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "model": "face",
+  "createdAt": "2026-12-18T00:00:00.000Z",
+  "note": "Synthetic recording-style fixture: neutral, smile ~1.5 s with noise, a 70 ms face loss and a dip, neutral, left wink ~1.3 s",
+  "frames": [
+    {
+      "t": 0,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0582,
+        "mouthSmileRight": 0.052,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1415,
+        "jawOpen": 0.035
+      }
+    },
+    {
+      "t": 33,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0753,
+        "mouthSmileRight": 0.0689,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1021,
+        "jawOpen": 0.0213
+      }
+    },
+    {
+      "t": 66,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0049,
+        "mouthSmileRight": 0.0226,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0787,
+        "jawOpen": 0.0424
+      }
+    },
+    {
+      "t": 99,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.071,
+        "mouthSmileRight": 0.0671,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0862,
+        "jawOpen": 0.0239
+      }
+    },
+    {
+      "t": 132,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0105,
+        "mouthSmileRight": 0.0899,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.135,
+        "jawOpen": 0.0385
+      }
+    },
+    {
+      "t": 165,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0451,
+        "mouthSmileRight": 0.0281,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1342,
+        "jawOpen": 0.0186
+      }
+    },
+    {
+      "t": 198,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0766,
+        "mouthSmileRight": 0.0963,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1305,
+        "jawOpen": 0.0204
+      }
+    },
+    {
+      "t": 231,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0337,
+        "mouthSmileRight": 0.065,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0556,
+        "jawOpen": 0.0242
+      }
+    },
+    {
+      "t": 264,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0505,
+        "mouthSmileRight": 0.0768,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0771,
+        "jawOpen": 0.0304
+      }
+    },
+    {
+      "t": 297,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0003,
+        "mouthSmileRight": 0.0577,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1055,
+        "jawOpen": 0.0338
+      }
+    },
+    {
+      "t": 330,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0702,
+        "mouthSmileRight": 0.0854,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1313,
+        "jawOpen": 0.0232
+      }
+    },
+    {
+      "t": 363,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0836,
+        "mouthSmileRight": 0.0428,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1418,
+        "jawOpen": 0.021
+      }
+    },
+    {
+      "t": 396,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0846,
+        "mouthSmileRight": 0.029,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0518,
+        "jawOpen": 0.0297
+      }
+    },
+    {
+      "t": 429,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0026,
+        "mouthSmileRight": 0.0154,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1437,
+        "jawOpen": 0.0235
+      }
+    },
+    {
+      "t": 462,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0325,
+        "mouthSmileRight": 0.0614,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1233,
+        "jawOpen": 0.0321
+      }
+    },
+    {
+      "t": 495,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0807,
+        "mouthSmileRight": 0.0608,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.112,
+        "jawOpen": 0.0197
+      }
+    },
+    {
+      "t": 528,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6849,
+        "mouthSmileRight": 0.7669,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1476,
+        "jawOpen": 0.0235
+      }
+    },
+    {
+      "t": 561,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7536,
+        "mouthSmileRight": 0.7736,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0572,
+        "jawOpen": 0.0181
+      }
+    },
+    {
+      "t": 594,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7003,
+        "mouthSmileRight": 0.719,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1494,
+        "jawOpen": 0.0281
+      }
+    },
+    {
+      "t": 627,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7235,
+        "mouthSmileRight": 0.7509,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0916,
+        "jawOpen": 0.0181
+      }
+    },
+    {
+      "t": 660,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7689,
+        "mouthSmileRight": 0.8087,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0671,
+        "jawOpen": 0.0346
+      }
+    },
+    {
+      "t": 693,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7794,
+        "mouthSmileRight": 0.7659,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0986,
+        "jawOpen": 0.0279
+      }
+    },
+    {
+      "t": 726,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6746,
+        "mouthSmileRight": 0.7064,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.104,
+        "jawOpen": 0.0247
+      }
+    },
+    {
+      "t": 759,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8312,
+        "mouthSmileRight": 0.8084,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0599,
+        "jawOpen": 0.0413
+      }
+    },
+    {
+      "t": 792,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.768,
+        "mouthSmileRight": 0.721,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0596,
+        "jawOpen": 0.0383
+      }
+    },
+    {
+      "t": 825,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7635,
+        "mouthSmileRight": 0.795,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1144,
+        "jawOpen": 0.0392
+      }
+    },
+    {
+      "t": 858,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6965,
+        "mouthSmileRight": 0.7294,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0568,
+        "jawOpen": 0.0401
+      }
+    },
+    {
+      "t": 891,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7551,
+        "mouthSmileRight": 0.7351,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0568,
+        "jawOpen": 0.0198
+      }
+    },
+    {
+      "t": 924,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7487,
+        "mouthSmileRight": 0.7989,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.053,
+        "jawOpen": 0.0412
+      }
+    },
+    {
+      "t": 957,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8045,
+        "mouthSmileRight": 0.8057,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1024,
+        "jawOpen": 0.029
+      }
+    },
+    {
+      "t": 990,
+      "present": false
+    },
+    {
+      "t": 1023,
+      "present": false
+    },
+    {
+      "t": 1056,
+      "present": false
+    },
+    {
+      "t": 1089,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6925,
+        "mouthSmileRight": 0.7584,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1134,
+        "jawOpen": 0.0233
+      }
+    },
+    {
+      "t": 1122,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.749,
+        "mouthSmileRight": 0.7909,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1385,
+        "jawOpen": 0.0239
+      }
+    },
+    {
+      "t": 1155,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.711,
+        "mouthSmileRight": 0.7332,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1142,
+        "jawOpen": 0.0235
+      }
+    },
+    {
+      "t": 1188,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8203,
+        "mouthSmileRight": 0.7434,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0532,
+        "jawOpen": 0.0236
+      }
+    },
+    {
+      "t": 1221,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7132,
+        "mouthSmileRight": 0.6922,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.127,
+        "jawOpen": 0.024
+      }
+    },
+    {
+      "t": 1254,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6756,
+        "mouthSmileRight": 0.6898,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0544,
+        "jawOpen": 0.038
+      }
+    },
+    {
+      "t": 1287,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7383,
+        "mouthSmileRight": 0.6581,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1202,
+        "jawOpen": 0.0223
+      }
+    },
+    {
+      "t": 1320,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.3818,
+        "mouthSmileRight": 0.3879,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.105,
+        "jawOpen": 0.0282
+      }
+    },
+    {
+      "t": 1353,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7914,
+        "mouthSmileRight": 0.7864,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.091,
+        "jawOpen": 0.0253
+      }
+    },
+    {
+      "t": 1386,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7896,
+        "mouthSmileRight": 0.802,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0892,
+        "jawOpen": 0.0189
+      }
+    },
+    {
+      "t": 1419,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7463,
+        "mouthSmileRight": 0.713,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1073,
+        "jawOpen": 0.0399
+      }
+    },
+    {
+      "t": 1452,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8158,
+        "mouthSmileRight": 0.819,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.055,
+        "jawOpen": 0.0274
+      }
+    },
+    {
+      "t": 1485,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6937,
+        "mouthSmileRight": 0.7373,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1178,
+        "jawOpen": 0.0328
+      }
+    },
+    {
+      "t": 1518,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8018,
+        "mouthSmileRight": 0.8008,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0524,
+        "jawOpen": 0.038
+      }
+    },
+    {
+      "t": 1551,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7372,
+        "mouthSmileRight": 0.7228,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0668,
+        "jawOpen": 0.018
+      }
+    },
+    {
+      "t": 1584,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7391,
+        "mouthSmileRight": 0.6762,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0663,
+        "jawOpen": 0.0347
+      }
+    },
+    {
+      "t": 1617,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6805,
+        "mouthSmileRight": 0.6634,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0646,
+        "jawOpen": 0.0386
+      }
+    },
+    {
+      "t": 1650,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7597,
+        "mouthSmileRight": 0.7628,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1187,
+        "jawOpen": 0.027
+      }
+    },
+    {
+      "t": 1683,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7951,
+        "mouthSmileRight": 0.7792,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0909,
+        "jawOpen": 0.0176
+      }
+    },
+    {
+      "t": 1716,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.6582,
+        "mouthSmileRight": 0.6899,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.102,
+        "jawOpen": 0.022
+      }
+    },
+    {
+      "t": 1749,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7935,
+        "mouthSmileRight": 0.7636,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0594,
+        "jawOpen": 0.0245
+      }
+    },
+    {
+      "t": 1782,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7642,
+        "mouthSmileRight": 0.7083,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1141,
+        "jawOpen": 0.0388
+      }
+    },
+    {
+      "t": 1815,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.782,
+        "mouthSmileRight": 0.7066,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1199,
+        "jawOpen": 0.0201
+      }
+    },
+    {
+      "t": 1848,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7996,
+        "mouthSmileRight": 0.8215,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0804,
+        "jawOpen": 0.032
+      }
+    },
+    {
+      "t": 1881,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.8165,
+        "mouthSmileRight": 0.7272,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0566,
+        "jawOpen": 0.0308
+      }
+    },
+    {
+      "t": 1914,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7148,
+        "mouthSmileRight": 0.6997,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1122,
+        "jawOpen": 0.0219
+      }
+    },
+    {
+      "t": 1947,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7337,
+        "mouthSmileRight": 0.7187,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0739,
+        "jawOpen": 0.0291
+      }
+    },
+    {
+      "t": 1980,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.7063,
+        "mouthSmileRight": 0.7603,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1232,
+        "jawOpen": 0.0381
+      }
+    },
+    {
+      "t": 2013,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.005,
+        "mouthSmileRight": 0.0861,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1365,
+        "jawOpen": 0.0359
+      }
+    },
+    {
+      "t": 2046,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0659,
+        "mouthSmileRight": 0.0394,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0599,
+        "jawOpen": 0.0401
+      }
+    },
+    {
+      "t": 2079,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0625,
+        "mouthSmileRight": 0.0975,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0754,
+        "jawOpen": 0.034
+      }
+    },
+    {
+      "t": 2112,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0432,
+        "mouthSmileRight": 0.0945,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1324,
+        "jawOpen": 0.0329
+      }
+    },
+    {
+      "t": 2145,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0061,
+        "mouthSmileRight": 0.064,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1469,
+        "jawOpen": 0.0185
+      }
+    },
+    {
+      "t": 2178,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0155,
+        "mouthSmileRight": 0.0633,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0592,
+        "jawOpen": 0.0407
+      }
+    },
+    {
+      "t": 2211,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0266,
+        "mouthSmileRight": 0.0662,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1033,
+        "jawOpen": 0.0343
+      }
+    },
+    {
+      "t": 2244,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0561,
+        "mouthSmileRight": 0.0202,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0689,
+        "jawOpen": 0.0333
+      }
+    },
+    {
+      "t": 2277,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0585,
+        "mouthSmileRight": 0.062,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1248,
+        "jawOpen": 0.0356
+      }
+    },
+    {
+      "t": 2310,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0912,
+        "mouthSmileRight": 0.0958,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0639,
+        "jawOpen": 0.0408
+      }
+    },
+    {
+      "t": 2343,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.018,
+        "mouthSmileRight": 0.0983,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0635,
+        "jawOpen": 0.0389
+      }
+    },
+    {
+      "t": 2376,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0396,
+        "mouthSmileRight": 0.0251,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0527,
+        "jawOpen": 0.025
+      }
+    },
+    {
+      "t": 2409,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0539,
+        "mouthSmileRight": 0.0933,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0826,
+        "jawOpen": 0.0261
+      }
+    },
+    {
+      "t": 2442,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.031,
+        "mouthSmileRight": 0.0414,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0808,
+        "jawOpen": 0.0189
+      }
+    },
+    {
+      "t": 2475,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0409,
+        "mouthSmileRight": 0.026,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.123,
+        "jawOpen": 0.0366
+      }
+    },
+    {
+      "t": 2508,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0904,
+        "mouthSmileRight": 0.0198,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0799,
+        "jawOpen": 0.0245
+      }
+    },
+    {
+      "t": 2541,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.025,
+        "mouthSmileRight": 0.0845,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0684,
+        "jawOpen": 0.0238
+      }
+    },
+    {
+      "t": 2574,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0967,
+        "mouthSmileRight": 0.0254,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0889,
+        "jawOpen": 0.0391
+      }
+    },
+    {
+      "t": 2607,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0592,
+        "mouthSmileRight": 0.0952,
+        "eyeBlinkLeft": 0.833,
+        "eyeBlinkRight": 0.1664,
+        "browInnerUp": 0.0744,
+        "jawOpen": 0.0343
+      }
+    },
+    {
+      "t": 2640,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0576,
+        "mouthSmileRight": 0.0017,
+        "eyeBlinkLeft": 0.783,
+        "eyeBlinkRight": 0.2067,
+        "browInnerUp": 0.1316,
+        "jawOpen": 0.0203
+      }
+    },
+    {
+      "t": 2673,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0877,
+        "mouthSmileRight": 0.0096,
+        "eyeBlinkLeft": 0.7881,
+        "eyeBlinkRight": 0.212,
+        "browInnerUp": 0.1479,
+        "jawOpen": 0.026
+      }
+    },
+    {
+      "t": 2706,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0342,
+        "mouthSmileRight": 0.0359,
+        "eyeBlinkLeft": 0.8347,
+        "eyeBlinkRight": 0.1901,
+        "browInnerUp": 0.0953,
+        "jawOpen": 0.0207
+      }
+    },
+    {
+      "t": 2739,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0041,
+        "mouthSmileRight": 0.0579,
+        "eyeBlinkLeft": 0.8628,
+        "eyeBlinkRight": 0.2109,
+        "browInnerUp": 0.0821,
+        "jawOpen": 0.0224
+      }
+    },
+    {
+      "t": 2772,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.063,
+        "mouthSmileRight": 0.075,
+        "eyeBlinkLeft": 0.8445,
+        "eyeBlinkRight": 0.1634,
+        "browInnerUp": 0.1361,
+        "jawOpen": 0.0334
+      }
+    },
+    {
+      "t": 2805,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0494,
+        "mouthSmileRight": 0.0886,
+        "eyeBlinkLeft": 0.8613,
+        "eyeBlinkRight": 0.2276,
+        "browInnerUp": 0.066,
+        "jawOpen": 0.0187
+      }
+    },
+    {
+      "t": 2838,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0387,
+        "mouthSmileRight": 0.0077,
+        "eyeBlinkLeft": 0.8013,
+        "eyeBlinkRight": 0.1622,
+        "browInnerUp": 0.1273,
+        "jawOpen": 0.0293
+      }
+    },
+    {
+      "t": 2871,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.079,
+        "mouthSmileRight": 0.0881,
+        "eyeBlinkLeft": 0.856,
+        "eyeBlinkRight": 0.2162,
+        "browInnerUp": 0.0514,
+        "jawOpen": 0.0258
+      }
+    },
+    {
+      "t": 2904,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0287,
+        "mouthSmileRight": 0.0886,
+        "eyeBlinkLeft": 0.865,
+        "eyeBlinkRight": 0.2082,
+        "browInnerUp": 0.0968,
+        "jawOpen": 0.0289
+      }
+    },
+    {
+      "t": 2937,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0645,
+        "mouthSmileRight": 0.0717,
+        "eyeBlinkLeft": 0.8118,
+        "eyeBlinkRight": 0.131,
+        "browInnerUp": 0.0899,
+        "jawOpen": 0.0345
+      }
+    },
+    {
+      "t": 2970,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0118,
+        "mouthSmileRight": 0.0415,
+        "eyeBlinkLeft": 0.8464,
+        "eyeBlinkRight": 0.2166,
+        "browInnerUp": 0.1073,
+        "jawOpen": 0.0393
+      }
+    },
+    {
+      "t": 3003,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.092,
+        "mouthSmileRight": 0.0961,
+        "eyeBlinkLeft": 0.7996,
+        "eyeBlinkRight": 0.1385,
+        "browInnerUp": 0.1333,
+        "jawOpen": 0.0344
+      }
+    },
+    {
+      "t": 3036,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0315,
+        "mouthSmileRight": 0.0914,
+        "eyeBlinkLeft": 0.7794,
+        "eyeBlinkRight": 0.1665,
+        "browInnerUp": 0.1428,
+        "jawOpen": 0.0416
+      }
+    },
+    {
+      "t": 3069,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0247,
+        "mouthSmileRight": 0.034,
+        "eyeBlinkLeft": 0.838,
+        "eyeBlinkRight": 0.1636,
+        "browInnerUp": 0.0608,
+        "jawOpen": 0.0325
+      }
+    },
+    {
+      "t": 3102,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0395,
+        "mouthSmileRight": 0.0051,
+        "eyeBlinkLeft": 0.8428,
+        "eyeBlinkRight": 0.2295,
+        "browInnerUp": 0.1401,
+        "jawOpen": 0.0375
+      }
+    },
+    {
+      "t": 3135,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0855,
+        "mouthSmileRight": 0.0571,
+        "eyeBlinkLeft": 0.802,
+        "eyeBlinkRight": 0.2294,
+        "browInnerUp": 0.0924,
+        "jawOpen": 0.0301
+      }
+    },
+    {
+      "t": 3168,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0956,
+        "mouthSmileRight": 0.0291,
+        "eyeBlinkLeft": 0.788,
+        "eyeBlinkRight": 0.1467,
+        "browInnerUp": 0.0932,
+        "jawOpen": 0.0246
+      }
+    },
+    {
+      "t": 3201,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0695,
+        "mouthSmileRight": 0.062,
+        "eyeBlinkLeft": 0.8636,
+        "eyeBlinkRight": 0.2248,
+        "browInnerUp": 0.0931,
+        "jawOpen": 0.0306
+      }
+    },
+    {
+      "t": 3234,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0204,
+        "mouthSmileRight": 0.0457,
+        "eyeBlinkLeft": 0.8549,
+        "eyeBlinkRight": 0.1656,
+        "browInnerUp": 0.0575,
+        "jawOpen": 0.0291
+      }
+    },
+    {
+      "t": 3267,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0187,
+        "mouthSmileRight": 0.0355,
+        "eyeBlinkLeft": 0.8134,
+        "eyeBlinkRight": 0.145,
+        "browInnerUp": 0.0799,
+        "jawOpen": 0.0234
+      }
+    },
+    {
+      "t": 3300,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0844,
+        "mouthSmileRight": 0.0002,
+        "eyeBlinkLeft": 0.7796,
+        "eyeBlinkRight": 0.1491,
+        "browInnerUp": 0.0726,
+        "jawOpen": 0.0409
+      }
+    },
+    {
+      "t": 3333,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0448,
+        "mouthSmileRight": 0.0753,
+        "eyeBlinkLeft": 0.8123,
+        "eyeBlinkRight": 0.2138,
+        "browInnerUp": 0.1257,
+        "jawOpen": 0.024
+      }
+    },
+    {
+      "t": 3366,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0756,
+        "mouthSmileRight": 0.0546,
+        "eyeBlinkLeft": 0.8613,
+        "eyeBlinkRight": 0.2127,
+        "browInnerUp": 0.1144,
+        "jawOpen": 0.0308
+      }
+    },
+    {
+      "t": 3399,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0847,
+        "mouthSmileRight": 0.0823,
+        "eyeBlinkLeft": 0.8583,
+        "eyeBlinkRight": 0.2055,
+        "browInnerUp": 0.0775,
+        "jawOpen": 0.0221
+      }
+    },
+    {
+      "t": 3432,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0919,
+        "mouthSmileRight": 0.0927,
+        "eyeBlinkLeft": 0.7974,
+        "eyeBlinkRight": 0.1462,
+        "browInnerUp": 0.0674,
+        "jawOpen": 0.0311
+      }
+    },
+    {
+      "t": 3465,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0198,
+        "mouthSmileRight": 0.068,
+        "eyeBlinkLeft": 0.7724,
+        "eyeBlinkRight": 0.1762,
+        "browInnerUp": 0.1347,
+        "jawOpen": 0.0367
+      }
+    },
+    {
+      "t": 3498,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0171,
+        "mouthSmileRight": 0.0076,
+        "eyeBlinkLeft": 0.8406,
+        "eyeBlinkRight": 0.1338,
+        "browInnerUp": 0.1406,
+        "jawOpen": 0.0364
+      }
+    },
+    {
+      "t": 3531,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0868,
+        "mouthSmileRight": 0.0566,
+        "eyeBlinkLeft": 0.8083,
+        "eyeBlinkRight": 0.2229,
+        "browInnerUp": 0.085,
+        "jawOpen": 0.04
+      }
+    },
+    {
+      "t": 3564,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0757,
+        "mouthSmileRight": 0.0774,
+        "eyeBlinkLeft": 0.7709,
+        "eyeBlinkRight": 0.2162,
+        "browInnerUp": 0.1319,
+        "jawOpen": 0.0307
+      }
+    },
+    {
+      "t": 3597,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0705,
+        "mouthSmileRight": 0.0652,
+        "eyeBlinkLeft": 0.8181,
+        "eyeBlinkRight": 0.1897,
+        "browInnerUp": 0.1254,
+        "jawOpen": 0.0413
+      }
+    },
+    {
+      "t": 3630,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0908,
+        "mouthSmileRight": 0.0838,
+        "eyeBlinkLeft": 0.8474,
+        "eyeBlinkRight": 0.2093,
+        "browInnerUp": 0.0689,
+        "jawOpen": 0.0334
+      }
+    },
+    {
+      "t": 3663,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0553,
+        "mouthSmileRight": 0.0992,
+        "eyeBlinkLeft": 0.8058,
+        "eyeBlinkRight": 0.2264,
+        "browInnerUp": 0.0592,
+        "jawOpen": 0.0264
+      }
+    },
+    {
+      "t": 3696,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0644,
+        "mouthSmileRight": 0.0025,
+        "eyeBlinkLeft": 0.8646,
+        "eyeBlinkRight": 0.1626,
+        "browInnerUp": 0.0702,
+        "jawOpen": 0.0388
+      }
+    },
+    {
+      "t": 3729,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0616,
+        "mouthSmileRight": 0.022,
+        "eyeBlinkLeft": 0.8115,
+        "eyeBlinkRight": 0.2266,
+        "browInnerUp": 0.0949,
+        "jawOpen": 0.0239
+      }
+    },
+    {
+      "t": 3762,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0141,
+        "mouthSmileRight": 0.0432,
+        "eyeBlinkLeft": 0.8192,
+        "eyeBlinkRight": 0.2083,
+        "browInnerUp": 0.0717,
+        "jawOpen": 0.0212
+      }
+    },
+    {
+      "t": 3795,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.061,
+        "mouthSmileRight": 0.0884,
+        "eyeBlinkLeft": 0.8524,
+        "eyeBlinkRight": 0.1922,
+        "browInnerUp": 0.1038,
+        "jawOpen": 0.0399
+      }
+    },
+    {
+      "t": 3828,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0678,
+        "mouthSmileRight": 0.0753,
+        "eyeBlinkLeft": 0.7801,
+        "eyeBlinkRight": 0.145,
+        "browInnerUp": 0.1251,
+        "jawOpen": 0.0314
+      }
+    },
+    {
+      "t": 3861,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0587,
+        "mouthSmileRight": 0.08,
+        "eyeBlinkLeft": 0.8209,
+        "eyeBlinkRight": 0.1873,
+        "browInnerUp": 0.0846,
+        "jawOpen": 0.033
+      }
+    },
+    {
+      "t": 3894,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0367,
+        "mouthSmileRight": 0.0286,
+        "eyeBlinkLeft": 0.8425,
+        "eyeBlinkRight": 0.1735,
+        "browInnerUp": 0.1243,
+        "jawOpen": 0.0295
+      }
+    },
+    {
+      "t": 3927,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0276,
+        "mouthSmileRight": 0.021,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0969,
+        "jawOpen": 0.0195
+      }
+    },
+    {
+      "t": 3960,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0456,
+        "mouthSmileRight": 0.0099,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.0678,
+        "jawOpen": 0.0354
+      }
+    },
+    {
+      "t": 3993,
+      "present": true,
+      "blendshapes": {
+        "mouthSmileLeft": 0.0907,
+        "mouthSmileRight": 0.0462,
+        "eyeBlinkLeft": 0.06,
+        "eyeBlinkRight": 0.07,
+        "browInnerUp": 0.1445,
+        "jawOpen": 0.0176
+      }
+    }
+  ]
+}
