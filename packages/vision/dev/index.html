@@ -31,6 +31,14 @@
           <option value="CPU">CPU</option>
         </select>
       </label>
+      <label title="How frames reach MediaPipe (LoadDetectorOptions.frameInput)">
+        Frame input
+        <select id="frameInput">
+          <option value="auto">auto (canvas copy on CPU)</option>
+          <option value="direct">direct (video element)</option>
+          <option value="canvas">canvas copy</option>
+        </select>
+      </label>
       <label class="check"> <input type="checkbox" id="mesh" checked /> AI view (mesh) </label>
       <label class="check" title="Swap eyeBlinkLeft/Right (rules.mirrorBlendshapeSides)">
         <input type="checkbox" id="mirrorSides" /> mirrorBlendshapeSides
@@ -62,6 +70,8 @@
           <dd id="modelSize">–</dd>
           <dt>Extra</dt>
           <dd id="extra">–</dd>
+          <dt>Camera</dt>
+          <dd id="camera">–</dd>
         </dl>
 
         <h2>Poses met (enter / <span class="stay-label">stay</span>)</h2>
@@ -94,8 +104,8 @@
     <section class="panel">
       <h2>Record signals</h2>
       <p class="muted">
-        Per-frame numbers only (timestamp, presence, blendshape / gesture scores, handedness). No
-        images, no landmarks.
+        Per-frame numbers only (timestamp, presence, blendshape / gesture scores, browRaise,
+        handedness). No images, no landmarks.
       </p>
       <div class="controls">
         <label>Note <input id="recNote" type="text" placeholder="e.g. wink left 3x" /></label>
