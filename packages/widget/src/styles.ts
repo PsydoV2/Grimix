@@ -159,6 +159,13 @@ button:disabled { opacity: 0.55; cursor: default; }
 .board li.new { font-weight: 700; color: var(--_accent); }
 .board-title { margin: 0; font-size: 13px; font-weight: 650; }
 
+/* Screen-reader-only live region. */
+.live {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.box { position: relative; }
+
 .note { margin: 0; color: var(--_muted); font-size: 12px; }
 
 @media (prefers-reduced-motion: reduce) {

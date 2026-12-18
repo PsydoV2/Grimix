@@ -830,7 +830,14 @@ export class GrimixCaptcha extends Base {
   private syncForm(): void {
     const needsToken = this.needsToken();
     if (this.internals) {
-      this.internals.setFormValue(this._token);
+      // A FormData value is submitted under our own name, so the `name` attribute is optional
+      // (browsers only read the content attribute for plain string values).
+      let value: FormData | null = null;
+      if (this._token) {
+        value = new FormData();
+        value.append(this.name, this._token);
+      }
+      this.internals.setFormValue(value, this._token);
       if (needsToken) {
         this.internals.setValidity({ customError: true }, this.t.validationMissing, this.refs.box);
       } else {

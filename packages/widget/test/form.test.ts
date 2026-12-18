@@ -97,7 +97,7 @@ describe('form integration without ElementInternals (hidden input fallback)', ()
 // ---------- ElementInternals path (happy-dom lacks it, so a minimal polyfill) ----------
 
 interface FakeInternals {
-  value: string | null;
+  value: FormData | string | null;
   flags: ValidityStateFlags;
   message: string;
   anchor: HTMLElement | undefined;
@@ -117,7 +117,7 @@ function createFakeInternals(el: HTMLElement): ElementInternals {
     internalsByElement.set(el, state);
     const valid = () => !state.flags.customError;
     return {
-      setFormValue: (value: string | null) => {
+      setFormValue: (value: FormData | string | null) => {
         state.value = value;
       },
       setValidity: (flags: ValidityStateFlags = {}, message = '', anchor?: HTMLElement) => {
@@ -169,7 +169,8 @@ describe('form integration with ElementInternals', () => {
     expect(el.reportValidity()).toBe(false);
 
     await solve(el);
-    expect(internals.value).toBe(el.token);
+    expect(internals.value).toBeInstanceOf(FormData);
+    expect((internals.value as FormData).get('grimix-token')).toBe(el.token);
     expect(internals.flags.customError).toBeFalsy();
     expect(el.checkValidity()).toBe(true);
     expect(el.validationMessage).toBe('');
