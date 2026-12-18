@@ -73,3 +73,24 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Debug mesh edges come from the MediaPipe bundle** (`loadConnections`) instead of a copied table, since the bundle is loaded anyway.
 - **Dev page uses `@vitejs/plugin-basic-ssl` + `--host`** for camera access from a phone on the LAN; `GRIMIX_DEV_HTTP=1` switches to plain HTTP for headless checks.
 - **Recording format** (`SignalRecording` v1): per-frame `t`, `present`, blendshape or gesture scores (4 decimals) and handedness; no landmarks, no images.
+
+## WP3 – Widget
+
+- **No UI framework:** plain custom element with Shadow DOM; styles are one CSS string in `src/styles.ts` (single place to retheme at Haltepunkt 2).
+- **Lazy vision:** `@grimix/vision` is only imported dynamically (`src/vision-lazy.ts`) after Start, for both drivers (the sequencer lives there too); MediaPipe stays in vision's own dynamic chunk. `scripts/check-bundle.mjs` fails the build if the initial bundle contains MediaPipe, vision or zod code. Initial ≈ 15 KB gzip, vision chunk ≈ 4 KB, MediaPipe JS ≈ 48 KB (+ WASM/model at runtime).
+- **No zod in the widget:** responses are checked by small hand-written validators (`src/api.ts`); a test cross-checks them against the shared zod schemas. zod would have added tens of KB to the initial bundle.
+- **ESM build is self-contained** (shared/vision/MediaPipe bundled, code-split), so `dist/` runs directly in a browser; the ESM entry auto-defines the element (guarded, SSR-safe).
+- **IIFE = bootstrap:** `grimix-captcha.iife.js` (0.15 KB) dynamically imports `grimix-captcha.js` from its own folder, because IIFE output cannot code-split and inlining would put MediaPipe into the initial script. Consequence: the IIFE needs `dist/` next to it and defines the element asynchronously.
+- **Form value as FormData:** `setFormValue(FormData{[name]: token})` so the token is submitted under the default `grimix-token` even without a `name` content attribute (browsers ignore the IDL default for string values).
+- **Fallback without ElementInternals:** hidden input in the light DOM + capturing `submit` listener on the document that blocks submit (hidden inputs don't take part in constraint validation) and a `reset` listener.
+- **`minCompleteDelayMs` (1600 ms):** the widget waits until this long after receiving the challenge before `/complete`, otherwise 1-step solves (≥ 1000 ms hold) would hit the server's default `MIN_SOLVE_MS` 1500 → 422. Configurable via property.
+- **Renewal:** 404/409 from `/complete` and the local expiry timer fetch a new challenge automatically (same camera, model reloaded only if it changes); the timer uses `max(10 s, expiresAt − now)` against clock skew; after 5 renewals in a row without progress the widget shows an error with retry.
+- **Errors release the camera:** `error` and `fallback` stop tracks and the detector; "retry" runs the full start again (permission and HTTP cache make that fast). Camera busy (`NotReadableError` etc.) is an `error` with code `camera`, not a fallback; `OverconstrainedError` counts as `no-camera`, `SecurityError` as `permission-denied`.
+- **`durationMs`** in `grimix-verified` = time from receiving the challenge to the last completed pose (same as the last `completedAtMs`).
+- **Widget-local events:** `grimix-speedrun { timeMs, steps, rank }` and `grimix-state { state }` in addition to the shared contract (typed in `GrimixCaptchaEventMap`); candidates for `packages/shared`.
+- **Speedrun:** 5 poses from one random model, no consecutive repeats, default hold 1000 ms, timer starts when the first instruction appears (after model load), no server calls, never blocks forms, leaderboard key `grimix-speedrun-v1`.
+- **Mock driver:** keys 1–9, 0, - = the 11 poses in catalogue order, Space = current pose, N = toggle presence; ignored while typing in form fields. `driver="mock"` attribute or `el.driver = createMockDriver()`; default is the camera. It sets the relevant blendshapes / gesture scores to 0.95 (incl. `browOuterUp*` for brows_up); a test asserts that every synthesised pose passes `evaluatePose`, so a rule change in vision surfaces here.
+- **Debug bars** show the pose value from `evaluatePose` (with enter/exit marks) plus the raw keys, so they stay correct if a rule changes. Mesh edges are loaded only with `debug` + camera.
+- **Stats throttle** uses the driver clock (≥ 250 ms between `grimix-stats`).
+- **Example page:** Vite dev on port 5174 (HTTPS via basic-ssl, `--host`), `/api` proxied to `GRIMIX_API_TARGET` (default `http://localhost:3001`) to avoid mixed content from phones; `?api=` switches to direct mode (needs `CORS_ORIGIN`).
+- **Tests:** happy-dom has no `ElementInternals`, so the internals path is tested with a minimal polyfill and the hidden-input path natively; the real form submit/validity was checked in Chromium via Playwright. API tests run against the real `@grimix/server` app in-process (supertest behind a `fetch` stub).
