@@ -2,3 +2,5 @@ packages:
   - 'packages/*'
   - 'apps/*'
   - 'tools/*'
+minimumReleaseAgeExclude:
+  - '@mediapipe/tasks-vision@1.5.0'
