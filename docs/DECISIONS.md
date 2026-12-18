@@ -73,3 +73,8 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Debug mesh edges come from the MediaPipe bundle** (`loadConnections`) instead of a copied table, since the bundle is loaded anyway.
 - **Dev page uses `@vitejs/plugin-basic-ssl` + `--host`** for camera access from a phone on the LAN; `GRIMIX_DEV_HTTP=1` switches to plain HTTP for headless checks.
 - **Recording format** (`SignalRecording` v1): per-frame `t`, `present`, blendshape or gesture scores (4 decimals) and handedness; no landmarks, no images.
+
+## Haltepunkte (Sebastian)
+
+- **Haltepunkt 1 (2026-12-18):** Dev page works on phone and PC. `mirrorBlendshapeSides: false` confirmed (left/right correct). Open issues handed to WP1b: landmarks shifted left on CPU delegate, `brows_up` never reachable, ~13 FPS in the first recording.
+- **Haltepunkt 2 (2026-12-18), look & feel:** accent colour electric violet `#7C5CFF`; dark-first landing page with a light theme via `prefers-color-scheme`; English first with a German toggle; self-hosted variable font **Geist** (SIL OFL) via `next/font/local` / the `geist` package – no third-party font requests. The widget keeps `font: inherit` so it adopts the host page's font.
