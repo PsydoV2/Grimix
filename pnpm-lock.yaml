@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@mediapipe/tasks-vision@1.5.0': 373fec2db6ac93aaa48033dec434e911e68c1f4a8162076b6917e64c27e7c9c3
+
 importers:
 
   .:
@@ -207,7 +210,7 @@ importers:
         version: link:../shared
       '@mediapipe/tasks-vision':
         specifier: 1.5.0
-        version: 1.5.0
+        version: 1.5.0(patch_hash=373fec2db6ac93aaa48033dec434e911e68c1f4a8162076b6917e64c27e7c9c3)
     devDependencies:
       '@vitejs/plugin-basic-ssl':
         specifier: ^2.3.0
@@ -1123,7 +1126,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@mediapipe/tasks-vision@1.5.0': {}
+  '@mediapipe/tasks-vision@1.5.0(patch_hash=373fec2db6ac93aaa48033dec434e911e68c1f4a8162076b6917e64c27e7c9c3)': {}
 
   '@oxc-project/types@0.163.0': {}
 
