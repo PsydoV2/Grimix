@@ -1,0 +1,38 @@
+{
+  "name": "@grimix/vision",
+  "version": "0.1.0",
+  "private": true,
+  "description": "On-device pose detection logic for Grimix (MediaPipe loader, detectors, rules, sequencer, stats). No UI.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "scripts"
+  ],
+  "bin": {
+    "grimix-fetch-assets": "./scripts/fetch-assets.mjs"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "assets": "node scripts/fetch-assets.mjs dev/public",
+    "dev": "node scripts/fetch-assets.mjs dev/public && vite --config dev/vite.config.ts --host"
+  },
+  "dependencies": {
+    "@grimix/shared": "workspace:*",
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "vite": "^8.4.4"
+  }
+}

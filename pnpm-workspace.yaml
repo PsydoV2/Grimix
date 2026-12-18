@@ -4,3 +4,7 @@ packages:
   - 'tools/*'
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  - '@mediapipe/tasks-vision@1.5.0'
+patchedDependencies:
+  '@mediapipe/tasks-vision@1.5.0': patches/@mediapipe__tasks-vision@1.5.0.patch

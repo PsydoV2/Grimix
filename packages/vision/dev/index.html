@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Grimix vision dev page</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Grimix · vision spike</h1>
+      <p class="muted">
+        Everything runs on this device. No frames, landmarks or numbers leave the page unless you
+        download a recording yourself.
+      </p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Model
+        <select id="model">
+          <option value="face">Face (FaceLandmarker)</option>
+          <option value="hand">Hand (GestureRecognizer)</option>
+        </select>
+      </label>
+      <label>
+        Delegate
+        <select id="delegate">
+          <option value="GPU">GPU (fallback CPU)</option>
+          <option value="CPU">CPU</option>
+        </select>
+      </label>
+      <label class="check"> <input type="checkbox" id="mesh" checked /> AI view (mesh) </label>
+      <label class="check" title="Swap eyeBlinkLeft/Right (rules.mirrorBlendshapeSides)">
+        <input type="checkbox" id="mirrorSides" /> mirrorBlendshapeSides
+      </label>
+      <button id="start" type="button">Start camera</button>
+      <button id="stop" type="button" disabled>Stop</button>
+    </section>
+
+    <p id="status" class="status" aria-live="polite">Idle. Press “Start camera”.</p>
+    <progress id="loadProgress" max="1" value="0" hidden></progress>
+
+    <main>
+      <div class="stage">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+        <div id="hint" class="hint" hidden>I can’t see you 👀</div>
+      </div>
+
+      <div class="panel">
+        <h2>Stats</h2>
+        <dl class="stats">
+          <dt>FPS</dt>
+          <dd id="fps">–</dd>
+          <dt>Inference</dt>
+          <dd id="inference">–</dd>
+          <dt>Delegate</dt>
+          <dd id="delegateOut">–</dd>
+          <dt>Model</dt>
+          <dd id="modelSize">–</dd>
+          <dt>Extra</dt>
+          <dd id="extra">–</dd>
+        </dl>
+
+        <h2>Poses met (enter / <span class="stay-label">stay</span>)</h2>
+        <ul id="poses" class="poses"></ul>
+
+        <h2>Raw values</h2>
+        <div id="bars" class="bars"></div>
+      </div>
+    </main>
+
+    <section class="panel">
+      <h2>Test sequence</h2>
+      <div class="controls">
+        <label
+          >Step 1
+          <select id="step1"></select
+        ></label>
+        <label
+          >Step 2
+          <select id="step2"></select
+        ></label>
+        <label>Hold ms <input id="holdMs" type="number" value="1000" min="100" step="100" /></label>
+        <button id="seqStart" type="button" disabled>Start sequence</button>
+      </div>
+      <p id="seqStatus" class="status">–</p>
+      <progress id="seqProgress" max="1" value="0"></progress>
+      <pre id="seqResult" class="result"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>Record signals</h2>
+      <p class="muted">
+        Per-frame numbers only (timestamp, presence, blendshape / gesture scores, handedness). No
+        images, no landmarks.
+      </p>
+      <div class="controls">
+        <label>Note <input id="recNote" type="text" placeholder="e.g. wink left 3x" /></label>
+        <button id="recToggle" type="button" disabled>Start recording</button>
+        <span id="recInfo" class="muted"></span>
+      </div>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
