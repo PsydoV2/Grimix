@@ -9,3 +9,4 @@ public/models
 playwright-report
 test-results
 *.md
+.claude

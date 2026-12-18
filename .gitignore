@@ -15,3 +15,6 @@ packages/vision/dev/public/models/
 playwright-report/
 test-results/
 .DS_Store
+
+# Agent worktrees
+.claude/worktrees/
