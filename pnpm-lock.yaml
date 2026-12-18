@@ -237,6 +237,19 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
 
+  tools/bypass-demo:
+    dependencies:
+      '@grimix/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+    devDependencies:
+      '@grimix/server':
+        specifier: workspace:*
+        version: link:../../packages/server
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+
 packages:
 
   '@cacheable/memory@2.2.0':

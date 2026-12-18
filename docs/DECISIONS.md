@@ -47,3 +47,12 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Port:** container `PORT` is pinned to 3001 in Compose (healthcheck and mapping rely on it); the host port is configurable via `GRIMIX_PUBLISH` (default `3001`, e.g. `127.0.0.1:3001` behind a proxy). The image's own `HEALTHCHECK` reads `PORT`, so `docker run -e PORT=…` still works.
 - **No `pnpm`/npm in the runtime image:** the container starts with `node dist/server.js` directly; nothing is published to a registry.
 - **PM2:** `packages/server/ecosystem.config.cjs` example (fork mode, `instances: 1`, `node_args: --env-file-if-exists=.env`, `kill_timeout` 12 s > the server's 10 s shutdown timeout, `max_memory_restart` 256M). Cluster mode documented as unsupported.
+
+## WP8 – Bypass-Demo
+
+- **Localhost guard:** the API URL is parsed with the WHATWG `URL` parser; only the hostnames `localhost`, `127.0.0.1` and `[::1]` are allowed (so `127.1` passes because the parser normalises it, `localhost.` with a trailing dot, `0.0.0.0` and other loopback addresses are refused). URLs with userinfo and non-http(s) schemes are refused too. No override flag; the guard runs inside `solveChallenge` and `verifyToken`, not only in the CLI.
+- **Runs via `tsx`:** `start` runs `tsx src/cli.ts` (tsx is already in the lockfile via the server); `build` still compiles with `tsc` so `pnpm build` type-checks the package. `@grimix/shared` must be built first (it is, by `pnpm build`).
+- **Wait time:** `max(MIN_SOLVE_MS, steps × holdMs) + 250 ms`; `--min-solve-ms` (default 1500, like the server) lets it match a server with a different setting. Fake `heldMs` is `holdMs + 0–119 ms`, `completedAtMs` is spread evenly over the wait, `clientStats` are a fixed 30 fps / 12 ms / GPU.
+- **Integration test uses the server's real defaults:** the in-process server keeps `MIN_SOLVE_MS=1500` instead of a low value, so the test proves the demo passes the real timing check (costs ~2 s per solve). Vitest aliases `@grimix/server` and `@grimix/shared` to their sources, so tests need no build.
+- **`--` separator:** pnpm forwards `--` literally to the script, so the CLI drops it before `parseArgs`.
+- **`types: ["node"]`** in the package tsconfigs, because the package has no `@types/*` dependency that would pull Node types in transitively (the server gets them via `@types/express`).

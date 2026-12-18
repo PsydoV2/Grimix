@@ -1,0 +1,23 @@
+{
+  "name": "@grimix/bypass-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Educational demo: solves a Grimix challenge against your own local backend without a camera, to show why Grimix is not a bot protection.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@grimix/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@grimix/server": "workspace:*",
+    "tsx": "^4.23.16"
+  }
+}
