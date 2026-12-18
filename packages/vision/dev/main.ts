@@ -26,6 +26,7 @@ import {
   toRecordedFrame,
   type Connection,
   type Detector,
+  type FrameInputMode,
   type FrameLoop,
   type FrameSignals,
   type ModelKind,
@@ -46,6 +47,7 @@ function $<T extends HTMLElement>(id: string): T {
 const ui = {
   model: $<HTMLSelectElement>('model'),
   delegate: $<HTMLSelectElement>('delegate'),
+  frameInput: $<HTMLSelectElement>('frameInput'),
   mesh: $<HTMLInputElement>('mesh'),
   mirrorSides: $<HTMLInputElement>('mirrorSides'),
   start: $<HTMLButtonElement>('start'),
@@ -60,6 +62,7 @@ const ui = {
   delegateOut: $<HTMLElement>('delegateOut'),
   modelSize: $<HTMLElement>('modelSize'),
   extra: $<HTMLElement>('extra'),
+  camera: $<HTMLElement>('camera'),
   poses: $<HTMLUListElement>('poses'),
   bars: $<HTMLDivElement>('bars'),
   step1: $<HTMLSelectElement>('step1'),
@@ -113,7 +116,8 @@ function thresholdForBar(model: ModelKind, key: string): { enter: number; exit: 
   if (model === 'face') {
     if (key.startsWith('mouthSmile')) return t.smile;
     if (key.startsWith('eyeBlink')) return t.blink_left;
-    if (key === 'browInnerUp') return t.brows_up;
+    if (key === 'browInnerUp' || key.startsWith('browOuterUp')) return t.brows_up;
+    if (key === BROW_RAISE_KEY) return thresholds.browRaise ?? null;
     if (key === 'jawOpen') return t.mouth_open;
     return null;
   }
@@ -121,11 +125,15 @@ function thresholdForBar(model: ModelKind, key: string): { enter: number; exit: 
   return id ? t[id] : null;
 }
 
+/** Pseudo bar key for the geometric brow signal (`FaceSignals.browRaise`). */
+const BROW_RAISE_KEY = 'browRaise (geometry)';
+
 const barRefs = new Map<string, { fill: HTMLElement; num: HTMLElement }>();
 
 function buildBars(model: ModelKind): void {
   barRefs.clear();
-  const keys: readonly string[] = model === 'face' ? RELEVANT_BLENDSHAPES : GESTURE_CATEGORIES;
+  const keys: readonly string[] =
+    model === 'face' ? [...RELEVANT_BLENDSHAPES, BROW_RAISE_KEY] : GESTURE_CATEGORIES;
   ui.bars.replaceChildren(
     ...keys.map((key) => {
       const row = document.createElement('div');
@@ -198,11 +206,13 @@ function drawOverlay(signals: FrameSignals): void {
   ctx.stroke();
   ctx.fillStyle = isFace ? 'rgba(255, 255, 255, 0.6)' : 'rgba(255, 80, 120, 0.95)';
   const r = isFace ? 1 : 4;
+  // One path for all points: one fill call instead of 478.
+  ctx.beginPath();
   for (const p of pts) {
-    ctx.beginPath();
+    ctx.moveTo(p.x * w + r, p.y * h);
     ctx.arc(p.x * w, p.y * h, r, 0, Math.PI * 2);
-    ctx.fill();
   }
+  ctx.fill();
 }
 
 function updatePanels(signals: FrameSignals, nowMs: number): void {
@@ -217,7 +227,9 @@ function updatePanels(signals: FrameSignals, nowMs: number): void {
       : `face: ${signals.present ? 'yes' : 'no'}`;
 
   const values: Record<string, number> =
-    signals.model === 'face' ? signals.blendshapes : signals.gestures;
+    signals.model === 'face'
+      ? { ...signals.blendshapes, [BROW_RAISE_KEY]: signals.browRaise ?? 0 }
+      : signals.gestures;
   for (const [key, ref] of barRefs) {
     const v = values[key] ?? 0;
     ref.fill.style.width = `${Math.round(v * 100)}%`;
@@ -266,11 +278,12 @@ function onFrame(timestampMs: number): void {
   }
 
   drawOverlay(signals);
-  // Text/bars at ~15 Hz is plenty and keeps the main thread free for inference.
-  if (t1 - lastUiUpdate > 66) {
+  // Text/bars at ~10 Hz is plenty and keeps the main thread free for inference.
+  if (t1 - lastUiUpdate >= 100) {
     lastUiUpdate = t1;
     updatePanels(signals, t1);
     updateSequenceUi();
+    showCamera();
     if (!sequence) ui.hint.hidden = signals.present;
     if (recording) ui.recInfo.textContent = `${recording.frames.length} frames`;
   }
@@ -296,6 +309,7 @@ async function loadModel(model: ModelKind): Promise<void> {
     model,
     assetsBase: import.meta.env.BASE_URL,
     delegate: ui.delegate.value as Delegate,
+    frameInput: ui.frameInput.value as FrameInputMode,
     onProgress: (p) => {
       if (p.totalBytes) ui.loadProgress.value = p.loadedBytes / p.totalBytes;
     },
@@ -303,12 +317,22 @@ async function loadModel(model: ModelKind): Promise<void> {
   connections = await loadConnections(model);
   ui.loadProgress.hidden = true;
   stats = new StatsTracker(detector.delegate, detector.modelBytes);
+  showCamera();
   setStatus(
-    `Running ${model} model on ${detector.delegate} (loaded in ${Math.round(performance.now() - started)} ms).`,
+    `Running ${model} model on ${detector.delegate}, frame input ${ui.frameInput.value} (loaded in ${Math.round(performance.now() - started)} ms).`,
   );
   loop = startFrameLoop(ui.video, onFrame);
   ui.seqStart.disabled = false;
   ui.recToggle.disabled = false;
+}
+
+/** Camera diagnostics: what the track delivers vs. what the <video> reports. */
+function showCamera(): void {
+  const s = stream?.getVideoTracks()[0]?.getSettings();
+  const v = ui.video;
+  ui.camera.textContent = s
+    ? `track ${s.width}×${s.height} @ ${s.frameRate?.toFixed(1) ?? '?'} fps, video ${v.videoWidth}×${v.videoHeight}`
+    : '–';
 }
 
 async function start(): Promise<void> {
@@ -320,7 +344,12 @@ async function start(): Promise<void> {
   try {
     setStatus('Requesting camera…');
     stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      video: {
+        facingMode: 'user',
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+        frameRate: { ideal: 30 },
+      },
       audio: false,
     });
     ui.video.srcObject = stream;
@@ -403,6 +432,9 @@ ui.model.addEventListener('change', () => {
     buildBars(currentModel());
     buildStepSelects(currentModel());
   }
+});
+ui.frameInput.addEventListener('change', () => {
+  if (stream) void loadModel(currentModel()).catch((e: unknown) => setStatus(String(e)));
 });
 ui.delegate.addEventListener('change', () => {
   if (stream) void loadModel(currentModel()).catch((e: unknown) => setStatus(String(e)));

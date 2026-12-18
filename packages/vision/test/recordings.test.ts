@@ -50,6 +50,29 @@ describe('recorded signals', () => {
     expect(s.done).toBe(false);
   });
 
+  describe('device recording (GPU, smile then mouth open, Haltepunkt 1)', () => {
+    const device = load('device-gpu-smile-mouth-open.json');
+
+    it('smile completes; mouth_open is held until the recording ends (~0.95 s)', () => {
+      const s = replay(device, ['smile', 'mouth_open']);
+      expect(s.completed.map((c) => c.id)).toEqual(['smile']);
+      expect(s.stepProgress).toBeGreaterThan(0.9);
+    });
+
+    it('the neutral brows never satisfy brows_up (blendshape thresholds)', () => {
+      expect(replay(device, ['brows_up']).completed).toHaveLength(0);
+    });
+  });
+
+  it('round-trips browRaise', () => {
+    const f = toRecordedFrame({ ...face({ jawOpen: 0.1 }), browRaise: 0.654321 }, 0);
+    expect(f.browRaise).toBe(0.6543);
+    expect(fromRecordedFrame('face', f)).toMatchObject({ browRaise: 0.6543 });
+    expect(fromRecordedFrame('face', { t: 0, present: true, blendshapes: {} })).not.toHaveProperty(
+      'browRaise',
+    );
+  });
+
   it('round-trips frames without landmarks', () => {
     const f = toRecordedFrame(face({ jawOpen: 0.123456 }), 12.4);
     expect(f).toEqual({ t: 12, present: true, blendshapes: { jawOpen: 0.1235 } });

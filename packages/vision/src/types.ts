@@ -20,6 +20,12 @@ export interface FaceSignals {
    * MediaPipe reports Left/Right from the subject's perspective for unmirrored input.
    */
   blendshapes: Record<string, number>;
+  /**
+   * Geometric "brows raised" value (0..1) from the landmarks against a per-session neutral
+   * baseline (see `brows.ts`); 0 during the first ~0.5 s of a session. Set by the face
+   * detector; absent in hand-made signals and in recordings made before it existed.
+   */
+  browRaise?: number;
   /** 478 face landmarks for the debug mesh; empty when not present. */
   landmarks: NormalizedPoint[];
 }

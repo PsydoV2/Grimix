@@ -20,6 +20,7 @@ export {
   GESTURE_CATEGORIES,
   GESTURE_CATEGORY,
   RELEVANT_BLENDSHAPES,
+  browBlendshapeValue,
   evaluatePose,
   eyeBlink,
   mergeThresholds,
@@ -41,13 +42,29 @@ export {
 
 export {
   createFaceDetector,
+  createFrameInput,
   createHandDetector,
   emptySignals,
   faceResultToSignals,
+  frameSize,
   gestureResultToSignals,
   type Detector,
+  type DetectorOptions,
+  type FrameInputMode,
   type VideoFrameSource,
 } from './detectors.js';
+
+export {
+  BROW_LANDMARKS,
+  DEFAULT_BROW_BASELINE,
+  INITIAL_BROW_BASELINE,
+  browEyeRatio,
+  createBrowTracker,
+  updateBrowBaseline,
+  type BrowBaselineConfig,
+  type BrowBaselineState,
+  type BrowTracker,
+} from './brows.js';
 
 export {
   MODEL_FILES,

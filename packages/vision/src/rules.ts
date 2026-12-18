@@ -31,9 +31,16 @@ export interface ThresholdConfig {
    */
   blinkOtherEyeMax: HysteresisThreshold;
   /**
+   * `brows_up` via the geometric `FaceSignals.browRaise` value (landmarks vs. per-session
+   * baseline). `brows_up` is met if EITHER the blendshape value passes `poses.brows_up` OR
+   * `browRaise` passes this. Optional for backward compatibility; default
+   * `DEFAULT_THRESHOLDS.browRaise`.
+   */
+  browRaise?: HysteresisThreshold;
+  /**
    * `false`: MediaPipe's `eyeBlinkLeft` is the person's own left eye (what the MediaPipe docs
    * state for unmirrored input; Grimix always feeds the unmirrored camera frame).
-   * `true`: swap Left/Right blendshapes. To be confirmed on a real device (Haltepunkt 1).
+   * `true`: swap Left/Right blendshapes. Confirmed `false` on a phone and a PC at Haltepunkt 1.
    */
   mirrorBlendshapeSides: boolean;
 }
@@ -55,6 +62,8 @@ export const RELEVANT_BLENDSHAPES = [
   'eyeBlinkLeft',
   'eyeBlinkRight',
   'browInnerUp',
+  'browOuterUpLeft',
+  'browOuterUpRight',
   'jawOpen',
 ] as const;
 
@@ -79,7 +88,9 @@ export const DEFAULT_THRESHOLDS: ThresholdConfig = {
     smile: { ...FACE_DEFAULT },
     blink_left: { ...FACE_DEFAULT },
     blink_right: { ...FACE_DEFAULT },
-    brows_up: { ...FACE_DEFAULT },
+    // Blendshape path, value max(browInnerUp, mean browOuterUp*). Neutral faces stay < 0.08 in
+    // the device recording, so 0.4 keeps a wide margin (docs/calibration.md).
+    brows_up: { enter: 0.4, exit: 0.25 },
     mouth_open: { ...FACE_DEFAULT },
     thumb_up: { ...GESTURE_DEFAULT },
     victory: { ...GESTURE_DEFAULT },
@@ -89,6 +100,8 @@ export const DEFAULT_THRESHOLDS: ThresholdConfig = {
     pointing_up: { ...GESTURE_DEFAULT },
   },
   blinkOtherEyeMax: { enter: 0.3, exit: 0.45 },
+  // browRaise 1.0 = +25 % brow height over the neutral baseline: enter at +12.5 %, exit +7.5 %.
+  browRaise: { enter: 0.5, exit: 0.3 },
   mirrorBlendshapeSides: false,
 };
 
@@ -118,6 +131,15 @@ export function eyeBlink(
   return score(signals.blendshapes, useLeftKey ? 'eyeBlinkLeft' : 'eyeBlinkRight');
 }
 
+const DEFAULT_BROW_RAISE: HysteresisThreshold = { enter: 0.5, exit: 0.3 };
+
+/** Blendshape part of `brows_up`: max(`browInnerUp`, mean of `browOuterUpLeft/Right`). */
+export function browBlendshapeValue(signals: FaceSignals): number {
+  const b = signals.blendshapes;
+  const outer = (score(b, 'browOuterUpLeft') + score(b, 'browOuterUpRight')) / 2;
+  return Math.max(score(b, 'browInnerUp'), outer);
+}
+
 function evaluateFace(
   id: FaceChallengeId,
   s: FaceSignals,
@@ -143,8 +165,14 @@ function evaluateFace(
       };
     }
     case 'brows_up': {
-      const value = score(b, 'browInnerUp');
-      return { value, enter: value >= t.enter, stay: value >= t.exit };
+      const blend = browBlendshapeValue(s);
+      const geo = s.browRaise ?? 0;
+      const g = config.browRaise ?? DEFAULT_BROW_RAISE;
+      return {
+        value: Math.max(blend, geo),
+        enter: blend >= t.enter || geo >= g.enter,
+        stay: blend >= t.exit || geo >= g.exit,
+      };
     }
     case 'mouth_open': {
       const value = score(b, 'jawOpen');
@@ -197,6 +225,7 @@ export function mergeThresholds(
   overrides: {
     poses?: Partial<Record<ChallengeId, Partial<HysteresisThreshold>>>;
     blinkOtherEyeMax?: Partial<HysteresisThreshold>;
+    browRaise?: Partial<HysteresisThreshold>;
     mirrorBlendshapeSides?: boolean;
   } = {},
   base: ThresholdConfig = DEFAULT_THRESHOLDS,
@@ -211,6 +240,7 @@ export function mergeThresholds(
   return {
     poses,
     blinkOtherEyeMax: { ...base.blinkOtherEyeMax, ...overrides.blinkOtherEyeMax },
+    browRaise: { ...(base.browRaise ?? DEFAULT_BROW_RAISE), ...overrides.browRaise },
     mirrorBlendshapeSides: overrides.mirrorBlendshapeSides ?? base.mirrorBlendshapeSides,
   };
 }
