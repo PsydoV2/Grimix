@@ -61,6 +61,85 @@ start with a list of problems (the secret is never printed). See [`.env.example`
 | `RATE_LIMIT_PER_MINUTE` | `30`         | Per IP, shared by `/api/challenge` and `/api/complete`                  |
 | `TRUST_PROXY`           | `false`      | `true` behind one reverse proxy (trusts one hop), or a number of hops   |
 
+## Docker
+
+The image is built from the **repository root** (the pnpm workspace and `@grimix/shared` are
+needed). It is a multi-stage build: pnpm compiles `@grimix/shared` and the server, `pnpm deploy
+--prod` collects the production dependencies, and the runtime stage is plain Alpine with the Node
+24 binary (no npm, yarn or compiler). It runs as the unprivileged `node` user (uid 1000), has a
+`HEALTHCHECK` on `/health` (Node's built-in `fetch`, no curl) and is about 135 MB unpacked /
+52 MB compressed.
+
+```bash
+# from the repo root
+docker build -f packages/server/Dockerfile -t grimix-server .
+docker run -d --name grimix-server -p 3001:3001 --init \
+  -e GRIMIX_SECRET=<32+ chars> -e CORS_ORIGIN=https://example.com \
+  grimix-server
+curl http://localhost:3001/health   # {"status":"ok","uptimeS":3,"version":"0.1.0"}
+```
+
+### Docker Compose
+
+[`docker-compose.yml`](./docker-compose.yml) builds the image and reads `packages/server/.env`:
+
+```bash
+cp packages/server/.env.example packages/server/.env   # set GRIMIX_SECRET and CORS_ORIGIN
+docker compose -f packages/server/docker-compose.yml up -d --build
+docker compose -f packages/server/docker-compose.yml ps   # STATUS shows (healthy)
+docker compose -f packages/server/docker-compose.yml logs -f
+docker compose -f packages/server/docker-compose.yml down
+```
+
+Compose refuses to start if `GRIMIX_SECRET` or `CORS_ORIGIN` is missing. The container runs with a
+read-only root filesystem, a small `/tmp` tmpfs, all capabilities dropped, `no-new-privileges`,
+`init: true` and `restart: unless-stopped`. It always listens on 3001 inside the container; to
+publish a different host port set `GRIMIX_PUBLISH` (e.g. `GRIMIX_PUBLISH=8080` or
+`GRIMIX_PUBLISH=127.0.0.1:3001`) in `.env` or the shell instead of `PORT`.
+
+Run **one** container only (see "Single instance only" above). Docker sends `SIGTERM` on stop;
+the server finishes open requests and exits within 10 seconds.
+
+### Behind a reverse proxy
+
+Put nginx, Caddy or Traefik in front for TLS, publish the port on localhost only
+(`GRIMIX_PUBLISH=127.0.0.1:3001`) and set `TRUST_PROXY=true`, so the rate limit uses the client IP
+from `X-Forwarded-For` (exactly one trusted hop). Use a number for chained proxies. Without a proxy
+keep `TRUST_PROXY=false`, otherwise clients could fake their IP.
+
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:3001;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+## PM2
+
+Build once, then let PM2 run the compiled `dist/server.js` with Node 24. Use **fork mode with a
+single instance** – PM2 cluster mode (`-i`, `exec_mode: 'cluster'`) is **not supported**, because
+challenges and tokens live in the memory of one process (no Redis yet).
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter @grimix/server... build
+cp packages/server/.env.example packages/server/.env   # set GRIMIX_SECRET and CORS_ORIGIN
+
+# either with the example ecosystem file (loads packages/server/.env via node --env-file)
+pm2 start packages/server/ecosystem.config.cjs
+
+# or directly
+cd packages/server
+pm2 start dist/server.js --name grimix-server --node-args="--env-file=.env"
+
+pm2 save && pm2 startup   # restart on boot
+```
+
+See [`ecosystem.config.cjs`](./ecosystem.config.cjs). After `.env` changes run
+`pm2 restart grimix-server`. Behind a reverse proxy set `TRUST_PROXY=true` as described above.
+
 ## Verifying a token from your website backend
 
 The widget puts the token into a hidden form field. Your backend sends it to Grimix **once** and

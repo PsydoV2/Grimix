@@ -1,0 +1,27 @@
+# Keep the Docker build context small and free of secrets.
+**/node_modules
+**/dist
+**/out
+**/.next
+**/coverage
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+.git
+.github
+.claude
+.vscode
+.idea
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/.DS_Store
+# Large generated assets of the web app / vision dev server
+**/public/mediapipe
+**/public/models
+**/*.wasm
+**/*.task
+# Docker files themselves are not needed inside the image
+**/Dockerfile
+**/docker-compose*.yml
