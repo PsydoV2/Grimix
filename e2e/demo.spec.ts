@@ -5,11 +5,13 @@
  */
 import { expect, test } from '@playwright/test';
 import {
+  holdSpaceUntilSolved,
   recordCspViolations,
   recordRequests,
   solveWithKeyboard,
   verifyToken,
   waitForWidget,
+  widgetState,
 } from './helpers';
 
 test.describe('landing page demo with the keyboard driver', () => {
@@ -39,6 +41,20 @@ test.describe('landing page demo with the keyboard driver', () => {
 
     const complete = await completeResponse;
     expect(complete.status()).toBe(200);
+    // Privacy: /complete carries only IDs, hold times and the optional stats – nothing visual.
+    const sent = complete.request().postDataJSON() as {
+      steps: Record<string, unknown>[];
+      clientStats?: Record<string, unknown>;
+    };
+    expect(Object.keys(sent).sort()).toEqual(
+      ['challengeId', 'clientStats', 'steps'].filter((k) => k in sent),
+    );
+    for (const step of sent.steps) {
+      expect(Object.keys(step).sort()).toEqual(['completedAtMs', 'heldMs', 'id']);
+    }
+    if (sent.clientStats) {
+      expect(Object.keys(sent.clientStats).sort()).toEqual(['delegate', 'fps', 'inferenceMs']);
+    }
     const { token } = (await complete.json()) as { token: string };
     expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/); // 32 random bytes, base64url
 
@@ -89,5 +105,32 @@ test.describe('landing page demo with the keyboard driver', () => {
       .evaluate((el) => (el as unknown as { validationMessage: string }).validationMessage);
     expect(message.length).toBeGreaterThan(0);
     await expect(page.getByTestId('grimix-token')).toHaveCount(0);
+  });
+
+  test('"Test without camera" fires the fallback and the keyboard demo still solves', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await waitForWidget(page);
+    const fallback = page
+      .locator('grimix-captcha')
+      .evaluate(
+        (el) =>
+          new Promise<string>((resolve) =>
+            el.addEventListener(
+              'grimix-fallback',
+              (e) => resolve((e as CustomEvent<{ reason: string }>).detail.reason),
+              { once: true },
+            ),
+          ),
+      );
+    await page.getByRole('button', { name: 'Test without camera' }).click();
+    expect(await fallback).toBe('user-choice');
+    expect(await widgetState(page)).toBe('fallback');
+
+    await page.getByRole('button', { name: 'Try the keyboard demo instead' }).click();
+    await expect(page.locator('grimix-captcha')).toHaveAttribute('driver', 'mock');
+    await holdSpaceUntilSolved(page);
+    await expect(page.getByText('Token received. The form can be sent now.')).toBeVisible();
   });
 });

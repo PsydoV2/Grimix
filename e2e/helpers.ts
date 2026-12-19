@@ -59,11 +59,16 @@ export async function verifyToken(
   return { status: response.status, body: await response.json() };
 }
 
-/** Solves the current captcha with the keyboard (mock) driver by holding Space. */
+/** Solves the current captcha with the keyboard (mock) driver: click Start, then hold Space. */
 export async function solveWithKeyboard(page: Page): Promise<void> {
   const widget = page.locator('grimix-captcha');
   await expect(widget.locator('button.start')).toBeVisible();
   await widget.locator('button.start').click();
+  await holdSpaceUntilSolved(page);
+}
+
+/** Waits for the first instruction, then holds Space ("the requested pose") until success. */
+export async function holdSpaceUntilSolved(page: Page): Promise<void> {
   await expect.poll(() => widgetState(page), { timeout: 15_000 }).toBe('instruction');
   // Drop focus from any button (Space must not activate one), then hold "the requested pose".
   await page.evaluate(() => {
