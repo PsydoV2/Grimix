@@ -736,6 +736,9 @@ export class GrimixCaptcha extends Base {
   private fallback(reason: GrimixFallbackReason): void {
     this.runId++;
     this.cleanup();
+    // The alternative replaces this captcha: a token from an earlier solve must not stay in the form.
+    this._token = null;
+    this.syncForm();
     const t = this.t;
     const message = {
       unsupported: t.fallbackUnsupported,

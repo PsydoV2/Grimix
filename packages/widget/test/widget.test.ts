@@ -243,6 +243,20 @@ describe('<grimix-captcha> with the mock driver against the real server', () => 
     expect(of<GrimixFallbackDetail>('grimix-fallback')).toEqual([{ reason: 'user-choice' }]);
   });
 
+  it('useAlternative() after a solve clears the token, so the form is blocked again', async () => {
+    const { el } = mount({}, mock);
+    el.start();
+    await waitForState(el, 'instruction');
+    mock.press('current');
+    await driveUntil(el, (ms) => mock.advance(ms), ['success']);
+    expect(el.token).not.toBeNull();
+    el.useAlternative();
+    expect(el.state).toBe('fallback');
+    expect(el.token).toBeNull();
+    expect(el.value).toBe('');
+    expect(el.checkValidity()).toBe(false);
+  });
+
   it('reset() returns to idle and clears the token', async () => {
     const { el } = mount({}, mock);
     el.start();
