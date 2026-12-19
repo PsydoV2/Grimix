@@ -12,6 +12,8 @@ apps/web/public/mediapipe/
 apps/web/public/models/
 packages/vision/dev/public/mediapipe/
 packages/vision/dev/public/models/
+packages/widget/examples/public/mediapipe/
+packages/widget/examples/public/models/
 playwright-report/
 test-results/
 .DS_Store
