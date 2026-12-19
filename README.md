@@ -141,8 +141,8 @@ or the production build you just made (`apps/web/out/` is plain static files):
 pnpm --filter @grimix/web start      # = npx serve@14 out -l 3000
 ```
 
-Open **<http://localhost:3000>** and press Start. No camera (or no desire to be filmed by your
-own laptop)? Open **<http://localhost:3000/?mock>** or press _Keyboard demo_: hold `Space` for
+Open **<http://localhost:3000>** and tick "I'm human". No camera (or no desire to be filmed by your
+own laptop)? Open **<http://localhost:3000/?mock>** or pick _Keyboard_ under _Demo options_: hold `Space` for
 the pose that is asked for.
 
 > If port 3000 is taken, `serve` silently picks a random port – check its output – and you have to
@@ -466,7 +466,7 @@ Tests live next to each package (`packages/*/test`, `apps/web/test`, `tools/bypa
 - **bypass-demo** – the localhost guard, and an end-to-end solve against the real server.
 - **e2e** (`e2e/`, Playwright, Chromium) – the static export `apps/web/out` plus the real backend on
   `localhost:3001` (the API URL the page is built for): keyboard-driver solve, token in the form,
-  `/verify` success and replay, blocked submit without token, the "Test without camera" flow, the
+  `/verify` success and replay, blocked submit without token, the "No camera?" fallback flow, the
   360 px layout, a **privacy check** (any request to an origin other than the page and the API
   fails the test) and the real camera path with Chromium's fake camera (model + WASM from the own
   origin, no CSP violations, camera tracks stopped on `reset()`). One-time setup:
