@@ -9,8 +9,11 @@ import {
   Security,
   UnderTheHood,
 } from '@/components/Sections';
+import { highlightSnippets } from '@/lib/highlight';
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Runs at build time only (static export): the browser gets the finished HTML.
+  const highlighted = await highlightSnippets();
   return (
     <LangProvider>
       <div className="page" id="top">
@@ -24,7 +27,7 @@ export default function HomePage() {
           </div>
           <HowItWorks />
           <UnderTheHood />
-          <Quickstart />
+          <Quickstart highlighted={highlighted} />
           <Security />
         </main>
         <Footer />

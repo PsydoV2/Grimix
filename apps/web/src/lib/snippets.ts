@@ -1,6 +1,17 @@
 /** Copy-paste snippets for the Quickstart section (code is the same in both languages). */
 
-export const HTML_SNIPPET = `<form action="/signup" method="post">
+export type SnippetId = 'html' | 'react' | 'verify' | 'docker';
+
+export interface Snippet {
+  id: SnippetId;
+  /** Shiki language id. */
+  lang: 'html' | 'tsx' | 'ts' | 'yaml';
+  /** File name shown above the code. */
+  file: string;
+  code: string;
+}
+
+const HTML_SNIPPET = `<form action="/signup" method="post">
   <input type="email" name="email" required />
   <grimix-captcha api-url="https://grimix.example.com/api" lang="en"></grimix-captcha>
   <button type="submit">Sign up</button>
@@ -9,7 +20,7 @@ export const HTML_SNIPPET = `<form action="/signup" method="post">
 <!-- dist/ of @grimix/widget, models + WASM under assets-base (default "/") -->
 <script src="/grimix/grimix-captcha.iife.js" defer></script>`;
 
-export const REACT_SNIPPET = `'use client';
+const REACT_SNIPPET = `'use client';
 import { useEffect } from 'react';
 
 // Copy @grimix/widget/dist to public/grimix/ (plus models + WASM to public/).
@@ -29,12 +40,24 @@ export function SignupCaptcha() {
       lang="en"
     />
   );
-}
+}`;
 
-// Your backend, never the browser:
-// POST /api/verify  Authorization: Bearer $GRIMIX_SECRET  { "token": "…" }`;
+const VERIFY_SNIPPET = `// On your server, never in the browser: the secret must stay private.
+export async function verifyGrimix(token: string): Promise<boolean> {
+  const res = await fetch('https://grimix.example.com/api/verify', {
+    method: 'POST',
+    headers: {
+      Authorization: \`Bearer \${process.env.GRIMIX_SECRET}\`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ token }),
+  });
+  if (!res.ok) throw new Error(\`Grimix verify failed: HTTP \${res.status}\`);
+  const result = (await res.json()) as { success: boolean; reason?: string };
+  return result.success; // single-use: a second call answers { success: false, reason: 'used' }
+}`;
 
-export const DOCKER_SNIPPET = `# packages/server/docker-compose.yml (excerpt)
+const DOCKER_SNIPPET = `# packages/server/docker-compose.yml (excerpt)
 services:
   grimix-server:
     build:
@@ -42,12 +65,18 @@ services:
       dockerfile: packages/server/Dockerfile
     init: true
     restart: unless-stopped
-    env_file: .env          # GRIMIX_SECRET, CORS_ORIGIN
+    env_file: .env # GRIMIX_SECRET, CORS_ORIGIN
     ports:
       - '\${GRIMIX_PUBLISH:-3001}:3001'
     read_only: true
     cap_drop: [ALL]
 
-# then:
-#   docker compose -f packages/server/docker-compose.yml up -d --build
-#   curl http://localhost:3001/health`;
+# docker compose -f packages/server/docker-compose.yml up -d --build
+# curl http://localhost:3001/health`;
+
+export const SNIPPETS: readonly Snippet[] = [
+  { id: 'html', lang: 'html', file: 'signup.html', code: HTML_SNIPPET },
+  { id: 'react', lang: 'tsx', file: 'SignupCaptcha.tsx', code: REACT_SNIPPET },
+  { id: 'verify', lang: 'ts', file: 'verify-grimix.ts', code: VERIFY_SNIPPET },
+  { id: 'docker', lang: 'yaml', file: 'docker-compose.yml', code: DOCKER_SNIPPET },
+];
