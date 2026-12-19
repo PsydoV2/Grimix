@@ -30,6 +30,8 @@ export interface Messages {
   errorModel: string;
   errorCamera: string;
   mockTitle: string;
+  modelFace: string;
+  modelHand: string;
   mockHint: string;
   fallbackUnsupported: string;
   fallbackPermission: string;
@@ -87,6 +89,8 @@ const de: Messages = {
   errorModel: 'Die KI ließ sich nicht laden.',
   errorCamera: 'Die Kamera ist gerade belegt oder streikt.',
   mockTitle: 'Mock-Modus (ohne Kamera)',
+  modelFace: 'Gesicht',
+  modelHand: 'Hand',
   mockHint: 'Pose halten: Tasten 1–9, 0, - oder Leertaste für die aktuelle Pose',
   fallbackUnsupported: 'Dein Browser kann hier keine Kamera nutzen.',
   fallbackPermission: 'Ohne Kamera geht es leider nicht. Kein Problem, nutz die Alternative.',
@@ -143,6 +147,8 @@ const en: Messages = {
   errorModel: 'The AI could not be loaded.',
   errorCamera: 'The camera is busy or not cooperating.',
   mockTitle: 'Mock mode (no camera)',
+  modelFace: 'Face',
+  modelHand: 'Hand',
   mockHint: 'Hold a pose: keys 1–9, 0, - or Space for the current pose',
   fallbackUnsupported: "Your browser can't use a camera here.",
   fallbackPermission: 'No camera, no grimace. No worries, use the alternative.',
@@ -195,10 +201,6 @@ export function resolveLang(attr: string | null | undefined, languages?: readonl
 
 export function poseLabel(id: ChallengeId, lang: Lang): string {
   return CHALLENGES[id].label[lang];
-}
-
-export function poseEmoji(id: ChallengeId): string {
-  return CHALLENGES[id].emoji;
 }
 
 /** Picks one variant at random. */

@@ -49,7 +49,12 @@ export const STYLES = /* css */ `
 }
 
 .head { display: flex; align-items: center; gap: 10px; }
-.logo { font-size: 22px; line-height: 1; }
+.logo {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: calc(var(--_radius) - 6px);
+  color: var(--_accent); background: color-mix(in srgb, var(--_accent) 12%, transparent);
+}
+.logo svg { width: 22px; height: 22px; }
 .title { margin: 0; font-weight: 650; font-size: 16px; }
 .sub { margin: 2px 0 0; color: var(--_muted); font-size: 13px; }
 
@@ -74,7 +79,8 @@ export const STYLES = /* css */ `
   text-align: center; padding: 12px;
   font-size: 13px; color: var(--_muted);
 }
-.mock .bot { font-size: 40px; }
+.mock .bot { justify-self: center; color: var(--_fg); opacity: 0.7; }
+.mock .bot svg { width: 36px; height: 36px; display: block; }
 .mock kbd {
   font: inherit; font-size: 12px;
   border: 1px solid var(--_line); border-bottom-width: 2px;
@@ -106,8 +112,11 @@ export const STYLES = /* css */ `
   width: 46px; height: 46px; border-radius: 50%;
   background: var(--_bg);
 }
-.ring .emoji { grid-area: 1 / 1; font-size: 26px; line-height: 1; position: relative; }
+.ring .icon { grid-area: 1 / 1; position: relative; display: grid; color: var(--_fg); }
+.ring .icon svg { width: 24px; height: 24px; }
 .ring.done { background: var(--_ok); }
+.ring.done .icon { color: var(--_ok); }
+.state-error .ring .icon { color: var(--_err); }
 .text { min-width: 0; }
 .message { margin: 0; font-weight: 600; }
 .detail { margin: 2px 0 0; color: var(--_muted); font-size: 13px; }

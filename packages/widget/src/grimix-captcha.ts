@@ -32,7 +32,8 @@ import {
   type DriverSession,
   type GrimixDriver,
 } from './driver.js';
-import { MESSAGES, pick, poseEmoji, poseLabel, resolveLang, type Messages } from './i18n.js';
+import { MESSAGES, pick, poseLabel, resolveLang, type Messages } from './i18n.js';
+import { setIcon, type IconName } from './icons.js';
 import { createMockDriver, type MockDriver } from './mock-driver.js';
 import { ValueBars, clearCanvas, drawLandmarks } from './overlay.js';
 import {
@@ -78,18 +79,18 @@ const BUSY_STATES: ReadonlySet<WidgetState> = new Set([
 const TEMPLATE = `
 <div class="box" part="container" tabindex="-1">
   <div class="head">
-    <span class="logo" aria-hidden="true">🤪</span>
+    <span class="logo" aria-hidden="true"></span>
     <div><p class="title"></p><p class="sub"></p></div>
   </div>
   <div class="stage" part="stage" hidden>
     <video part="video" playsinline muted autoplay></video>
     <canvas class="overlay" hidden aria-hidden="true"></canvas>
-    <div class="mock" hidden><span class="bot" aria-hidden="true">🤖</span><strong class="mock-title"></strong><span class="mock-hint"></span></div>
+    <div class="mock" hidden><span class="bot" aria-hidden="true"></span><strong class="mock-title"></strong><span class="mock-hint"></span></div>
     <div class="timer" hidden></div>
     <div class="hint" hidden></div>
   </div>
   <div class="task" hidden>
-    <div class="ring" aria-hidden="true"><span class="emoji"></span></div>
+    <div class="ring" aria-hidden="true"><span class="icon"></span></div>
     <div class="text"><p class="message" part="message"></p><p class="detail"></p></div>
   </div>
   <div class="live" aria-live="polite" role="status"></div>
@@ -118,7 +119,7 @@ type Refs = {
   hint: HTMLElement;
   task: HTMLElement;
   ring: HTMLElement;
-  emoji: HTMLElement;
+  icon: HTMLElement;
   message: HTMLElement;
   detail: HTMLElement;
   live: HTMLElement;
@@ -211,7 +212,7 @@ export class GrimixCaptcha extends Base {
       hint: $('.hint'),
       task: $('.task'),
       ring: $('.ring'),
-      emoji: $('.emoji'),
+      icon: $('.icon'),
       message: $('.message'),
       detail: $('.detail'),
       live: $('.live'),
@@ -226,6 +227,8 @@ export class GrimixCaptcha extends Base {
       board: $<HTMLOListElement>('.board'),
       note: $('.note'),
     };
+    setIcon($('.logo'), 'logo');
+    setIcon($('.bot'), 'keyboard');
     this.bars = new ValueBars(this.refs.bars);
     this.internals = tryAttachInternals(this);
     this.refs.start.addEventListener('click', () => void this.start());
@@ -964,20 +967,19 @@ export class GrimixCaptcha extends Base {
     r.bars.hidden = !this.debug || !ACTIVE_STATES.has(state);
     r.timer.hidden = !(speedrun && ACTIVE_STATES.has(state));
 
-    // Task line: emoji/ring + message + detail.
+    // Task line: icon/ring + message + detail.
     let message = '';
     let detail = '';
-    let emoji = '';
+    let icon: IconName | null = null;
     if (ACTIVE_STATES.has(state) && target && seq) {
-      emoji = poseEmoji(target);
+      icon = modelForChallenge(target);
       message = state === 'step-done' ? this.stepDoneText : poseLabel(target, lang);
       detail =
         state === 'holding'
           ? `${t.hold} · ${t.stepOf(seq.currentIndex + 1, seq.steps.length)}`
           : t.stepOf(seq.currentIndex + 1, seq.steps.length);
       if (state === 'step-done') {
-        const done = seq.steps[seq.currentIndex - 1];
-        emoji = done ? poseEmoji(done) : '✅';
+        icon = 'check';
         detail = `${poseLabel(target, lang)} · ${t.stepOf(seq.currentIndex + 1, seq.steps.length)}`;
       }
     } else {
@@ -986,11 +988,11 @@ export class GrimixCaptcha extends Base {
           message = this.notice?.message ?? '';
           break;
         case 'requesting-camera':
-          emoji = '📷';
+          icon = 'camera';
           message = t.requestingCamera;
           break;
         case 'loading-model':
-          emoji = '🧠';
+          icon = 'model';
           message =
             this.notice?.message ??
             (this.loadProgress === null
@@ -998,26 +1000,26 @@ export class GrimixCaptcha extends Base {
               : t.loadingModelProgress(Math.round(this.loadProgress * 100)));
           break;
         case 'verifying':
-          emoji = '🔍';
+          icon = 'verify';
           message = t.verifying;
           break;
         case 'success':
-          emoji = speedrun ? '🏁' : '✅';
+          icon = speedrun ? 'flag' : 'check';
           message = this.notice?.message ?? '';
           break;
         case 'error':
-          emoji = '🙃';
+          icon = 'alert';
           message = this.notice?.message ?? t.errorGeneric;
           break;
         case 'fallback':
-          emoji = '🫥';
+          icon = 'fallback';
           message = this.notice?.message ?? '';
           break;
       }
     }
     r.task.hidden = !message;
-    this.setText(r.emoji, emoji);
-    r.ring.hidden = !emoji;
+    setIcon(r.icon, icon);
+    r.ring.hidden = !icon;
     r.ring.classList.toggle('done', state === 'step-done' || state === 'success');
     this.setText(r.message, message);
     this.setText(r.detail, detail);
@@ -1073,7 +1075,7 @@ export class GrimixCaptcha extends Base {
     this.refs.board.replaceChildren(
       ...entries.map((e) => {
         const li = document.createElement('li');
-        li.textContent = `${t.seconds(e.timeMs)} s ${e.model === 'face' ? '😁' : '✋'}`;
+        li.textContent = `${t.seconds(e.timeMs)} s · ${e.model === 'face' ? t.modelFace : t.modelHand}`;
         if (latest && e.at === latest.at && e.timeMs === latest.timeMs) li.className = 'new';
         return li;
       }),
