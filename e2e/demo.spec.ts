@@ -107,7 +107,7 @@ test.describe('landing page demo with the keyboard driver', () => {
     await expect(page.getByTestId('grimix-token')).toHaveCount(0);
   });
 
-  test('"Test without camera" fires the fallback and the keyboard demo still solves', async ({
+  test('"No camera?" in the widget fires the fallback and the keyboard demo still solves', async ({
     page,
   }) => {
     await page.goto('/');
@@ -124,7 +124,7 @@ test.describe('landing page demo with the keyboard driver', () => {
             ),
           ),
       );
-    await page.getByRole('button', { name: 'Test without camera' }).click();
+    await page.locator('grimix-captcha').locator('button.alt').click();
     expect(await fallback).toBe('user-choice');
     expect(await widgetState(page)).toBe('fallback');
 

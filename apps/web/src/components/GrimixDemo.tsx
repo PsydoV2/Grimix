@@ -159,13 +159,6 @@ export function GrimixDemo() {
     setMock(keyboard);
   };
 
-  const testWithoutCamera = () => {
-    // Same path as the widget's own "use alternative" button, so `grimix-fallback` fires.
-    const widget = widgetRef.current;
-    if (widget) widget.useAlternative();
-    else setFallback('user-choice');
-  };
-
   const startKeyboardDemo = () => {
     clearRun();
     setMock(true);
@@ -195,62 +188,13 @@ export function GrimixDemo() {
         </h2>
 
         <div className="card">
-          <div className="card__bar" role="group" aria-label={t.demo.controls}>
-            <div className="segmented" role="radiogroup" aria-label={t.demo.mode}>
-              {(['captcha', 'speedrun'] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={mode === value}
-                  className="segmented__option"
-                  onClick={() => chooseMode(value)}
-                >
-                  {value === 'captcha' ? t.demo.captcha : t.demo.speedrun}
-                </button>
-              ))}
-            </div>
-            <div className="card__tools">
-              <div className="segmented" role="radiogroup" aria-label={t.demo.input}>
-                {([false, true] as const).map((keyboard) => (
-                  <button
-                    key={String(keyboard)}
-                    type="button"
-                    role="radio"
-                    aria-checked={mock === keyboard}
-                    className="segmented__option"
-                    onClick={() => chooseInput(keyboard)}
-                  >
-                    {keyboard ? t.demo.keyboard : t.demo.camera}
-                  </button>
-                ))}
-              </div>
-              <label className="switch" title={t.demo.aiVisionHint}>
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={debug}
-                  onChange={(event) => setDebug(event.target.checked)}
-                  aria-describedby={`${ids}-ai-hint`}
-                />
-                <span className="switch__track" aria-hidden="true" />
-                <span>{t.demo.aiVision}</span>
-              </label>
-              <span className="visually-hidden" id={`${ids}-ai-hint`}>
-                {t.demo.aiVisionHint}
-              </span>
-            </div>
-          </div>
-
           <form
             className="card__body signup"
             ref={formRef}
             onSubmit={onSubmit}
             noValidate={speedrun}
           >
-            {speedrun ? (
-              <p className="hint">{t.demo.speedrunHint}</p>
-            ) : (
+            {speedrun ? null : (
               <>
                 <p className="signup__legend">{t.form.legend}</p>
                 <label className="field">
@@ -306,12 +250,54 @@ export function GrimixDemo() {
           {speedrun && <Leaderboard entries={board} lastRun={lastRun} />}
         </div>
 
-        <p className="demo__foot">
-          <span>{t.demo.noCameraLead}</span>{' '}
-          <button type="button" className="textbutton" onClick={testWithoutCamera}>
-            {t.demo.noCamera}
-          </button>
-        </p>
+        <details className="options">
+          <summary>{t.demo.options}</summary>
+          <div className="options__body" role="group" aria-label={t.demo.controls}>
+            <div className="options__row">
+              <span id={`${ids}-input`}>{t.demo.input}</span>
+              <div className="segmented" role="radiogroup" aria-labelledby={`${ids}-input`}>
+                {([false, true] as const).map((keyboard) => (
+                  <button
+                    key={String(keyboard)}
+                    type="button"
+                    role="radio"
+                    aria-checked={mock === keyboard}
+                    className="segmented__option"
+                    onClick={() => chooseInput(keyboard)}
+                  >
+                    {keyboard ? t.demo.keyboard : t.demo.camera}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="options__row switch">
+              <span>
+                {t.demo.aiVision}
+                <small>{t.demo.aiVisionHint}</small>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={debug}
+                onChange={(event) => setDebug(event.target.checked)}
+              />
+              <span className="switch__track" aria-hidden="true" />
+            </label>
+            <label className="options__row switch">
+              <span>
+                {t.demo.speedrun}
+                <small>{t.demo.speedrunHint}</small>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={speedrun}
+                onChange={(event) => chooseMode(event.target.checked ? 'speedrun' : 'captcha')}
+              />
+              <span className="switch__track" aria-hidden="true" />
+            </label>
+          </div>
+        </details>
       </section>
 
       <StatsPanel

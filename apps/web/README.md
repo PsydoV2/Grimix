@@ -22,7 +22,7 @@ pnpm --filter @grimix/web dev
   The page imports the widget at runtime from `/grimix/grimix-captcha.js` inside `useEffect`
   instead of bundling it (see `docs/DECISIONS.md`, WP4).
 
-Without a camera: add `?mock` to the URL or press **Keyboard demo** (hold Space for the requested
+Without a camera: add `?mock` to the URL or choose **Keyboard** under **Demo options** (hold Space for the requested
 pose). The camera works on `localhost` or HTTPS only.
 
 ## Build

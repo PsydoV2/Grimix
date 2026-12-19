@@ -18,14 +18,11 @@ export interface Messages {
     controls: string;
     aiVision: string;
     aiVisionHint: string;
-    mode: string;
-    captcha: string;
+    options: string;
     speedrun: string;
     input: string;
     camera: string;
     keyboard: string;
-    noCameraLead: string;
-    noCamera: string;
     speedrunHint: string;
     loading: string;
   };
@@ -147,16 +144,13 @@ const en: Messages = {
     label: 'Live demo',
     controls: 'Demo options',
     aiVision: 'AI vision',
-    aiVisionHint: 'Draws what the model sees: face mesh or hand skeleton, plus raw scores.',
-    mode: 'Mode',
-    captcha: 'Captcha',
-    speedrun: 'Speedrun',
+    aiVisionHint: 'Face mesh or hand skeleton, plus the raw scores.',
+    options: 'Demo options',
+    speedrun: 'Speedrun mode',
     input: 'Input',
     camera: 'Camera',
     keyboard: 'Keyboard',
-    noCameraLead: 'What do people without a camera see?',
-    noCamera: 'Test without camera',
-    speedrunHint: 'Five poses, one stopwatch. Your times stay in this browser and nowhere else.',
+    speedrunHint: 'Five poses against the clock. Times stay in this browser.',
     loading: 'Loading the widget…',
   },
   form: {
@@ -195,7 +189,7 @@ const en: Messages = {
     inference: 'Inference per frame',
     delegate: 'Runs on',
     model: 'Model',
-    waiting: 'Press Start in the widget and the numbers come alive.',
+    waiting: 'Tick “I’m human” in the widget and the numbers come alive.',
     mockModel: 'none (keyboard demo)',
     videoSent: 'Video data sent to the server',
     devtools:
@@ -361,17 +355,13 @@ const de: Messages = {
     label: 'Live-Demo',
     controls: 'Demo-Optionen',
     aiVision: 'KI-Sicht',
-    aiVisionHint: 'Zeigt, was das Modell sieht: Gesichtsnetz oder Hand-Skelett, dazu die Rohwerte.',
-    mode: 'Modus',
-    captcha: 'Captcha',
-    speedrun: 'Speedrun',
+    aiVisionHint: 'Gesichtsnetz oder Hand-Skelett, dazu die Rohwerte.',
+    options: 'Demo-Optionen',
+    speedrun: 'Speedrun-Modus',
     input: 'Eingabe',
     camera: 'Kamera',
     keyboard: 'Tastatur',
-    noCameraLead: 'Was sehen Menschen ohne Kamera?',
-    noCamera: 'Ohne Kamera testen',
-    speedrunHint:
-      'Fünf Posen, eine Stoppuhr. Deine Zeiten bleiben in diesem Browser und nirgends sonst.',
+    speedrunHint: 'Fünf Posen gegen die Uhr. Zeiten bleiben in diesem Browser.',
     loading: 'Widget wird geladen…',
   },
   form: {
@@ -410,7 +400,7 @@ const de: Messages = {
     inference: 'Inferenz pro Bild',
     delegate: 'Läuft auf',
     model: 'Modell',
-    waiting: 'Drück im Widget auf Starten, dann kommen hier die Zahlen.',
+    waiting: 'Klick im Widget auf „Ich bin ein Mensch“, dann kommen hier die Zahlen.',
     mockModel: 'keins (Tastatur-Demo)',
     videoSent: 'Videodaten an den Server',
     devtools:

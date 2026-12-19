@@ -352,23 +352,86 @@ pre {
   min-width: 0;
 }
 
-/* Toolbar across the top of the demo card: mode on the left, input and overlay on the right. */
-.card__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0;
-  padding: 10px calc(var(--card-pad) - 6px);
-  border-bottom: 1px solid var(--line);
+/* Collapsed demo settings under the card. */
+.options {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
 }
 
-.card__tools {
+.options summary {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.options summary::-webkit-details-marker {
+  display: none;
+}
+
+.options summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.options[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.options summary:hover,
+.options[open] summary {
+  color: var(--text);
+}
+
+.options__body {
+  display: grid;
+  padding: 0 16px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.options__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.options__row + .options__row {
+  border-top: 1px solid var(--line);
+}
+
+.options__row small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.options__row.switch {
+  color: var(--text);
+}
+
+.options__row.switch input {
+  right: 0;
 }
 
 .card__body {
@@ -419,8 +482,7 @@ grimix-captcha {
   --grimix-radius: var(--radius);
   --grimix-font: var(--font-sans);
   display: block;
-  max-width: none;
-  min-height: 120px;
+  min-height: 70px;
 }
 
 .lock {
@@ -496,28 +558,6 @@ grimix-captcha {
 .hint {
   font-size: 14px;
   color: var(--muted);
-}
-
-.demo__foot {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.textbutton {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.textbutton:hover {
-  color: var(--text);
 }
 
 .notice {
