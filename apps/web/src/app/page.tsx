@@ -1,5 +1,6 @@
 import { GrimixDemo } from '@/components/GrimixDemo';
 import { LangProvider } from '@/components/LangProvider';
+import { LaunchVideo } from '@/components/LaunchVideo';
 import {
   Footer,
   Header,
@@ -25,6 +26,7 @@ export default async function HomePage() {
               <GrimixDemo />
             </div>
           </div>
+          <LaunchVideo />
           <HowItWorks />
           <UnderTheHood />
           <Quickstart highlighted={highlighted} />

@@ -840,6 +840,63 @@ grimix-captcha {
   color: var(--muted);
 }
 
+/* Launch video */
+
+.film__frame {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  /* Reserved up front, so attaching the video later causes no layout shift. */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #13111c;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+}
+
+.film__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film__mute {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #eeecf6;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.film__mute svg {
+  width: 18px;
+  height: 18px;
+}
+
+.film__mute:hover {
+  background: rgb(0 0 0 / 0.75);
+  /* Fixed light violet: the button is always dark, also in the light theme. */
+  color: #b8a6ff;
+}
+
+.film__mute:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* How it works */
 
 .how__grid {

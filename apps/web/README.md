@@ -43,6 +43,7 @@ pnpm --filter @grimix/web build   # or `pnpm build` in the repo root
 | Variable                     | Default                     | Meaning                                                         |
 | ---------------------------- | --------------------------- | --------------------------------------------------------------- |
 | `NEXT_PUBLIC_GRIMIX_API_URL` | `http://localhost:3001/api` | Grimix API base URL, **inlined at build time** (also in the CSP) |
+| `NEXT_PUBLIC_SITE_URL`       | `http://localhost:3000`     | Public origin of the page, used for absolute Open Graph image URLs |
 
 The server must allow the page's origin: `CORS_ORIGIN=http://localhost:3000` locally, or e.g.
 `CORS_ORIGIN=https://grimix.example.com` in production. Rebuild the page after changing the API

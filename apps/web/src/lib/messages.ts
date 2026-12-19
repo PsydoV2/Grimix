@@ -10,7 +10,7 @@ export interface TitledText {
 }
 
 export interface Messages {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; imageAlt: string };
   nav: { skip: string; github: string; language: string; sections: string };
   hero: { lead: string; title: string; lede: string; promise: string };
   demo: {
@@ -63,6 +63,7 @@ export interface Messages {
     status: string;
     networkError: string;
   };
+  video: { title: string; intro: string; label: string; mute: string; unmute: string };
   how: {
     title: string;
     intro: string;
@@ -124,6 +125,7 @@ const en: Messages = {
     title: 'Grimix – What captchas could look like today',
     description:
       'A playful captcha: pull a face or make a gesture, and a small AI recognises it right in your browser. Not a single video frame leaves your device.',
+    imageAlt: 'Pull a face. A tiny AI spots it live in your browser: the Grimix captcha asks for a big smile and tracks a face mesh.',
   },
   nav: {
     skip: 'Skip to the demo',
@@ -196,6 +198,13 @@ const en: Messages = {
     down: 'received',
     status: 'Status',
     networkError: 'network error',
+  },
+  video: {
+    title: 'Grimix in 23 seconds',
+    intro: 'No camera handy right now? Here is the whole thing in one short clip.',
+    label: 'Launch video: Grimix in 23 seconds',
+    mute: 'Mute video',
+    unmute: 'Unmute video',
   },
   how: {
     title: 'How it works',
@@ -333,6 +342,7 @@ const de: Messages = {
     title: 'Grimix – So könnten Captchas heute aussehen',
     description:
       'Ein verspieltes Captcha: Grimasse ziehen oder Geste zeigen, und eine kleine KI erkennt sie direkt im Browser. Kein einziges Videobild verlässt dein Gerät.',
+    imageAlt: 'Pull a face. A tiny AI spots it live in your browser: Das Grimix-Captcha bittet um ein breites Lächeln und verfolgt ein Gesichtsnetz.',
   },
   nav: {
     skip: 'Zur Demo springen',
@@ -405,6 +415,13 @@ const de: Messages = {
     down: 'empfangen',
     status: 'Status',
     networkError: 'Netzwerkfehler',
+  },
+  video: {
+    title: 'Grimix in 23 Sekunden',
+    intro: 'Gerade keine Kamera zur Hand? Hier ist alles in einem kurzen Clip.',
+    label: 'Launch-Video: Grimix in 23 Sekunden',
+    mute: 'Video stummschalten',
+    unmute: 'Ton einschalten',
   },
   how: {
     title: 'So funktioniert’s',
