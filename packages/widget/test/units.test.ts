@@ -49,18 +49,18 @@ describe('i18n', () => {
     expect(Object.keys(MESSAGES.de).sort()).toEqual(Object.keys(MESSAGES.en).sort());
     for (const lang of ['de', 'en'] as const) {
       for (const [key, value] of Object.entries(MESSAGES[lang])) {
-        if (Array.isArray(value)) expect(value.length, key).toBeGreaterThan(1);
+        if (Array.isArray(value)) expect(value.length, key).toBeGreaterThan(0);
         else if (typeof value === 'string') expect(value.length, key).toBeGreaterThan(0);
       }
     }
   });
 
-  it('contains the concept texts', () => {
-    expect(MESSAGES.de.failed).toContain('Hmm, das sah eher nach Montagmorgen aus. Nochmal?');
-    expect(MESSAGES.de.success).toContain(
-      'Eindeutig ein Mensch. Oder ein sehr talentierter Roboter.',
+  it('uses neutral captcha texts (serious tone, see DECISIONS.md)', () => {
+    expect(MESSAGES.de.success).toEqual(['Verifiziert']);
+    expect(MESSAGES.en.verified).toBe('Verified');
+    expect(MESSAGES.de.noDetection).toBe(
+      'Kein Gesicht und keine Hand erkannt. Mehr Licht oder näher ran.',
     );
-    expect(MESSAGES.de.noDetection).toBe('Ich sehe dich nicht. Mehr Licht oder näher ran?');
     expect(MESSAGES.de.shareText(MESSAGES.de.seconds(7400))).toBe(
       'Grimix-Speedrun: 7,4 s. Schaffst du das?',
     );
@@ -83,13 +83,13 @@ describe('i18n', () => {
     el.setAttribute('lang', 'de');
     document.body.append(el);
     const start = el.shadowRoot!.querySelector('button.start')!;
-    expect(start.textContent).toBe('Starten');
+    expect(start.textContent).toBe('Ich bin ein Mensch');
     el.setAttribute('lang', 'en');
-    expect(start.textContent).toBe('Start');
+    expect(start.textContent).toBe("I'm human");
     vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-CH']);
     el.removeAttribute('lang');
     expect(el.uiLang).toBe('de');
-    expect(start.textContent).toBe('Starten');
+    expect(start.textContent).toBe('Ich bin ein Mensch');
     el.remove();
   });
 });

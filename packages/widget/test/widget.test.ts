@@ -149,7 +149,9 @@ describe('<grimix-captcha> with the mock driver against the real server', () => 
     await mock.advance(600);
     const hint = shadow(el).querySelector('.hint') as HTMLElement;
     expect(hint.hidden).toBe(false);
-    expect(hint.textContent).toBe('Ich sehe dich nicht. Mehr Licht oder näher ran?');
+    expect(hint.textContent).toBe(
+      'Kein Gesicht und keine Hand erkannt. Mehr Licht oder näher ran.',
+    );
     mock.setPresent(true);
     await mock.advance(100);
     expect(hint.hidden).toBe(true);

@@ -37,7 +37,7 @@ Read-only: `state` (`WidgetState`), `token`, `value`, `form`, `validity`, `valid
 that long after receiving a challenge before `/complete` so fast 1-step solves don't hit the
 server's `MIN_SOLVE_MS` (1500).
 
-Methods: `start()` (same as the Start button), `reset()`, `useAlternative()` (same as the "Use alternative" button: stops the camera, clears any token and fires `grimix-fallback` with `user-choice`).
+Methods: `start()` (same as ticking "I'm human"), `reset()`, `useAlternative()` (same as the "No camera?" link: stops the camera, clears any token and fires `grimix-fallback` with `user-choice`).
 
 **Form:** `ElementInternals.setFormValue` with the token; while there is no token,
 `setValidity({ customError })` makes the browser block submit (`reportValidity` focuses the

@@ -78,36 +78,45 @@ const BUSY_STATES: ReadonlySet<WidgetState> = new Set([
 
 const TEMPLATE = `
 <div class="box" part="container" tabindex="-1">
-  <div class="head">
-    <span class="logo" aria-hidden="true"></span>
-    <div><p class="title"></p><p class="sub"></p></div>
+  <div class="head" hidden><p class="title"></p><p class="sub"></p></div>
+  <div class="bar">
+    <button type="button" class="start" part="button"><span class="cb" aria-hidden="true"></span><span class="label"></span></button>
+    <div class="status" hidden><span class="cb" aria-hidden="true"></span><span class="status-text"></span></div>
+    <div class="brand" aria-hidden="true"><span class="logo"></span><span class="brand-text"><strong>Grimix</strong><small></small></span></div>
   </div>
-  <div class="stage" part="stage" hidden>
-    <video part="video" playsinline muted autoplay></video>
-    <canvas class="overlay" hidden aria-hidden="true"></canvas>
-    <div class="mock" hidden><span class="bot" aria-hidden="true"></span><strong class="mock-title"></strong><span class="mock-hint"></span></div>
-    <div class="timer" hidden></div>
-    <div class="hint" hidden></div>
-  </div>
-  <div class="task" hidden>
-    <div class="ring" aria-hidden="true"><span class="icon"></span></div>
-    <div class="text"><p class="message" part="message"></p><p class="detail"></p></div>
+  <div class="body">
+    <div class="stage" part="stage" hidden>
+      <video part="video" playsinline muted autoplay></video>
+      <canvas class="overlay" hidden aria-hidden="true"></canvas>
+      <div class="mock" hidden><span class="bot" aria-hidden="true"></span><strong class="mock-title"></strong><span class="mock-hint"></span></div>
+      <div class="timer" hidden></div>
+      <div class="hint" hidden></div>
+    </div>
+    <div class="task" hidden>
+      <div class="ring" aria-hidden="true"><span class="icon"></span></div>
+      <div class="text"><p class="message" part="message"></p><p class="detail"></p></div>
+    </div>
+    <div class="progress" hidden><span></span></div>
+    <div class="bars" hidden></div>
+    <div class="leaderboard" hidden><p class="board-title"></p><ol class="board"></ol></div>
   </div>
   <div class="live" aria-live="polite" role="status"></div>
-  <div class="progress" hidden><span></span></div>
-  <div class="bars" hidden></div>
-  <div class="actions">
-    <button type="button" class="primary start" part="button"></button>
+  <div class="foot">
+    <p class="note"></p>
     <button type="button" class="secondary share" hidden></button>
     <button type="button" class="link alt" part="alt-button"></button>
   </div>
-  <div class="leaderboard" hidden><p class="board-title"></p><ol class="board"></ol></div>
-  <p class="note"></p>
 </div>`;
 
 type Refs = {
   box: HTMLElement;
+  head: HTMLElement;
   title: HTMLElement;
+  startLabel: HTMLElement;
+  status: HTMLElement;
+  statusText: HTMLElement;
+  brandSub: HTMLElement;
+  body: HTMLElement;
   sub: HTMLElement;
   stage: HTMLElement;
   video: HTMLVideoElement;
@@ -200,7 +209,13 @@ export class GrimixCaptcha extends Base {
       shadow.querySelector(selector) as T;
     this.refs = {
       box: $('.box'),
+      head: $('.head'),
       title: $('.title'),
+      startLabel: $('.start .label'),
+      status: $('.status'),
+      statusText: $('.status-text'),
+      brandSub: $('.brand small'),
+      body: $('.body'),
       sub: $('.sub'),
       stage: $('.stage'),
       video: $<HTMLVideoElement>('video'),
@@ -954,6 +969,8 @@ export class GrimixCaptcha extends Base {
     this.setText(r.title, speedrun ? t.speedrunTitle : t.title);
     this.setText(r.sub, speedrun ? t.speedrunIntro : t.intro);
     this.setText(r.note, t.privacyNote);
+    this.setText(r.brandSub, t.brandSub);
+    r.head.hidden = !speedrun;
     r.video.setAttribute('aria-label', t.cameraLabel);
 
     const running = BUSY_STATES.has(state);
@@ -1017,7 +1034,8 @@ export class GrimixCaptcha extends Base {
           break;
       }
     }
-    r.task.hidden = !message;
+    // In captcha mode success is shown compactly in the bar (check + "Verified").
+    r.task.hidden = !message || (state === 'success' && !speedrun);
     setIcon(r.icon, icon);
     r.ring.hidden = !icon;
     r.ring.classList.toggle('done', state === 'step-done' || state === 'success');
@@ -1040,7 +1058,7 @@ export class GrimixCaptcha extends Base {
     // Buttons.
     r.start.hidden = running || (state === 'success' && !speedrun);
     this.setText(
-      r.start,
+      r.startLabel,
       state === 'idle'
         ? speedrun
           ? t.speedrunStart
@@ -1049,9 +1067,17 @@ export class GrimixCaptcha extends Base {
           ? t.speedrunAgain
           : t.retry,
     );
+    // Where the start button was, the bar shows a spinner (busy) or a check (verified).
+    r.status.hidden = !r.start.hidden;
+    r.status.classList.toggle('ok', state === 'success');
+    this.setText(
+      r.statusText,
+      state === 'success' ? t.verified : state === 'verifying' ? t.verifying : t.inProgress,
+    );
     r.share.hidden = !(speedrun && state === 'success' && this.lastSpeedrun);
     if (!r.share.hidden) this.setText(r.share, t.share);
     this.setText(r.alt, t.alternative);
+    r.alt.hidden = state === 'success' && !speedrun;
 
     // Speedrun leaderboard.
     r.leaderboard.hidden = !speedrun || running;
@@ -1059,6 +1085,9 @@ export class GrimixCaptcha extends Base {
 
     if (ACTIVE_STATES.has(state)) this.renderFrame();
     else r.hint.hidden = true;
+
+    r.body.hidden =
+      r.stage.hidden && r.task.hidden && r.progress.hidden && r.bars.hidden && r.leaderboard.hidden;
   }
 
   private renderLeaderboard(): void {
