@@ -39,6 +39,19 @@ export interface GrimixRequestDetail {
   status: number;
 }
 
+/** Fired when a speedrun is finished (speedrun mode only, never sent to a server). */
+export interface GrimixSpeedrunDetail {
+  timeMs: number;
+  steps: ChallengeId[];
+  /** 1-based rank in the local top 10, or null. */
+  rank: number | null;
+}
+
+/** Fired on every state change (handy for demos and tests). */
+export interface GrimixStateDetail {
+  state: WidgetState;
+}
+
 /** Event name -> `detail` type. The widget package maps these to `CustomEvent<Detail>`. */
 export interface GrimixEventDetailMap {
   'grimix-verified': GrimixVerifiedDetail;
@@ -46,6 +59,8 @@ export interface GrimixEventDetailMap {
   'grimix-fallback': GrimixFallbackDetail;
   'grimix-stats': GrimixStatsDetail;
   'grimix-request': GrimixRequestDetail;
+  'grimix-speedrun': GrimixSpeedrunDetail;
+  'grimix-state': GrimixStateDetail;
 }
 
 export type WidgetState =

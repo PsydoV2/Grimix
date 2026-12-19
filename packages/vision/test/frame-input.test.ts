@@ -105,8 +105,8 @@ describe('detectors use the frame input', () => {
   it('CPU face and hand detectors get the canvas copy, GPU ones the video', () => {
     stubDom();
     const video = asFrame(new FakeVideo());
-    const detectForVideo = vi.fn(emptyFace);
-    const recognizeForVideo = vi.fn(emptyHand);
+    const detectForVideo = vi.fn((_frame: unknown, _ts: number) => emptyFace());
+    const recognizeForVideo = vi.fn((_frame: unknown, _ts: number) => emptyHand());
     const close = vi.fn();
 
     createFaceDetector({ detectForVideo, close }, 'CPU', 1).detect(video, 1);

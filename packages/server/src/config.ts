@@ -2,6 +2,7 @@
  * Server configuration, read from environment variables and validated with zod.
  * `loadConfig` is a pure function so tests can feed it any env object.
  */
+import { DEFAULT_MIN_SOLVE_MS } from '@grimix/shared';
 import { z } from 'zod';
 
 export interface Config {
@@ -53,7 +54,7 @@ const envSchema = z.object({
     .pipe(z.array(originSchema).min(1, { error: 'must contain at least one origin' })),
   CHALLENGE_TTL_SECONDS: positiveInt(90),
   TOKEN_TTL_SECONDS: positiveInt(120),
-  MIN_SOLVE_MS: z.coerce.number().int().nonnegative().default(1500),
+  MIN_SOLVE_MS: z.coerce.number().int().nonnegative().default(DEFAULT_MIN_SOLVE_MS),
   RATE_LIMIT_PER_MINUTE: positiveInt(30),
   TRUST_PROXY: z
     .string()

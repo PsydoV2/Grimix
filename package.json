@@ -14,7 +14,7 @@
     "build": "pnpm -r --if-present build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && pnpm -r --if-present typecheck",
     "format": "prettier --write .",
     "typecheck": "pnpm -r --if-present typecheck"
   },

@@ -109,3 +109,9 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Blendshape path for `brows_up`** = max(`browInnerUp`, mean `browOuterUp*`) at 0.40 / 0.25 (was `browInnerUp` 0.50 / 0.35): neutral values stay < 0.08, so the margin is still > 5×.
 - **FPS:** the Haltepunkt-1 recording has a constant ~80 ms frame interval, which points at the camera frame rate (12.5 fps in low light, or 25 fps with every second frame skipped while inference takes 40–80 ms), not at per-frame JS overhead. getUserMedia now asks for `frameRate: { ideal: 30 }`, the dev page shows the camera track's fps, bars/text update at 10 Hz (was 15 Hz), and the mesh points are filled in one path (1 fill call instead of 478). `outputFacialTransformationMatrixes` was already `false`. Detector-side per-frame work (copying 478 landmarks and 52 blendshapes into plain objects, the brow ratio) is well below 1 ms and was left as is.
 - **New dev-only script** `scripts/fetch-test-images.mjs` (MediaPipe sample images for the harness, gitignored); no new dependencies.
+
+## Orchestrator – contract updates after WP3
+
+- **`DEFAULT_MIN_SOLVE_MS` (1500) in `@grimix/shared`:** the server config default and the widget's `/complete` delay (`DEFAULT_MIN_SOLVE_MS + 100`) now read the same constant.
+- **`grimix-speedrun` and `grimix-state` are part of the shared event contract** (`GrimixEventDetailMap`); `GrimixCaptchaEventMap` in the widget is now an alias of it.
+- **`pnpm lint` also runs `typecheck`:** `tsc` for the builds skips test files, so type errors in tests went unnoticed before.

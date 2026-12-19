@@ -10,6 +10,7 @@
  */
 import {
   DEFAULT_HOLD_MS,
+  DEFAULT_MIN_SOLVE_MS,
   modelForChallenge,
   type ChallengeId,
   type ChallengeModel,
@@ -46,27 +47,17 @@ import { loadVision, type VisionModule } from './vision-lazy.js';
 
 export const TAG_NAME = 'grimix-captcha';
 
-/** Custom events of the widget beyond the shared contract. */
-export interface GrimixSpeedrunDetail {
-  timeMs: number;
-  steps: ChallengeId[];
-  /** 1-based rank in the local top 10, or null. */
-  rank: number | null;
-}
+export type { GrimixSpeedrunDetail } from '@grimix/shared';
 
-export interface GrimixCaptchaEventMap extends GrimixEventDetailMap {
-  /** Fired when a speedrun is finished (speedrun mode only; widget-local event). */
-  'grimix-speedrun': GrimixSpeedrunDetail;
-  /** Fired on every state change (widget-local event, handy for demos and tests). */
-  'grimix-state': { state: WidgetState };
-}
+/** Kept as an alias of the shared map (speedrun and state events now live in the contract). */
+export type GrimixCaptchaEventMap = GrimixEventDetailMap;
 
 /**
- * Server default for `MIN_SOLVE_MS` is 1500 ms. A 1-step challenge can be solved faster
+ * Server default for `MIN_SOLVE_MS` is `DEFAULT_MIN_SOLVE_MS` (1500 ms). A 1-step challenge can be solved faster
  * than that, so the widget waits until this much time has passed since it received the
  * challenge before calling /complete (otherwise the server answers 422 too_fast).
  */
-export const DEFAULT_MIN_COMPLETE_DELAY_MS = 1600;
+export const DEFAULT_MIN_COMPLETE_DELAY_MS = DEFAULT_MIN_SOLVE_MS + 100;
 /** Shortest assumed challenge lifetime (guards against client clock skew). */
 const MIN_CHALLENGE_TTL_MS = 10_000;
 /** Give up auto-renewing after this many challenges in a row expired without a solve. */

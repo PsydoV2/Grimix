@@ -123,6 +123,8 @@ export function modelForChallenge(id: ChallengeId): ChallengeModel {
 
 /** Default hold duration per step in milliseconds. */
 export const DEFAULT_HOLD_MS = 1000;
+/** Server default for MIN_SOLVE_MS: faster solves are rejected with 422 too_fast. */
+export const DEFAULT_MIN_SOLVE_MS = 1500;
 /** A challenge has 1 or 2 steps; speedrun mode uses 5 locally. */
 export const MIN_STEPS = 1;
 export const MAX_STEPS = 2;
