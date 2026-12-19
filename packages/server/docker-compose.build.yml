@@ -1,0 +1,14 @@
+# Local development: build the backend image from this checkout instead of pulling the release.
+# Used together with docker-compose.yml (same .env, same hardening):
+#
+#   cp packages/server/.env.example packages/server/.env   # then set GRIMIX_SECRET and CORS_ORIGIN
+#   docker compose -f packages/server/docker-compose.yml -f packages/server/docker-compose.build.yml up -d --build
+services:
+  grimix-server:
+    # Own local tag, so a local build never shadows the released ghcr.io image.
+    image: grimix-server:local
+    build:
+      # Relative to packages/server (the folder of docker-compose.yml): the repo root, because the
+      # image needs the pnpm workspace.
+      context: ../..
+      dockerfile: packages/server/Dockerfile

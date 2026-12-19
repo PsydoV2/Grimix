@@ -125,7 +125,8 @@ const en: Messages = {
     title: 'Grimix – What captchas could look like today',
     description:
       'A playful captcha: pull a face or make a gesture, and a small AI recognises it right in your browser. Not a single video frame leaves your device.',
-    imageAlt: 'Pull a face. A tiny AI spots it live in your browser: the Grimix captcha asks for a big smile and tracks a face mesh.',
+    imageAlt:
+      'Pull a face. A tiny AI spots it live in your browser: the Grimix captcha asks for a big smile and tracks a face mesh.',
   },
   nav: {
     skip: 'Skip to the demo',
@@ -291,7 +292,7 @@ const en: Messages = {
       'Your backend checks the token once, with the secret, and only accepts the form if success is true.',
     docker: 'Docker',
     dockerNote:
-      'Set GRIMIX_SECRET (32+ characters) and CORS_ORIGIN (your site’s origin) in packages/server/.env first.',
+      'Set GRIMIX_SECRET (32+ characters) and CORS_ORIGIN (your site’s origin) in a .env next to the file first (template: packages/server/.env.example).',
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Copy failed',
@@ -342,7 +343,8 @@ const de: Messages = {
     title: 'Grimix – So könnten Captchas heute aussehen',
     description:
       'Ein verspieltes Captcha: Grimasse ziehen oder Geste zeigen, und eine kleine KI erkennt sie direkt im Browser. Kein einziges Videobild verlässt dein Gerät.',
-    imageAlt: 'Pull a face. A tiny AI spots it live in your browser: Das Grimix-Captcha bittet um ein breites Lächeln und verfolgt ein Gesichtsnetz.',
+    imageAlt:
+      'Pull a face. A tiny AI spots it live in your browser: Das Grimix-Captcha bittet um ein breites Lächeln und verfolgt ein Gesichtsnetz.',
   },
   nav: {
     skip: 'Zur Demo springen',
@@ -509,7 +511,7 @@ const de: Messages = {
       'Dein Backend prüft das Token genau einmal mit dem Secret und nimmt das Formular nur bei success: true an.',
     docker: 'Docker',
     dockerNote:
-      'Vorher GRIMIX_SECRET (mindestens 32 Zeichen) und CORS_ORIGIN (Origin deiner Seite) in packages/server/.env setzen.',
+      'Vorher GRIMIX_SECRET (mindestens 32 Zeichen) und CORS_ORIGIN (Origin deiner Seite) in einer .env neben der Datei setzen (Vorlage: packages/server/.env.example).',
     copy: 'Kopieren',
     copied: 'Kopiert',
     copyFailed: 'Kopieren fehlgeschlagen',

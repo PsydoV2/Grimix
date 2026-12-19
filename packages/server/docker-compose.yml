@@ -1,28 +1,27 @@
-# Grimix backend with Docker Compose.
+# Grimix backend with Docker Compose: ready to use on a server, no repo checkout needed.
 #
-# Build from this checkout:
-#   cp packages/server/.env.example packages/server/.env   # then set GRIMIX_SECRET and CORS_ORIGIN
-#   docker compose -f packages/server/docker-compose.yml up -d --build
+#   curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+#   curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
+#   # in .env: set GRIMIX_SECRET and CORS_ORIGIN, optionally GRIMIX_PUBLISH (host port)
+#   docker compose up -d
 #   curl http://localhost:3001/health
 #
-# Or on a server without a checkout: copy this file and a filled-in .env into one folder, then
-#   docker compose pull && docker compose up -d
-# (pulls the released image from GHCR; pin a version with e.g. ghcr.io/psydov2/grimix:1.2.3).
+# Update to the latest release: docker compose pull && docker compose up -d
 #
-# Behind a reverse proxy (nginx, Caddy, Traefik) set TRUST_PROXY=true in .env and bind the port to
-# localhost only, e.g. GRIMIX_PUBLISH=127.0.0.1:3001.
+# Everything you configure lives in .env next to this file; this file itself needs no edits.
+# Behind a reverse proxy (nginx, Caddy, Traefik) set GRIMIX_PUBLISH=127.0.0.1:<port> and
+# TRUST_PROXY=true in .env.
+#
+# Local build from the checkout instead of the released image: see docker-compose.build.yml.
 #
 # Run exactly one replica: challenges and tokens live in memory (no Redis support yet).
 name: grimix
 
 services:
   grimix-server:
-    build:
-      context: ../..
-      dockerfile: packages/server/Dockerfile
-    # Released by .github/workflows/docker-publish.yml on every vX.Y.Z tag. `--build` builds it
-    # locally from the checkout instead.
-    image: ghcr.io/psydov2/grimix:latest
+    # Released by .github/workflows/docker-publish.yml on every vX.Y.Z tag. Pin a release with
+    # GRIMIX_VERSION in .env (e.g. 0.1.0 or 0.1); default is the latest release.
+    image: ghcr.io/psydov2/grimix:${GRIMIX_VERSION:-latest}
     container_name: grimix-server
     init: true
     restart: unless-stopped
@@ -31,9 +30,9 @@ services:
         required: true
     environment:
       # Fail fast with a clear message if the required values are missing from .env / the shell.
-      GRIMIX_SECRET: ${GRIMIX_SECRET:?set GRIMIX_SECRET (at least 32 characters) in packages/server/.env}
-      CORS_ORIGIN: ${CORS_ORIGIN:?set CORS_ORIGIN (comma-separated origins) in packages/server/.env}
-      # The container always listens on 3001; change the published port with GRIMIX_PUBLISH instead.
+      GRIMIX_SECRET: ${GRIMIX_SECRET:?set GRIMIX_SECRET (at least 32 characters) in .env next to docker-compose.yml}
+      CORS_ORIGIN: ${CORS_ORIGIN:?set CORS_ORIGIN (origin of your website, comma-separated for several) in .env next to docker-compose.yml}
+      # The container always listens on 3001; change the published host port with GRIMIX_PUBLISH.
       PORT: '3001'
     ports:
       - '${GRIMIX_PUBLISH:-3001}:3001'

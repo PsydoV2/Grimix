@@ -79,23 +79,43 @@ docker run -d --name grimix-server -p 3001:3001 --init \
 curl http://localhost:3001/health   # {"status":"ok","uptimeS":3,"version":"0.1.0"}
 ```
 
-### Docker Compose
+### Docker Compose (on a server)
 
-[`docker-compose.yml`](./docker-compose.yml) builds the image and reads `packages/server/.env`:
+[`docker-compose.yml`](./docker-compose.yml) is ready to use as it is: it runs the released image
+`ghcr.io/psydov2/grimix` and takes every setting from a `.env` next to it. No repo checkout, no
+edits to the compose file:
 
 ```bash
-cp packages/server/.env.example packages/server/.env   # set GRIMIX_SECRET and CORS_ORIGIN
-docker compose -f packages/server/docker-compose.yml up -d --build
-docker compose -f packages/server/docker-compose.yml ps   # STATUS shows (healthy)
-docker compose -f packages/server/docker-compose.yml logs -f
-docker compose -f packages/server/docker-compose.yml down
+mkdir grimix && cd grimix
+curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
+# in .env: set GRIMIX_SECRET and CORS_ORIGIN (optionally GRIMIX_PUBLISH, TRUST_PROXY)
+docker compose up -d
+docker compose ps        # STATUS shows (healthy)
+docker compose logs -f
+docker compose pull && docker compose up -d   # update to the latest release
 ```
+
+| `.env` (Compose only) | Default  | Meaning                                                              |
+| --------------------- | -------- | -------------------------------------------------------------------- |
+| `GRIMIX_PUBLISH`      | `3001`   | Host port, optionally with address (`127.0.0.1:3001` behind a proxy) |
+| `GRIMIX_VERSION`      | `latest` | Image tag: `latest`, a release (`0.1.0`) or a line (`0.1`)           |
 
 Compose refuses to start if `GRIMIX_SECRET` or `CORS_ORIGIN` is missing. The container runs with a
 read-only root filesystem, a small `/tmp` tmpfs, all capabilities dropped, `no-new-privileges`,
-`init: true` and `restart: unless-stopped`. It always listens on 3001 inside the container; to
-publish a different host port set `GRIMIX_PUBLISH` (e.g. `GRIMIX_PUBLISH=8080` or
-`GRIMIX_PUBLISH=127.0.0.1:3001`) in `.env` or the shell instead of `PORT`.
+`init: true` and `restart: unless-stopped`. It always listens on 3001 inside the container, so
+`PORT` in `.env` is ignored; the host port is `GRIMIX_PUBLISH`.
+
+### Docker Compose (local build)
+
+[`docker-compose.build.yml`](./docker-compose.build.yml) adds a build from the checkout on top
+(same `.env`, same hardening, local tag `grimix-server:local`):
+
+```bash
+cp packages/server/.env.example packages/server/.env   # set GRIMIX_SECRET and CORS_ORIGIN
+docker compose -f packages/server/docker-compose.yml -f packages/server/docker-compose.build.yml up -d --build
+docker compose -f packages/server/docker-compose.yml down
+```
 
 Run **one** container only (see "Single instance only" above). Docker sends `SIGTERM` on stop;
 the server finishes open requests and exits within 10 seconds.

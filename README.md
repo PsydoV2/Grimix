@@ -323,15 +323,21 @@ Every release tag `vX.Y.Z` builds the backend image and pushes it to
 docker pull ghcr.io/psydov2/grimix:latest
 ```
 
-On a server you do not need a checkout: put
-[`packages/server/docker-compose.yml`](packages/server/docker-compose.yml) and a filled-in `.env`
-(from [`.env.example`](packages/server/.env.example)) into one folder, then
+On a server you need neither a checkout nor edits to the compose file: download it and the
+`.env` template, set the two required values, start.
 
 ```bash
-docker compose pull && docker compose up -d   # same command again to update
+mkdir grimix && cd grimix
+curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
+# in .env: GRIMIX_SECRET (32+ chars) and CORS_ORIGIN (your site's origin)
+docker compose up -d
+docker compose pull && docker compose up -d   # later: update to the latest release
 ```
 
-Pin a version by changing `image:` to e.g. `ghcr.io/psydov2/grimix:1.2.3`.
+Everything else is optional in the same `.env`: `GRIMIX_PUBLISH` (host port, e.g.
+`127.0.0.1:3001` behind a proxy, together with `TRUST_PROXY=true`) and `GRIMIX_VERSION` (pin a
+release such as `0.1.0`).
 
 ### Backend with Docker / Docker Compose (local build)
 
@@ -345,17 +351,15 @@ docker run -d --name grimix-server -p 3001:3001 --init \
   grimix-server
 ```
 
-Or with Compose (reads `packages/server/.env`, read-only filesystem, all capabilities dropped):
+Or with Compose and the build override (reads `packages/server/.env`, read-only filesystem, all
+capabilities dropped):
 
 ```bash
 cp packages/server/.env.example packages/server/.env   # set GRIMIX_SECRET and CORS_ORIGIN
-docker compose -f packages/server/docker-compose.yml up -d --build
+docker compose -f packages/server/docker-compose.yml -f packages/server/docker-compose.build.yml up -d --build
 curl http://localhost:3001/health
 docker compose -f packages/server/docker-compose.yml down
 ```
-
-`--build` builds the image from the checkout and tags it as `ghcr.io/psydov2/grimix:latest`
-locally; without it Compose uses (or pulls) the released image.
 
 The container always listens on 3001; publish another host port with `GRIMIX_PUBLISH` (e.g.
 `GRIMIX_PUBLISH=127.0.0.1:3001` behind a proxy).

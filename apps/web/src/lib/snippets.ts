@@ -57,22 +57,20 @@ export async function verifyGrimix(token: string): Promise<boolean> {
   return result.success; // single-use: a second call answers { success: false, reason: 'used' }
 }`;
 
-const DOCKER_SNIPPET = `# packages/server/docker-compose.yml (excerpt)
+const DOCKER_SNIPPET = `# docker-compose.yml (excerpt): ready to use, settings come from .env
 services:
   grimix-server:
-    build:
-      context: ../..
-      dockerfile: packages/server/Dockerfile
+    image: ghcr.io/psydov2/grimix:\${GRIMIX_VERSION:-latest}
     init: true
     restart: unless-stopped
-    env_file: .env # GRIMIX_SECRET, CORS_ORIGIN
+    env_file: .env # GRIMIX_SECRET, CORS_ORIGIN, GRIMIX_PUBLISH
     ports:
       - '\${GRIMIX_PUBLISH:-3001}:3001'
     read_only: true
     cap_drop: [ALL]
 
-# docker compose -f packages/server/docker-compose.yml up -d --build
-# curl http://localhost:3001/health`;
+# curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+# docker compose up -d && curl http://localhost:3001/health`;
 
 export const SNIPPETS: readonly Snippet[] = [
   { id: 'html', lang: 'html', file: 'signup.html', code: HTML_SNIPPET },
