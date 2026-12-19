@@ -447,6 +447,7 @@ on-device AI can do in a browser today – not a captcha you should rely on.
 | `pnpm build`                            | Build all packages in dependency order (incl. the static landing page) |
 | `pnpm dev`                              | All dev servers in parallel (server needs `packages/server/.env`)     |
 | `pnpm test`                             | Vitest for every package (`pnpm test:watch` for watch mode)          |
+| `pnpm test:e2e`                         | Playwright (Chromium) against the build output – run `pnpm build` first |
 | `pnpm lint`                             | ESLint + Prettier check + `tsc` typecheck of every package           |
 | `pnpm format`                           | Prettier write                                                       |
 | `pnpm --filter <package> <script>`      | Run one package's script, e.g. `pnpm --filter @grimix/server dev`    |
@@ -463,6 +464,13 @@ Tests live next to each package (`packages/*/test`, `apps/web/test`, `tools/bypa
   driver, against the real server app in-process.
 - **web** – i18n key parity, formatting, CSP generation.
 - **bypass-demo** – the localhost guard, and an end-to-end solve against the real server.
+- **e2e** (`e2e/`, Playwright, Chromium) – the static export `apps/web/out` plus the real backend on
+  `localhost:3001` (the API URL the page is built for): keyboard-driver solve, token in the form,
+  `/verify` success and replay, blocked submit without token, the "Test without camera" flow, the
+  360 px layout, a **privacy check** (any request to an origin other than the page and the API
+  fails the test) and the real camera path with Chromium's fake camera (model + WASM from the own
+  origin, no CSP violations, camera tracks stopped on `reset()`). One-time setup:
+  `pnpm exec playwright install chromium`.
 
 Further reading: [`docs/DECISIONS.md`](docs/DECISIONS.md) records every decision where the concept
 left a question open (and where the implementation deviates from it),
