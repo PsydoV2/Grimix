@@ -40,7 +40,7 @@ Die erste Version steht, sobald alle Must-Punkte laufen. Should und Could kommen
 | Could | Bypass-Demo-Skript gegen das eigene Backend | Zeigt die Sicherheitsgrenze |
 | Could | CI (Lint, Tests, Build) per GitHub Actions |  |
 | Could | Redis-Store für mehrere Instanzen | Nur wenn nötig |
-| Won’t | npm-Publishing und ghcr-Image-Release | Macht Sebastian später selbst |
+| Won’t | npm-Publishing und ghcr-Image-Release | Macht Sebastian später selbst (ghcr inzwischen per GitHub Actions umgesetzt, siehe `docs/DECISIONS.md`) |
 | Won’t | Proof-of-Work, Risikoanalyse, echter Bot-Schutz | Außerhalb des Showcase-Zwecks |
 | Won’t | Speicherung oder Übertragung von Bildern, Videos oder Landmarks | Privacy-Kernversprechen |
 | Won’t | Analytics oder Tracking |  |
@@ -385,7 +385,7 @@ Der Orchestrator plant, verteilt und prüft. Er schreibt selbst nur WP0 und lös
 - **Jedes WP arbeitet nur in seinem Ordner.** Ausnahmen klärt der Orchestrator.
 - **Neue Abhängigkeiten** nur mit kurzer Begründung im Commit oder PR. Kleine, gepflegte Pakete bevorzugen.
 - **Keine Secrets im Repo.** Nur `.env.example` mit Platzhaltern; `.env` steht in `.gitignore`.
-- **Kein Veröffentlichen:** kein `npm publish`, kein Push nach ghcr, kein Deployment auf Sebastians Server. Das macht Sebastian selbst.
+- **Kein Veröffentlichen:** kein `npm publish`, kein Push nach ghcr, kein Deployment auf Sebastians Server. Das macht Sebastian selbst. *(Nachtrag: Das ghcr-Release läuft inzwischen über GitHub Actions bei Release-Tags, siehe `docs/DECISIONS.md` → GHCR publishing.)*
 - **Keine externen Laufzeit-Anfragen:** Modelle und WASM werden im Build aus `node_modules` bzw. einem einmaligen Download-Script nach `public/` kopiert und von dort geladen.
 - **Annahmen markieren:** Wo dieses Konzept eine Frage offen lässt, die einfachste sinnvolle Variante wählen und sie in `docs/DECISIONS.md` mit einem Satz festhalten.
 - **Kleine Commits** mit Conventional Commits (`feat(widget): …`, `test(server): …`), ein WP pro Branch, Merge nach grüner Abnahme.

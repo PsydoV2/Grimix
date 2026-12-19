@@ -45,8 +45,19 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Runtime files owned by root**, process runs as `node` (uid/gid 1000, same as the official images); the app cannot modify its own code.
 - **Compose hardening:** `read_only: true`, `tmpfs /tmp` (16 MB), `cap_drop: ALL`, `no-new-privileges`, `restart: unless-stopped`, healthcheck. `env_file: .env` (required) plus `environment` entries `${GRIMIX_SECRET:?…}` / `${CORS_ORIGIN:?…}` so Compose fails with a clear message if they are missing. Compose interpolates from `packages/server/.env` because it is the project directory of the compose file.
 - **Port:** container `PORT` is pinned to 3001 in Compose (healthcheck and mapping rely on it); the host port is configurable via `GRIMIX_PUBLISH` (default `3001`, e.g. `127.0.0.1:3001` behind a proxy). The image's own `HEALTHCHECK` reads `PORT`, so `docker run -e PORT=…` still works.
-- **No `pnpm`/npm in the runtime image:** the container starts with `node dist/server.js` directly; nothing is published to a registry.
+- **No `pnpm`/npm in the runtime image:** the container starts with `node dist/server.js` directly. (Publishing to GHCR came later, see "GHCR publishing".)
 - **PM2:** `packages/server/ecosystem.config.cjs` example (fork mode, `instances: 1`, `node_args: --env-file-if-exists=.env`, `kill_timeout` 12 s > the server's 10 s shutdown timeout, `max_memory_restart` 256M). Cluster mode documented as unsupported.
+
+## GHCR publishing (after WP7)
+
+- **Lifts the concept's "Won't" for ghcr releases** at Sebastian's request; modelled on the LazySentry workflow (`.github/workflows/docker-publish.yml`): job `test` on every push to `main` and every PR, `publish` and `release` only on a `vX.Y.Z` tag. Tag runs are never cancelled by `concurrency`.
+- **Image name `ghcr.io/psydov2/grimix`** (`ghcr.io/${{ github.repository }}`, lower-cased by `docker/metadata-action`), not `grimix-server`; Compose's `image:` uses it, so `docker compose pull && up -d` works on a server without a checkout, while `--build` still builds locally under the same name.
+- **Tags:** `latest`, `X.Y.Z`, `X.Y` (same set as LazySentry). **amd64 only** (no QEMU/arm64; Sebastian's server is amd64), Buildx with GHA cache.
+- **Auth:** `GITHUB_TOKEN` with `packages: write` on the publish job only; no extra secret. New GHCR packages start private, so the package is set to Public by hand once.
+- **CI order build → typecheck → test** (LazySentry: typecheck → test → build): workspace packages resolve each other's types from `dist/` (e.g. `@grimix/shared`), so typecheck fails on a clean checkout without a build. Lint and Playwright E2E are not part of CI.
+- **GitHub release after the push:** the `release` job runs `gh release create --generate-notes --verify-tag` only after the image is published, so every release has a pullable image.
+- **Release scripts** `script/release.sh` / `script/release.ps1`: require a clean `main` equal to `origin/main` and a new tag, set the version in all seven workspace `package.json` files (Node rewrites only the first `"version"` field, UTF-8 without BOM), commit, annotated tag, push after confirmation. One shared version for all packages; `/health` reports the server's.
+- **Dockerfile labels** `source`/`url` now use the repo's real casing `PsydoV2/Grimix`; `org.opencontainers.image.source` links the GHCR package to the repo.
 
 ## WP8 – Bypass-Demo
 

@@ -311,9 +311,29 @@ Rebuild the page after changing it, and make sure the page's origin is in the se
 ## Deployment
 
 Grimix has two parts to host: the backend (a Node process) and the landing page (static files).
-Nothing here is published anywhere for you – you build and run it yourself.
+The backend image is published to GHCR on every release; the landing page you build and host
+yourself.
 
-### Backend with Docker / Docker Compose
+### Backend image from GHCR
+
+Every release tag `vX.Y.Z` builds the backend image and pushes it to
+`ghcr.io/psydov2/grimix` (tags `latest`, `X.Y.Z` and `X.Y`, `linux/amd64`):
+
+```bash
+docker pull ghcr.io/psydov2/grimix:latest
+```
+
+On a server you do not need a checkout: put
+[`packages/server/docker-compose.yml`](packages/server/docker-compose.yml) and a filled-in `.env`
+(from [`.env.example`](packages/server/.env.example)) into one folder, then
+
+```bash
+docker compose pull && docker compose up -d   # same command again to update
+```
+
+Pin a version by changing `image:` to e.g. `ghcr.io/psydov2/grimix:1.2.3`.
+
+### Backend with Docker / Docker Compose (local build)
 
 The image is built from the **repository root** (multi-stage, runs as non-root, `HEALTHCHECK` on
 `/health`, ~135 MB unpacked):
@@ -333,6 +353,9 @@ docker compose -f packages/server/docker-compose.yml up -d --build
 curl http://localhost:3001/health
 docker compose -f packages/server/docker-compose.yml down
 ```
+
+`--build` builds the image from the checkout and tags it as `ghcr.io/psydov2/grimix:latest`
+locally; without it Compose uses (or pulls) the released image.
 
 The container always listens on 3001; publish another host port with `GRIMIX_PUBLISH` (e.g.
 `GRIMIX_PUBLISH=127.0.0.1:3001` behind a proxy).
@@ -471,6 +494,25 @@ Tests live next to each package (`packages/*/test`, `apps/web/test`, `tools/bypa
   fails the test) and the real camera path with Chromium's fake camera (model + WASM from the own
   origin, no CSP violations, camera tracks stopped on `reset()`). One-time setup:
   `pnpm exec playwright install chromium`.
+
+## Releases
+
+CI ([`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml)) runs build,
+typecheck and Vitest on every push to `main` and every pull request. A tag `vX.Y.Z` additionally
+builds the backend image, pushes it to GHCR and then creates the GitHub release with generated
+notes.
+
+To cut a release, from an up-to-date, clean `main`:
+
+```bash
+script/release.sh 1.2.3          # Git Bash / POSIX shell
+.\script\release.ps1 1.2.3       # PowerShell
+```
+
+The script sets the version in every workspace `package.json` (`/health` reports it), commits,
+tags `v1.2.3` and pushes `main` and the tag after asking. After the very first release, set the
+package to **Public** under GitHub → Packages → grimix → Package settings, otherwise servers need
+`docker login ghcr.io` to pull it.
 
 Further reading: [`docs/DECISIONS.md`](docs/DECISIONS.md) records every decision where the concept
 left a question open (and where the implementation deviates from it),
