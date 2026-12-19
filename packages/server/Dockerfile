@@ -18,6 +18,9 @@ WORKDIR /repo
 
 # Manifests first so the dependency layer stays cached while sources change.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+# pnpm reads every entry of `patchedDependencies` (pnpm-workspace.yaml) even with --filter, so the
+# patch files must exist although the server does not depend on the patched package.
+COPY patches patches
 COPY packages/shared/package.json packages/shared/
 COPY packages/server/package.json packages/server/
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
