@@ -559,10 +559,11 @@ export class GrimixCaptcha extends Base {
     const { signals, timestampMs: ts, inferenceMs } = frame;
     if (this.stats) {
       this.stats.recordFrame(ts, inferenceMs);
-      if (ts - this.lastStatsAt >= STATS_INTERVAL_MS) {
+      if (ts - this.lastStatsAt >= STATS_INTERVAL_MS && this.sessionModel) {
         this.lastStatsAt = ts;
         const s = this.stats.snapshot(ts);
         this.emit('grimix-stats', {
+          model: this.sessionModel,
           fps: s.fps,
           inferenceMs: s.inferenceMs,
           delegate: s.delegate,
@@ -727,7 +728,8 @@ export class GrimixCaptcha extends Base {
     }, 2000);
   }
 
-  private useAlternative(): void {
+  /** Same as the "Use alternative" button: stops everything and fires `grimix-fallback` with `user-choice`. */
+  useAlternative(): void {
     this.fallback('user-choice');
   }
 

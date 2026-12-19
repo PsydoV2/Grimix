@@ -2,7 +2,7 @@
  * Public DOM event contract of <grimix-captcha>.
  * All events are dispatched with { bubbles: true, composed: true }.
  */
-import type { ChallengeId } from './challenges.js';
+import type { ChallengeId, ChallengeModel } from './challenges.js';
 import type { Delegate } from './api.js';
 
 export interface GrimixVerifiedDetail {
@@ -24,6 +24,8 @@ export interface GrimixFallbackDetail {
 }
 
 export interface GrimixStatsDetail {
+  /** Which MediaPipe task is running (face landmarker or gesture recognizer). */
+  model: ChallengeModel;
   fps: number;
   inferenceMs: number;
   delegate: Delegate;

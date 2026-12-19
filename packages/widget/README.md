@@ -37,7 +37,7 @@ Read-only: `state` (`WidgetState`), `token`, `value`, `form`, `validity`, `valid
 that long after receiving a challenge before `/complete` so fast 1-step solves don't hit the
 server's `MIN_SOLVE_MS` (1500).
 
-Methods: `start()` (same as the Start button), `reset()`.
+Methods: `start()` (same as the Start button), `reset()`, `useAlternative()` (same as the "Use alternative" button: fires `grimix-fallback` with `user-choice`).
 
 **Form:** `ElementInternals.setFormValue` with the token; while there is no token,
 `setValidity({ customError })` makes the browser block submit (`reportValidity` focuses the
@@ -51,7 +51,7 @@ widget). Without `ElementInternals` a hidden `<input>` is added to the light DOM
 | `grimix-verified` | `{ token, steps, durationMs }` (`durationMs`: challenge received → last pose done) |
 | `grimix-error`    | `{ code, message }` – `code` is an API error code or `network`, `config`, `camera`, `model_load`, `invalid_response`, `expired`, `http_error` |
 | `grimix-fallback` | `{ reason: 'no-camera' \| 'permission-denied' \| 'unsupported' \| 'user-choice' }` |
-| `grimix-stats`    | `{ fps, inferenceMs, delegate, modelBytes, videoBytesSent: 0 }`, ≤ 4/s |
+| `grimix-stats`    | `{ model, fps, inferenceMs, delegate, modelBytes, videoBytesSent: 0 }`, ≤ 4/s |
 | `grimix-request`  | `{ endpoint, requestBytes, responseBytes, status }` per API call (status 0 = network error) |
 | `grimix-speedrun` | widget-local: `{ timeMs, steps, rank }` when a speedrun finishes  |
 | `grimix-state`    | widget-local: `{ state }` on every state change                  |

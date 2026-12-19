@@ -5,7 +5,7 @@ import {
   formatFps,
   formatMs,
   formatSeconds,
-  modelNameFromBytes,
+  modelFileName,
 } from '../src/lib/format';
 
 describe('formatBytes', () => {
@@ -39,10 +39,9 @@ describe('number formatters', () => {
   });
 });
 
-describe('modelNameFromBytes', () => {
-  it('maps the model size to the bundle name', () => {
-    expect(modelNameFromBytes(3_758_000)).toBe('face_landmarker.task');
-    expect(modelNameFromBytes(8_373_000)).toBe('gesture_recognizer.task');
-    expect(modelNameFromBytes(0)).toBeNull();
+describe('modelFileName', () => {
+  it('maps the model to the bundle name', () => {
+    expect(modelFileName('face')).toBe('face_landmarker.task');
+    expect(modelFileName('hand')).toBe('gesture_recognizer.task');
   });
 });

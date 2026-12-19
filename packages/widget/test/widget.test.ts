@@ -121,6 +121,7 @@ describe('<grimix-captcha> with the mock driver against the real server', () => 
     expect(stats.length).toBeLessThanOrEqual(9);
     const last = stats.at(-1)!;
     expect(last).toEqual({
+      model: expect.stringMatching(/^(face|hand)$/),
       fps: expect.any(Number),
       inferenceMs: expect.any(Number),
       delegate: 'CPU',
@@ -229,6 +230,15 @@ describe('<grimix-captcha> with the mock driver against the real server', () => 
     await waitForState(el, 'instruction');
     expect(button(el, 'alt').hidden).toBe(false);
     button(el, 'alt').click();
+    expect(el.state).toBe('fallback');
+    expect(of<GrimixFallbackDetail>('grimix-fallback')).toEqual([{ reason: 'user-choice' }]);
+  });
+
+  it('useAlternative() is public and behaves like the button', async () => {
+    const { el, of } = mount({}, mock);
+    el.start();
+    await waitForState(el, 'instruction');
+    el.useAlternative();
     expect(el.state).toBe('fallback');
     expect(of<GrimixFallbackDetail>('grimix-fallback')).toEqual([{ reason: 'user-choice' }]);
   });

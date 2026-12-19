@@ -2,7 +2,7 @@
 
 import type { GrimixRequestDetail, GrimixStatsDetail, WidgetState } from '@grimix/shared';
 import { useId } from 'react';
-import { formatBytes, formatClock, formatFps, formatMs, modelNameFromBytes } from '@/lib/format';
+import { formatBytes, formatClock, formatFps, formatMs, modelFileName } from '@/lib/format';
 import { useLang } from './LangProvider';
 
 export interface RequestLogEntry extends GrimixRequestDetail {
@@ -33,7 +33,7 @@ export function StatsPanel({
 }) {
   const { lang, t } = useLang();
   const id = useId();
-  const model = stats ? modelNameFromBytes(stats.modelBytes) : null;
+  const model = stats ? modelFileName(stats.model) : null;
   const live = stats !== null && RUNNING.has(state);
 
   return (

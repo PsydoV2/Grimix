@@ -47,9 +47,8 @@ export type ModelName = 'face_landmarker.task' | 'gesture_recognizer.task';
  * `grimix-stats` only reports the model size, so the name is inferred from it:
  * face_landmarker ≈ 3.8 MB, gesture_recognizer ≈ 8.4 MB (float16 bundles).
  */
-export function modelNameFromBytes(bytes: number): ModelName | null {
-  if (!Number.isFinite(bytes) || bytes <= 0) return null;
-  return bytes > 6e6 ? 'gesture_recognizer.task' : 'face_landmarker.task';
+export function modelFileName(model: 'face' | 'hand'): ModelName {
+  return model === 'hand' ? 'gesture_recognizer.task' : 'face_landmarker.task';
 }
 
 /** Clock time for the network log, e.g. `14:03:07`. */

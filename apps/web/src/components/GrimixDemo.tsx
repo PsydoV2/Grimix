@@ -160,8 +160,8 @@ export function GrimixDemo() {
 
   const testWithoutCamera = () => {
     // Same path as the widget's own "use alternative" button, so `grimix-fallback` fires.
-    const alt = widgetRef.current?.shadowRoot?.querySelector<HTMLButtonElement>('button.alt');
-    if (alt && !alt.disabled) alt.click();
+    const widget = widgetRef.current;
+    if (widget) widget.useAlternative();
     else setFallback('user-choice');
   };
 
