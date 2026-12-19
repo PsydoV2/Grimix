@@ -131,6 +131,6 @@ test.describe('landing page demo with the keyboard driver', () => {
     await page.getByRole('button', { name: 'Try the keyboard demo instead' }).click();
     await expect(page.locator('grimix-captcha')).toHaveAttribute('driver', 'mock');
     await holdSpaceUntilSolved(page);
-    await expect(page.getByText('Token received. The form can be sent now.')).toBeVisible();
+    await expect(page.getByText('Token received. The form can be sent.')).toBeVisible();
   });
 });

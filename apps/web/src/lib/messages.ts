@@ -28,8 +28,6 @@ export interface Messages {
   };
   form: {
     legend: string;
-    email: string;
-    emailPlaceholder: string;
     submit: string;
     locked: string;
     unlocked: string;
@@ -154,12 +152,10 @@ const en: Messages = {
     loading: 'Loading the widget…',
   },
   form: {
-    legend: 'Example: sign-up form',
-    email: 'Email',
-    emailPlaceholder: 'you@example.com',
+    legend: 'Live demo · tick the box',
     submit: 'Sign up',
-    locked: 'The browser blocks this form until the captcha hands over a token.',
-    unlocked: 'Token received. The form can be sent now.',
+    locked: 'Form locked until the captcha hands over a token.',
+    unlocked: 'Token received. The form can be sent.',
     sentTitle: 'Form sent (well, almost)',
     sentToken: 'This one-time token would travel with the form:',
     sentBackend:
@@ -365,12 +361,10 @@ const de: Messages = {
     loading: 'Widget wird geladen…',
   },
   form: {
-    legend: 'Beispiel: Anmeldeformular',
-    email: 'E-Mail',
-    emailPlaceholder: 'du@example.com',
+    legend: 'Live-Demo · Kästchen anklicken',
     submit: 'Anmelden',
-    locked: 'Der Browser blockiert das Formular, bis das Captcha ein Token liefert.',
-    unlocked: 'Token erhalten. Das Formular kann jetzt abgeschickt werden.',
+    locked: 'Formular gesperrt, bis das Captcha ein Token liefert.',
+    unlocked: 'Token erhalten. Das Formular kann abgeschickt werden.',
     sentTitle: 'Formular gesendet (na ja, fast)',
     sentToken: 'Dieses Einmal-Token würde mit dem Formular mitgeschickt:',
     sentBackend:

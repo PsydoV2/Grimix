@@ -440,39 +440,55 @@ pre {
   min-width: 0;
 }
 
+/* The demo card is a stage: the captcha sits centred on a soft accent glow. */
+.card--stage {
+  padding: 44px var(--card-pad) 28px;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgb(124 92 255 / 0.16), transparent 70%), var(--bg-raised);
+}
+
+.card--stage > * {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+}
+
+.card--stage > form {
+  max-width: none;
+}
+
+.signup {
+  justify-items: center;
+  gap: 18px;
+}
+
+.signup > * {
+  width: 100%;
+  max-width: 400px;
+}
+
 .signup__legend {
   font: 500 12px/1.2 var(--font-mono);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-align: center;
   color: var(--muted);
 }
 
-.field {
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
+.signup__submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.field input {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  font: 16px/1.3 var(--font-sans);
-  color: var(--text);
-  background: var(--bg-sunken);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+.signup__submit .lock {
+  font-size: 13px;
 }
 
-.field input::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
-}
-
-.field input:focus-visible {
-  outline-offset: 1px;
-  border-radius: var(--radius);
+.signup__submit .button {
+  flex: none;
 }
 
 grimix-captcha {
@@ -483,6 +499,10 @@ grimix-captcha {
   --grimix-font: var(--font-sans);
   display: block;
   min-height: 70px;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgb(124 92 255 / 0.35),
+    0 18px 50px -12px rgb(124 92 255 / 0.45);
 }
 
 .lock {

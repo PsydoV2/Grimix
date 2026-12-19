@@ -187,37 +187,27 @@ export function GrimixDemo() {
           {t.demo.label}
         </h2>
 
-        <div className="card">
+        <div className="card card--stage">
           <form
             className="card__body signup"
             ref={formRef}
             onSubmit={onSubmit}
             noValidate={speedrun}
           >
-            {speedrun ? null : (
-              <>
-                <p className="signup__legend">{t.form.legend}</p>
-                <label className="field">
-                  <span>{t.form.email}</span>
-                  <input
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    placeholder={t.form.emailPlaceholder}
-                  />
-                </label>
-              </>
-            )}
+            <p className="signup__legend">{speedrun ? t.demo.speedrun : t.form.legend}</p>
             <grimix-captcha ref={widgetRef} api-url={API_URL} assets-base="/" lang={lang} />
             {!speedrun && (
-              <>
+              <div className="signup__submit">
                 <p className={`lock${token ? ' lock--open' : ''}`} aria-live="polite">
                   {token ? t.form.unlocked : t.form.locked}
                 </p>
-                <button type="submit" className="button button--primary">
+                <button
+                  type="submit"
+                  className={`button button--small${token ? ' button--primary' : ''}`}
+                >
                   {t.form.submit}
                 </button>
-              </>
+              </div>
             )}
           </form>
 
