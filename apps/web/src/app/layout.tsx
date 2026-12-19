@@ -38,7 +38,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {isProduction && <meta httpEquiv="Content-Security-Policy" content={buildCsp(API_URL)} />}
       </head>
-      <body>{children}</body>
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before
+          hydration; this only silences attribute mismatches on <body> itself, not its children. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
