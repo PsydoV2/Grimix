@@ -154,3 +154,9 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Fallback clears the token:** `useAlternative()` / the "Use alternative" button after a solve now removes the token from the form (it stayed submittable while the widget showed the fallback).
 - **`.env.example` has an empty `GRIMIX_SECRET`:** the old 45-character placeholder passed validation, so an unedited copy started the server with a secret that is public in the repo.
 - **Dockerfile copies `patches/`:** pnpm reads all `patchedDependencies` even with `--filter`, so the build stage failed since WP1 added the MediaPipe patch. Docker was not available during WP7; the fix was verified by running the build stage's install/build/deploy steps on a copy that contains only the files the Dockerfile copies.
+
+## Landing page polish (after WP7)
+
+- **No emojis in the UI:** the widget uses monochrome line icons (`packages/widget/src/icons.ts`, inline SVG, `currentColor`) for its logo, the state ring and the keyboard overlay; a pose step shows a face or hand icon, the instruction text carries the pose. The leaderboard writes "Face"/"Hand" instead of emojis. The `emoji` field in `@grimix/shared`'s challenge catalogue stays (contract), the widget just no longer renders it.
+- **Demo card:** one card with a toolbar (mode | input: camera/keyboard | AI vision) instead of stacked buttons; "Test without camera" became a text button under the card. The keyboard instructions live only in the widget's own overlay.
+- **Code examples:** one tabbed panel (HTML, React / Next.js, Verify token, Docker) with syntax colours. New dev dependency `shiki` runs at build time in the page's server component (JS regex engine, no WASM) and emits HTML with CSS-variable colours (`--shiki-*` in `globals.css`, tuned for dark and light), so no highlighter code reaches the browser. A "Verify token" snippet was added, because the backend check is the step integrators most often get wrong.
