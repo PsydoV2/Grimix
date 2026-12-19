@@ -6,11 +6,12 @@
  *   --grimix-bg       background of the box
  *   --grimix-fg       text colour
  *   --grimix-radius   corner radius
+ *   --grimix-font     font family (default: inherited from the page)
  *   ::part(container) the outer box; further parts: stage, video, button, alt-button, message
  */
 export const STYLES = /* css */ `
 :host {
-  --_accent: var(--grimix-accent, #6d4aff);
+  --_accent: var(--grimix-accent, #7c5cff);
   --_bg: var(--grimix-bg, #ffffff);
   --_fg: var(--grimix-fg, #17161c);
   --_radius: var(--grimix-radius, 14px);
@@ -22,14 +23,14 @@ export const STYLES = /* css */ `
   display: block;
   max-width: 420px;
   min-width: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Adopt the host page's font (Haltepunkt 2); override with --grimix-font. */
+  font-family: var(--grimix-font, inherit);
   font-size: 15px;
   line-height: 1.4;
   color: var(--_fg);
 }
 @media (prefers-color-scheme: dark) {
   :host {
-    --_accent: var(--grimix-accent, #9b85ff);
     --_bg: var(--grimix-bg, #18171d);
     --_fg: var(--grimix-fg, #f2f1f6);
   }

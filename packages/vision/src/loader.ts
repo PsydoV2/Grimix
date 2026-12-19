@@ -8,7 +8,12 @@
  * - GPU delegate first, automatic retry with CPU.
  */
 import type { Delegate } from '@grimix/shared';
-import { createFaceDetector, createHandDetector, type Detector } from './detectors.js';
+import {
+  createFaceDetector,
+  createHandDetector,
+  type Detector,
+  type DetectorOptions,
+} from './detectors.js';
 import type { ModelKind } from './types.js';
 
 /** File names below `${assetsBase}models/`. */
@@ -24,7 +29,7 @@ export interface LoadProgress {
   totalBytes: number | null;
 }
 
-export interface LoadDetectorOptions {
+export interface LoadDetectorOptions extends DetectorOptions {
   model: ModelKind;
   /** Base URL under which `mediapipe/wasm/` and `models/` are served. Default `/`. */
   assetsBase?: string;
@@ -154,7 +159,7 @@ export async function loadDetector(options: LoadDetectorOptions): Promise<Detect
         outputFacialTransformationMatrixes: false,
       }),
     );
-    return createFaceDetector(task, delegate, modelBytes);
+    return createFaceDetector(task, delegate, modelBytes, detectorOptions(options));
   }
 
   const { task, delegate } = await createWithFallback(preferred, (delegate) =>
@@ -166,5 +171,12 @@ export async function loadDetector(options: LoadDetectorOptions): Promise<Detect
       cannedGesturesClassifierOptions: { maxResults: -1 },
     }),
   );
-  return createHandDetector(task, delegate, modelBytes);
+  return createHandDetector(task, delegate, modelBytes, detectorOptions(options));
+}
+
+function detectorOptions(options: LoadDetectorOptions): DetectorOptions {
+  return {
+    ...(options.frameInput ? { frameInput: options.frameInput } : {}),
+    ...(options.browBaseline ? { browBaseline: options.browBaseline } : {}),
+  };
 }

@@ -1,6 +1,6 @@
 /**
- * Signal recordings: per-frame numbers only (timestamps, scores, presence). No images and no
- * landmarks. Exported by the dev page ("Record signals") and replayed in tests.
+ * Signal recordings: per-frame numbers only (timestamps, scores, presence, the derived
+ * `browRaise`). No images and no landmarks. Exported by the dev page ("Record signals") and replayed in tests.
  */
 import type { Delegate } from '@grimix/shared';
 import { emptySignals } from './detectors.js';
@@ -12,6 +12,8 @@ export interface RecordedFrame {
   present: boolean;
   /** Face: blendshape scores. */
   blendshapes?: Record<string, number>;
+  /** Face: geometric brow signal (`FaceSignals.browRaise`), if the detector provided it. */
+  browRaise?: number;
   /** Hand: gesture scores. */
   gestures?: Record<string, number>;
   /** Hand: handedness from the subject's perspective. */
@@ -40,7 +42,12 @@ function roundAll(map: Record<string, number>): Record<string, number> {
 export function toRecordedFrame(signals: FrameSignals, t: number): RecordedFrame {
   if (!signals.present) return { t: Math.round(t), present: false };
   if (signals.model === 'face') {
-    return { t: Math.round(t), present: true, blendshapes: roundAll(signals.blendshapes) };
+    return {
+      t: Math.round(t),
+      present: true,
+      blendshapes: roundAll(signals.blendshapes),
+      ...(signals.browRaise !== undefined ? { browRaise: round(signals.browRaise) } : {}),
+    };
   }
   return {
     t: Math.round(t),
@@ -54,7 +61,13 @@ export function toRecordedFrame(signals: FrameSignals, t: number): RecordedFrame
 export function fromRecordedFrame(model: ModelKind, frame: RecordedFrame): FrameSignals {
   if (!frame.present) return emptySignals(model);
   if (model === 'face') {
-    return { model: 'face', present: true, blendshapes: { ...frame.blendshapes }, landmarks: [] };
+    return {
+      model: 'face',
+      present: true,
+      blendshapes: { ...frame.blendshapes },
+      ...(frame.browRaise !== undefined ? { browRaise: frame.browRaise } : {}),
+      landmarks: [],
+    };
   }
   const gestures = { ...frame.gestures };
   let topGesture: { name: string; score: number } | null = null;

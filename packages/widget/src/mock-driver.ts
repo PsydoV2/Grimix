@@ -68,7 +68,14 @@ export function synthesizeSignals(
     for (const key of FACE_BLENDSHAPES) blendshapes[key] = OFF;
     for (const id of active) for (const key of FACE_KEYS[id] ?? []) blendshapes[key] = ON;
     const face: FaceSignals = present
-      ? { model: 'face', present: true, blendshapes, landmarks: [] }
+      ? {
+          model: 'face',
+          present: true,
+          blendshapes,
+          // Geometric brow signal of @grimix/vision (relative brow lift, 1 = +25 %).
+          browRaise: active.includes('brows_up') ? ON : 0,
+          landmarks: [],
+        }
       : { model: 'face', present: false, blendshapes: {}, landmarks: [] };
     return face;
   }

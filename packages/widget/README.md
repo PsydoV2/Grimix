@@ -63,7 +63,7 @@ retry button that fetches a new challenge.
 
 ## Theming
 
-CSS custom properties `--grimix-accent`, `--grimix-bg`, `--grimix-fg`, `--grimix-radius`, parts
+CSS custom properties `--grimix-accent` (default `#7C5CFF`), `--grimix-bg`, `--grimix-fg`, `--grimix-radius`, `--grimix-font` (default: inherited from the page), parts
 `::part(container)`, `stage`, `video`, `message`, `button`, `alt-button`. Light/dark follows
 `prefers-color-scheme`; `prefers-reduced-motion` disables animations. All styles live in
 `src/styles.ts`.

@@ -15,7 +15,7 @@ export const RAW_KEYS: Readonly<Record<ChallengeId, readonly string[]>> = {
   smile: ['mouthSmileLeft', 'mouthSmileRight'],
   blink_left: ['eyeBlinkLeft', 'eyeBlinkRight'],
   blink_right: ['eyeBlinkRight', 'eyeBlinkLeft'],
-  brows_up: ['browInnerUp', 'browOuterUpLeft', 'browOuterUpRight'],
+  brows_up: ['browRaise', 'browInnerUp', 'browOuterUpLeft', 'browOuterUpRight'],
   mouth_open: ['jawOpen'],
   thumb_up: ['Thumb_Up'],
   victory: ['Victory'],
@@ -128,7 +128,12 @@ export class ValueBars {
         ? signals.blendshapes
         : signals.gestures;
     for (const ref of this.refs) {
-      const v = ref.key === 'pose' ? (evaluation?.value ?? null) : (values?.[ref.key] ?? null);
+      const v =
+        ref.key === 'pose'
+          ? (evaluation?.value ?? null)
+          : ref.key === 'browRaise' && signals?.model === 'face'
+            ? (signals.browRaise ?? null)
+            : (values?.[ref.key] ?? null);
       const shown = values === null || v === null ? 0 : v;
       ref.fill.style.width = `${Math.round(Math.max(0, Math.min(1, shown)) * 100)}%`;
       ref.num.textContent = values === null || v === null ? '–' : v.toFixed(2);
