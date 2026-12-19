@@ -153,9 +153,10 @@ export function GrimixDemo() {
     setMode(next);
   };
 
-  const toggleMock = () => {
+  const chooseInput = (keyboard: boolean) => {
+    if (keyboard === mock) return;
     clearRun();
-    setMock((value) => !value);
+    setMock(keyboard);
   };
 
   const testWithoutCamera = () => {
@@ -193,52 +194,53 @@ export function GrimixDemo() {
           {t.demo.label}
         </h2>
 
-        <div className="controls" role="group" aria-label={t.demo.controls}>
-          <div className="segmented" role="radiogroup" aria-label={t.demo.mode}>
-            {(['captcha', 'speedrun'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={mode === value}
-                className="segmented__option"
-                onClick={() => chooseMode(value)}
-              >
-                {value === 'captcha' ? t.demo.captcha : t.demo.speedrun}
-              </button>
-            ))}
-          </div>
-          <label className="switch" title={t.demo.aiVisionHint}>
-            <input
-              type="checkbox"
-              role="switch"
-              checked={debug}
-              onChange={(event) => setDebug(event.target.checked)}
-              aria-describedby={`${ids}-ai-hint`}
-            />
-            <span className="switch__track" aria-hidden="true" />
-            <span>{t.demo.aiVision}</span>
-          </label>
-          <span className="visually-hidden" id={`${ids}-ai-hint`}>
-            {t.demo.aiVisionHint}
-          </span>
-        </div>
-
-        <div className="actions">
-          <button type="button" className="button" onClick={testWithoutCamera}>
-            {t.demo.noCamera}
-          </button>
-          <button type="button" className="button" aria-pressed={mock} onClick={toggleMock}>
-            {mock ? t.demo.useCamera : t.demo.keyboard}
-          </button>
-        </div>
-
         <div className="card">
-          {mock && (
-            <p className="hint hint--keys" id={`${ids}-keys`}>
-              {t.demo.keyboardHint}
-            </p>
-          )}
+          <div className="card__bar" role="group" aria-label={t.demo.controls}>
+            <div className="segmented" role="radiogroup" aria-label={t.demo.mode}>
+              {(['captcha', 'speedrun'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === value}
+                  className="segmented__option"
+                  onClick={() => chooseMode(value)}
+                >
+                  {value === 'captcha' ? t.demo.captcha : t.demo.speedrun}
+                </button>
+              ))}
+            </div>
+            <div className="card__tools">
+              <div className="segmented" role="radiogroup" aria-label={t.demo.input}>
+                {([false, true] as const).map((keyboard) => (
+                  <button
+                    key={String(keyboard)}
+                    type="button"
+                    role="radio"
+                    aria-checked={mock === keyboard}
+                    className="segmented__option"
+                    onClick={() => chooseInput(keyboard)}
+                  >
+                    {keyboard ? t.demo.keyboard : t.demo.camera}
+                  </button>
+                ))}
+              </div>
+              <label className="switch" title={t.demo.aiVisionHint}>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={debug}
+                  onChange={(event) => setDebug(event.target.checked)}
+                  aria-describedby={`${ids}-ai-hint`}
+                />
+                <span className="switch__track" aria-hidden="true" />
+                <span>{t.demo.aiVision}</span>
+              </label>
+              <span className="visually-hidden" id={`${ids}-ai-hint`}>
+                {t.demo.aiVisionHint}
+              </span>
+            </div>
+          </div>
 
           <form
             className="card__body signup"
@@ -303,6 +305,13 @@ export function GrimixDemo() {
 
           {speedrun && <Leaderboard entries={board} lastRun={lastRun} />}
         </div>
+
+        <p className="demo__foot">
+          <span>{t.demo.noCameraLead}</span>{' '}
+          <button type="button" className="textbutton" onClick={testWithoutCamera}>
+            {t.demo.noCamera}
+          </button>
+        </p>
       </section>
 
       <StatsPanel

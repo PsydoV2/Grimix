@@ -21,10 +21,11 @@ export interface Messages {
     mode: string;
     captcha: string;
     speedrun: string;
-    noCamera: string;
+    input: string;
+    camera: string;
     keyboard: string;
-    useCamera: string;
-    keyboardHint: string;
+    noCameraLead: string;
+    noCamera: string;
     speedrunHint: string;
     loading: string;
   };
@@ -93,8 +94,13 @@ export interface Messages {
   quick: {
     title: string;
     intro: string;
+    tabs: string;
     html: string;
+    htmlNote: string;
     react: string;
+    reactNote: string;
+    verify: string;
+    verifyNote: string;
     docker: string;
     dockerNote: string;
     copy: string;
@@ -145,16 +151,16 @@ const en: Messages = {
     mode: 'Mode',
     captcha: 'Captcha',
     speedrun: 'Speedrun',
+    input: 'Input',
+    camera: 'Camera',
+    keyboard: 'Keyboard',
+    noCameraLead: 'What do people without a camera see?',
     noCamera: 'Test without camera',
-    keyboard: 'Keyboard demo',
-    useCamera: 'Use the camera again',
-    keyboardHint:
-      'Keyboard demo: hold Space for the pose that is asked for, or keys 1–9, 0 and - for a specific one. Same server calls, same token, no camera.',
     speedrunHint: 'Five poses, one stopwatch. Your times stay in this browser and nowhere else.',
     loading: 'Loading the widget…',
   },
   form: {
-    legend: 'A pretend sign-up form',
+    legend: 'Example: sign-up form',
     email: 'Email',
     emailPlaceholder: 'you@example.com',
     submit: 'Sign up',
@@ -274,9 +280,17 @@ const en: Messages = {
   quick: {
     title: 'Quickstart',
     intro: 'One custom element, one tiny server. Works with any framework, or none.',
-    html: 'Plain HTML',
+    tabs: 'Code examples',
+    html: 'HTML',
+    htmlNote:
+      'Drop the element into any form. The browser refuses to submit it until a challenge is solved; the token is sent as grimix-token.',
     react: 'React / Next.js',
-    docker: 'Backend with Docker Compose',
+    reactNote:
+      'Load the widget on the client from your own origin. It is not bundled, because MediaPipe’s dynamic import trips up bundlers.',
+    verify: 'Verify token',
+    verifyNote:
+      'Your backend checks the token once, with the secret, and only accepts the form if success is true.',
+    docker: 'Docker',
     dockerNote:
       'Set GRIMIX_SECRET (32+ characters) and CORS_ORIGIN (your site’s origin) in packages/server/.env first.',
     copy: 'Copy',
@@ -351,17 +365,17 @@ const de: Messages = {
     mode: 'Modus',
     captcha: 'Captcha',
     speedrun: 'Speedrun',
+    input: 'Eingabe',
+    camera: 'Kamera',
+    keyboard: 'Tastatur',
+    noCameraLead: 'Was sehen Menschen ohne Kamera?',
     noCamera: 'Ohne Kamera testen',
-    keyboard: 'Tastatur-Demo',
-    useCamera: 'Wieder die Kamera nutzen',
-    keyboardHint:
-      'Tastatur-Demo: Leertaste gedrückt halten für die gefragte Pose, oder die Tasten 1–9, 0 und - für eine bestimmte. Gleiche Server-Aufrufe, gleiches Token, keine Kamera.',
     speedrunHint:
       'Fünf Posen, eine Stoppuhr. Deine Zeiten bleiben in diesem Browser und nirgends sonst.',
     loading: 'Widget wird geladen…',
   },
   form: {
-    legend: 'Ein Schein-Anmeldeformular',
+    legend: 'Beispiel: Anmeldeformular',
     email: 'E-Mail',
     emailPlaceholder: 'du@example.com',
     submit: 'Anmelden',
@@ -482,9 +496,17 @@ const de: Messages = {
     title: 'Quickstart',
     intro:
       'Ein Custom Element, ein kleiner Server. Funktioniert mit jedem Framework oder ganz ohne.',
-    html: 'Reines HTML',
+    tabs: 'Code-Beispiele',
+    html: 'HTML',
+    htmlNote:
+      'Das Element in ein beliebiges Formular setzen. Der Browser schickt es erst ab, wenn eine Challenge gelöst ist; das Token geht als grimix-token mit.',
     react: 'React / Next.js',
-    docker: 'Backend mit Docker Compose',
+    reactNote:
+      'Das Widget clientseitig von der eigenen Origin laden. Es wird nicht gebündelt, weil der dynamische Import von MediaPipe Bundler stolpern lässt.',
+    verify: 'Token prüfen',
+    verifyNote:
+      'Dein Backend prüft das Token genau einmal mit dem Secret und nimmt das Formular nur bei success: true an.',
+    docker: 'Docker',
     dockerNote:
       'Vorher GRIMIX_SECRET (mindestens 32 Zeichen) und CORS_ORIGIN (Origin deiner Seite) in packages/server/.env setzen.',
     copy: 'Kopieren',
