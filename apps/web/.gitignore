@@ -1,0 +1,5 @@
+next-env.d.ts
+.next/
+out/
+# copied from @grimix/widget/dist by scripts/copy-widget.mjs
+public/grimix/
