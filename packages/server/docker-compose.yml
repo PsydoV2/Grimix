@@ -1,8 +1,13 @@
 # Grimix backend with Docker Compose.
 #
+# Build from this checkout:
 #   cp packages/server/.env.example packages/server/.env   # then set GRIMIX_SECRET and CORS_ORIGIN
 #   docker compose -f packages/server/docker-compose.yml up -d --build
 #   curl http://localhost:3001/health
+#
+# Or on a server without a checkout: copy this file and a filled-in .env into one folder, then
+#   docker compose pull && docker compose up -d
+# (pulls the released image from GHCR; pin a version with e.g. ghcr.io/psydov2/grimix:1.2.3).
 #
 # Behind a reverse proxy (nginx, Caddy, Traefik) set TRUST_PROXY=true in .env and bind the port to
 # localhost only, e.g. GRIMIX_PUBLISH=127.0.0.1:3001.
@@ -15,7 +20,9 @@ services:
     build:
       context: ../..
       dockerfile: packages/server/Dockerfile
-    image: grimix-server:latest
+    # Released by .github/workflows/docker-publish.yml on every vX.Y.Z tag. `--build` builds it
+    # locally from the checkout instead.
+    image: ghcr.io/psydov2/grimix:latest
     container_name: grimix-server
     init: true
     restart: unless-stopped

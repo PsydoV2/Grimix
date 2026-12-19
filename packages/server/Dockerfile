@@ -44,8 +44,8 @@ FROM alpine:${ALPINE_VERSION} AS runtime
 
 LABEL org.opencontainers.image.title="grimix-server" \
       org.opencontainers.image.description="Grimix backend: issues challenges, exchanges solved challenges for one-time tokens and verifies them." \
-      org.opencontainers.image.source="https://github.com/PsydoV2/grimix" \
-      org.opencontainers.image.url="https://github.com/PsydoV2/grimix" \
+      org.opencontainers.image.source="https://github.com/PsydoV2/Grimix" \
+      org.opencontainers.image.url="https://github.com/PsydoV2/Grimix" \
       org.opencontainers.image.licenses="MIT"
 
 # Same unprivileged user as the official Node images (uid/gid 1000).
