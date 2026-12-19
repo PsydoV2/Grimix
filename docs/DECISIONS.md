@@ -56,6 +56,7 @@ One line per decision where the concept left a question open. Newest at the bott
 - **Integration test uses the server's real defaults:** the in-process server keeps `MIN_SOLVE_MS=1500` instead of a low value, so the test proves the demo passes the real timing check (costs ~2 s per solve). Vitest aliases `@grimix/server` and `@grimix/shared` to their sources, so tests need no build.
 - **`--` separator:** pnpm forwards `--` literally to the script, so the CLI drops it before `parseArgs`.
 - **`types: ["node"]`** in the package tsconfigs, because the package has no `@types/*` dependency that would pull Node types in transitively (the server gets them via `@types/express`).
+
 ## WP1 – Vision
 
 - **MediaPipe pinned to 1.5.0** (exact) because the telemetry patch below is tied to that version; pnpm added a `minimumReleaseAgeExclude` entry because 1.5.0 is a very fresh release.
@@ -137,3 +138,9 @@ One line per decision where the concept left a question open. Newest at the bott
 - **`grimix-stats` carries `model` (`face` | `hand`)** (requested by WP4): the landing page no longer guesses the model from its byte size. Stats are only emitted once a model session exists.
 - **Public `useAlternative()` on `<grimix-captcha>`** (requested by WP4): same as the "Use alternative" button; the landing page's "Test without camera" calls it instead of clicking into the shadow DOM.
 - **Not done (WP4 request 2):** no bundler-ignore comments on MediaPipe's dynamic import; serving the widget as a static file (as the landing page does) stays the documented way for Next/Turbopack.
+
+## WP6 – Documentation
+
+- **Root README in English** (German tagline only); it covers pitch to deployment and links the package READMEs for details instead of duplicating every table. The widget attribute table and the server config table are repeated there because they are what integrators need first.
+- **`LICENSE`:** MIT, "Copyright (c) 2026 Sebastian" (concept default). Third-party licenses (MediaPipe + models Apache 2.0, Geist SIL OFL 1.1, runtime deps MIT) are listed in the README; the models are not committed, they are downloaded at build time.
+- **`docs/CONCEPT.md` stays the original concept;** only a short German note at the top points to this file and the README for deviations.

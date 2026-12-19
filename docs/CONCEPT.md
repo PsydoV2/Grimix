@@ -2,6 +2,8 @@
 
 Dec 18, 2026 · @Sebastian
 
+> **Hinweis:** Dieses Dokument ist das ursprüngliche, verbindliche Konzept und bleibt bewusst unverändert. Wo die Umsetzung davon abweicht oder offene Fragen entschieden wurden (z. B. Schrift Geist statt System-Schrift, `404 expired`, zusätzliche Events `grimix-request`/`grimix-speedrun`/`grimix-state`, `useAlternative()`), steht das in [`DECISIONS.md`](DECISIONS.md). Installation, Konfiguration und Betrieb beschreibt das [README](../README.md).
+
 ## Vision & Positionierung
 
 Grimix ist ein verspielter Tech-Showcase: ein Captcha, bei dem man eine Geste oder Grimasse in die Kamera macht, und eine kleine KI erkennt sie live im Browser, auch auf dem Handy. Grimix ist ausdrücklich kein produktiver Bot-Schutz und kein Ersatz für reCAPTCHA, hCaptcha oder Turnstile.
