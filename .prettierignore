@@ -11,3 +11,6 @@ test-results
 *.md
 .claude
 .playwright-mcp
+next-env.d.ts
+**/public/grimix
+**/public/mediapipe
