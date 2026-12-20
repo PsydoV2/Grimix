@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LANG_STORAGE_KEY, parseLang, readStoredLang, storeLang } from '../src/lib/lang';
+import { LEGAL } from '../src/lib/legal';
 import { MESSAGES } from '../src/lib/messages';
 
 /** Every leaf path of an object (functions count as leaves). */
@@ -28,14 +29,20 @@ describe('messages', () => {
   it('uses the agreed headlines and credits', () => {
     expect(MESSAGES.en.hero.title).toBe('What captchas could look like today');
     expect(MESSAGES.de.hero.title).toBe('So könnten Captchas heute aussehen');
-    expect(MESSAGES.en.footer.madeBy).toBe('A fun project by Sebastian');
-    expect(MESSAGES.de.footer.madeBy).toBe('Ein Spaßprojekt von Sebastian');
+    expect(MESSAGES.en.footer.imprint).toBe('Imprint');
+    expect(MESSAGES.de.footer.imprint).toBe('Impressum');
     expect(MESSAGES.en.demo.aiVision).toBe('AI vision');
     expect(MESSAGES.de.demo.aiVision).toBe('KI-Sicht');
   });
   it('formats the last speedrun run with and without a rank', () => {
     expect(MESSAGES.en.board.lastRun('7.4 s', 2)).toContain('rank 2');
     expect(MESSAGES.de.board.lastRun('7,4 s', null)).toContain('7,4 s');
+  });
+});
+
+describe('legal pages', () => {
+  it('has the same structure in en and de', () => {
+    expect(paths(LEGAL.de)).toEqual(paths(LEGAL.en));
   });
 });
 

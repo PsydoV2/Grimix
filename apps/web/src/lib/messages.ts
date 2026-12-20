@@ -17,8 +17,16 @@ export interface Piece extends TitledText {
 
 export interface Messages {
   meta: { title: string; description: string; imageAlt: string };
-  nav: { skip: string; github: string; language: string; sections: string };
-  hero: { lead: string; title: string; lede: string; promise: string };
+  nav: {
+    skip: string;
+    skipContent: string;
+    github: string;
+    language: string;
+    sections: string;
+    links: { how: string; hood: string; quickstart: string; security: string };
+  };
+  hero: { eyebrow: string; lead: string; title: string; lede: string; promise: string };
+  notFound: { title: string; body: string; home: string };
   demo: {
     label: string;
     controls: string;
@@ -116,11 +124,13 @@ export interface Messages {
     outro: string;
   };
   footer: {
-    madeBy: string;
+    nav: string;
+    imprint: string;
+    privacy: string;
     source: string;
     license: string;
     credits: string;
-    privacy: string;
+    promise: string;
   };
 }
 
@@ -134,11 +144,24 @@ const en: Messages = {
   },
   nav: {
     skip: 'Skip to the demo',
+    skipContent: 'Skip to the content',
     github: 'GitHub',
     language: 'Language',
     sections: 'Sections',
+    links: {
+      how: 'How it works',
+      hood: 'Under the hood',
+      quickstart: 'Quickstart',
+      security: 'Security',
+    },
+  },
+  notFound: {
+    title: 'Nothing to recognise here',
+    body: 'This page does not exist. The model looked very closely, it promises.',
+    home: 'Back to the demo',
   },
   hero: {
+    eyebrow: 'Open source · runs on your device',
     lead: 'Grimix:',
     title: 'What captchas could look like today',
     lede: 'Forget traffic lights and blurry crosswalks. Pull a face or make a hand gesture, and a tiny AI model recognises it live in your browser – on a laptop or a mid-range phone.',
@@ -362,11 +385,13 @@ const en: Messages = {
       'So: a fun look at what on-device AI can do today. Please don’t put it in front of your bank.',
   },
   footer: {
-    madeBy: 'A fun project by Sebastian',
+    nav: 'Legal and links',
+    imprint: 'Imprint',
+    privacy: 'Privacy',
     source: 'Source on GitHub',
     license: 'Grimix is MIT licensed.',
     credits: 'MediaPipe and its models: Apache 2.0, by Google. Geist font: SIL Open Font License.',
-    privacy: 'No analytics, no cookies, no third-party requests.',
+    promise: 'No analytics, no cookies, no third-party requests.',
   },
 };
 
@@ -380,11 +405,24 @@ const de: Messages = {
   },
   nav: {
     skip: 'Zur Demo springen',
+    skipContent: 'Zum Inhalt springen',
     github: 'GitHub',
     language: 'Sprache',
     sections: 'Abschnitte',
+    links: {
+      how: 'So funktioniert’s',
+      hood: 'Unter der Haube',
+      quickstart: 'Quickstart',
+      security: 'Sicherheit',
+    },
+  },
+  notFound: {
+    title: 'Hier gibt es nichts zu erkennen',
+    body: 'Diese Seite existiert nicht. Das Modell hat ganz genau hingeschaut, versprochen.',
+    home: 'Zurück zur Demo',
   },
   hero: {
+    eyebrow: 'Open Source · läuft auf deinem Gerät',
     lead: 'Grimix:',
     title: 'So könnten Captchas heute aussehen',
     lede: 'Schluss mit Ampeln und verwaschenen Zebrastreifen. Zieh eine Grimasse oder zeig eine Handgeste, und ein winziges KI-Modell erkennt sie live in deinem Browser – am Laptop oder auf einem Mittelklasse-Handy.',
@@ -608,12 +646,14 @@ const de: Messages = {
       'Also: ein spaßiger Blick darauf, was On-Device-KI heute kann. Bitte nicht vor dein Online-Banking stellen.',
   },
   footer: {
-    madeBy: 'Ein Spaßprojekt von Sebastian',
+    nav: 'Rechtliches und Links',
+    imprint: 'Impressum',
+    privacy: 'Datenschutz',
     source: 'Quellcode auf GitHub',
     license: 'Grimix steht unter der MIT-Lizenz.',
     credits:
       'MediaPipe und die Modelle: Apache 2.0, von Google. Schrift Geist: SIL Open Font License.',
-    privacy: 'Kein Analytics, keine Cookies, keine Anfragen an Dritte.',
+    promise: 'Kein Analytics, keine Cookies, keine Anfragen an Dritte.',
   },
 };
 

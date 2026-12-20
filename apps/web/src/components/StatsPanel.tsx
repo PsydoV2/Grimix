@@ -35,6 +35,7 @@ export function StatsPanel({
   const id = useId();
   const model = stats ? modelFileName(stats.model) : null;
   const live = stats !== null && RUNNING.has(state);
+  const empty = <span className="metrics__empty">–</span>;
 
   return (
     <section className="stats" id="stats" aria-labelledby={`${id}-title`}>
@@ -54,15 +55,15 @@ export function StatsPanel({
       <dl className="metrics">
         <div>
           <dt>{t.stats.fps}</dt>
-          <dd>{stats ? `${formatFps(stats.fps, lang)} FPS` : '–'}</dd>
+          <dd>{stats ? `${formatFps(stats.fps, lang)} FPS` : empty}</dd>
         </div>
         <div>
           <dt>{t.stats.inference}</dt>
-          <dd>{stats ? formatMs(stats.inferenceMs, lang) : '–'}</dd>
+          <dd>{stats ? formatMs(stats.inferenceMs, lang) : empty}</dd>
         </div>
         <div>
           <dt>{t.stats.delegate}</dt>
-          <dd>{stats ? stats.delegate : '–'}</dd>
+          <dd>{stats ? stats.delegate : empty}</dd>
         </div>
         <div>
           <dt>{t.stats.model}</dt>
@@ -74,7 +75,7 @@ export function StatsPanel({
                 <span className="metrics__file">{model}</span> {formatBytes(stats.modelBytes, lang)}
               </>
             ) : (
-              '–'
+              empty
             )}
           </dd>
         </div>

@@ -18,7 +18,14 @@ const LangContext = createContext<LangContextValue>({
   setLang: () => undefined,
 });
 
-export function LangProvider({ children }: { children: ReactNode }) {
+export function LangProvider({
+  children,
+  title,
+}: {
+  children: ReactNode;
+  /** Document title per language; default: the landing page title. */
+  title?: (lang: Lang) => string;
+}) {
   // The static HTML is English; a stored German choice is applied after hydration.
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
 
@@ -32,9 +39,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const t = MESSAGES[lang];
     document.documentElement.lang = lang;
+    if (title) {
+      document.title = title(lang);
+      return;
+    }
     document.title = t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
-  }, [lang]);
+  }, [lang, title]);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
