@@ -206,7 +206,10 @@ export function Quickstart({ highlighted }: { highlighted: Record<SnippetId, str
           aria-labelledby={`${ids}-tab-${active}`}
         >
           <div className="codepanel__head">
-            <span className="codepanel__file">{snippet.file}</span>
+            <span className="codepanel__file">
+              {snippet.file}
+              {snippet.npm && <span className="codepanel__badge">{t.quick.npmSoon}</span>}
+            </span>
             <button type="button" className="codepanel__copy" onClick={() => void onCopy()}>
               <span aria-live="polite">
                 {copy === 'copied'

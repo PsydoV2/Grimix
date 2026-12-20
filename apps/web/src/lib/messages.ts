@@ -100,6 +100,7 @@ export interface Messages {
     glue: string;
     tabs: string;
     steps: Record<SnippetId, { label: string; note: string }>;
+    npmSoon: string;
     more: string;
     moreLink: string;
     copy: string;
@@ -283,17 +284,17 @@ const en: Messages = {
   quick: {
     title: 'Quickstart',
     intro:
-      'A Grimix setup has three parts, and each one lives in a different place. Set them up in this order, about 15 minutes in total.',
+      'A Grimix setup has three parts, and each one lives in a different place. Set them up in this order, about 10 minutes in total.',
     pieces: [
       {
         title: 'Grimix backend',
         where: 'Your server, as a Docker container',
-        body: 'A small service that hands out challenges and one-time tokens. Ready-made image, configured with one .env file.',
+        body: 'A small service that hands out challenges and one-time tokens. Ready-made image, two settings.',
       },
       {
-        title: 'Widget files',
-        where: 'Your website, as static files',
-        body: 'The <grimix-captcha> script, two AI models and the MediaPipe runtime, served from the same domain as your form.',
+        title: 'Widget',
+        where: 'Your form, as an npm component',
+        body: 'npm install @grimix/widget and drop the component into your form. Like any other captcha, nothing else to set up.',
       },
       {
         title: 'Token check',
@@ -306,25 +307,22 @@ const en: Messages = {
     steps: {
       server: {
         label: '1 · Backend',
-        note: 'Runs on your server. Replace https://www.example.com with your website’s address. Put the backend behind HTTPS on its own subdomain (Caddy, nginx or your hosting panel’s proxy to port 3001). Run exactly one container: open challenges live in memory. Update later with docker compose pull && docker compose up -d.',
-      },
-      files: {
-        label: '2 · Widget files',
-        note: 'Build once on your computer, then upload the three folders to the root of your website, next to your own pages. They must be served over HTTPS (the camera needs it). If they cannot go into the root, set assets-base on the element to their folder.',
+        note: 'Four commands on your server. Replace https://www.example.com with your website’s address, then make the backend reachable over HTTPS on a subdomain such as grimix-api.example.com, with any reverse proxy or your hosting panel. That address plus /api is your API URL.',
       },
       html: {
-        label: '3 · Form (HTML)',
-        note: 'Goes into your page. Put the element inside the form and use your API URL from step 1. The browser refuses to submit the form until a challenge is solved; then the token is sent as the field grimix-token. Using a Content-Security-Policy? Allow your API in connect-src and add wasm-unsafe-eval to script-src.',
+        label: '2 · Form (HTML)',
+        note: 'Install the package, import it once and put the element inside your form, with the API URL from step 1. The browser only submits the form once the challenge is solved; the token arrives as the field grimix-token.',
       },
       react: {
-        label: '3 · Form (React)',
-        note: 'The same as the HTML tab, for React and Next.js. The widget files from step 2 go into public/, and the script is loaded on the client from your own domain instead of being bundled, because MediaPipe’s dynamic import trips up bundlers.',
+        label: '2 · Form (React)',
+        note: 'The same as a React component, for React and Next.js. It works like any other form field and sends the token as grimix-token.',
       },
       verify: {
-        label: '4 · Check token',
-        note: 'Goes into your website’s backend, where the form arrives. Each token works once and for 120 seconds. Only accept the form if success is true. The example uses Express; it is a single POST request in any language.',
+        label: '3 · Check token',
+        note: 'Goes into your website’s backend, where the form arrives. Each token works once and for 120 seconds; only accept the form if success is true. The example uses Express; in any language it is a single POST request.',
       },
     },
+    npmSoon: 'npm package coming soon',
     more: 'All options, events, theming and a troubleshooting table:',
     moreLink: 'README on GitHub',
     copy: 'Copy',
@@ -532,17 +530,17 @@ const de: Messages = {
   quick: {
     title: 'Quickstart',
     intro:
-      'Ein Grimix-Setup besteht aus drei Teilen, und jeder lebt an einem anderen Ort. In dieser Reihenfolge einrichten, insgesamt etwa 15 Minuten.',
+      'Ein Grimix-Setup besteht aus drei Teilen, und jeder lebt an einem anderen Ort. In dieser Reihenfolge einrichten, insgesamt etwa 10 Minuten.',
     pieces: [
       {
         title: 'Grimix-Backend',
         where: 'Dein Server, als Docker-Container',
-        body: 'Ein kleiner Dienst, der Challenges und Einmal-Tokens ausgibt. Fertiges Image, konfiguriert über eine einzige .env-Datei.',
+        body: 'Ein kleiner Dienst, der Challenges und Einmal-Tokens ausgibt. Fertiges Image, zwei Einstellungen.',
       },
       {
-        title: 'Widget-Dateien',
-        where: 'Deine Website, als statische Dateien',
-        body: 'Das <grimix-captcha>-Skript, zwei KI-Modelle und die MediaPipe-Runtime, ausgeliefert von derselben Domain wie dein Formular.',
+        title: 'Widget',
+        where: 'Dein Formular, als npm-Komponente',
+        body: 'npm install @grimix/widget und die Komponente ins Formular setzen. Wie bei jedem anderen Captcha, sonst nichts einzurichten.',
       },
       {
         title: 'Token-Prüfung',
@@ -555,25 +553,22 @@ const de: Messages = {
     steps: {
       server: {
         label: '1 · Backend',
-        note: 'Läuft auf deinem Server. https://www.example.com durch die Adresse deiner Website ersetzen. Das Backend per HTTPS auf einer eigenen Subdomain erreichbar machen (Caddy, nginx oder der Proxy deines Hosting-Panels auf Port 3001). Genau ein Container: Offene Challenges liegen im Speicher. Später aktualisieren mit docker compose pull && docker compose up -d.',
-      },
-      files: {
-        label: '2 · Widget-Dateien',
-        note: 'Einmal auf deinem Rechner bauen, dann die drei Ordner ins Hauptverzeichnis deiner Website hochladen, neben deine eigenen Seiten. Sie müssen über HTTPS ausgeliefert werden (die Kamera verlangt das). Wenn sie nicht ins Hauptverzeichnis können, am Element assets-base auf ihren Ordner setzen.',
+        note: 'Vier Befehle auf deinem Server. https://www.example.com durch die Adresse deiner Website ersetzen und das Backend dann per HTTPS auf einer Subdomain wie grimix-api.example.com erreichbar machen, mit einem beliebigen Reverse Proxy oder deinem Hosting-Panel. Diese Adresse plus /api ist deine API-URL.',
       },
       html: {
-        label: '3 · Formular (HTML)',
-        note: 'Kommt in deine Seite. Das Element ins Formular setzen und deine API-URL aus Schritt 1 eintragen. Der Browser schickt das Formular erst ab, wenn eine Challenge gelöst ist; dann geht das Token als Feld grimix-token mit. Du nutzt eine Content-Security-Policy? Deine API in connect-src erlauben und wasm-unsafe-eval zu script-src hinzufügen.',
+        label: '2 · Formular (HTML)',
+        note: 'Paket installieren, einmal importieren und das Element mit der API-URL aus Schritt 1 ins Formular setzen. Der Browser schickt das Formular erst ab, wenn die Challenge gelöst ist; das Token kommt als Feld grimix-token an.',
       },
       react: {
-        label: '3 · Formular (React)',
-        note: 'Dasselbe wie im HTML-Tab, für React und Next.js. Die Widget-Dateien aus Schritt 2 kommen nach public/, und das Skript wird clientseitig von deiner eigenen Domain geladen statt gebündelt, weil der dynamische Import von MediaPipe Bundler stolpern lässt.',
+        label: '2 · Formular (React)',
+        note: 'Dasselbe als React-Komponente, für React und Next.js. Sie verhält sich wie jedes andere Formularfeld und schickt das Token als grimix-token mit.',
       },
       verify: {
-        label: '4 · Token prüfen',
-        note: 'Kommt ins Backend deiner Website, dort wo das Formular ankommt. Jedes Token gilt einmal und 120 Sekunden lang. Das Formular nur bei success: true annehmen. Das Beispiel nutzt Express; in jeder Sprache ist es ein einziger POST-Request.',
+        label: '3 · Token prüfen',
+        note: 'Kommt ins Backend deiner Website, dort wo das Formular ankommt. Jedes Token gilt einmal und 120 Sekunden lang; das Formular nur bei success: true annehmen. Das Beispiel nutzt Express; in jeder Sprache ist es ein einziger POST-Request.',
       },
     },
+    npmSoon: 'npm-Paket folgt in Kürze',
     more: 'Alle Optionen, Events, Theming und eine Tabelle für die Fehlersuche:',
     moreLink: 'README auf GitHub',
     copy: 'Kopieren',
