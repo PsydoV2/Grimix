@@ -21,9 +21,10 @@ export interface Snippet {
 
 const SERVER_SNIPPET = `# On your server, in an empty folder – only Docker needed
 curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
 
-echo "GRIMIX_SECRET=$(openssl rand -hex 32)" >  .env
-echo "CORS_ORIGIN=https://www.example.com"   >> .env
+# Fill in .env: GRIMIX_SECRET (random, 32+ characters, e.g. openssl rand -hex 32)
+# and CORS_ORIGIN (your website, e.g. https://www.example.com). Everything else is optional.
 
 docker compose up -d`;
 

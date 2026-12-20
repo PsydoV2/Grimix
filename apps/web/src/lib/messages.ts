@@ -307,7 +307,7 @@ const en: Messages = {
     steps: {
       server: {
         label: '1 · Backend',
-        note: 'Four commands on your server. Replace https://www.example.com with your website’s address, then make the backend reachable over HTTPS on a subdomain such as grimix-api.example.com, with any reverse proxy or your hosting panel. That address plus /api is your API URL.',
+        note: 'Download two files, fill in the two required values in .env, start. Then make the backend reachable over HTTPS on a subdomain such as grimix-api.example.com, with any reverse proxy or your hosting panel. That address plus /api is your API URL.',
       },
       html: {
         label: '2 · Form (HTML)',
@@ -553,7 +553,7 @@ const de: Messages = {
     steps: {
       server: {
         label: '1 · Backend',
-        note: 'Vier Befehle auf deinem Server. https://www.example.com durch die Adresse deiner Website ersetzen und das Backend dann per HTTPS auf einer Subdomain wie grimix-api.example.com erreichbar machen, mit einem beliebigen Reverse Proxy oder deinem Hosting-Panel. Diese Adresse plus /api ist deine API-URL.',
+        note: 'Zwei Dateien laden, die zwei Pflichtwerte in der .env ausfüllen, starten. Danach das Backend per HTTPS auf einer Subdomain wie grimix-api.example.com erreichbar machen, mit einem beliebigen Reverse Proxy oder deinem Hosting-Panel. Diese Adresse plus /api ist deine API-URL.',
       },
       html: {
         label: '2 · Formular (HTML)',
