@@ -20,7 +20,7 @@ function getHighlighter(): Promise<Highlighter> {
   // JS regex engine instead of Oniguruma: no WASM to load during the build.
   highlighter ??= createHighlighter({
     themes: [THEME],
-    langs: ['html', 'tsx', 'ts', 'yaml'],
+    langs: ['bash', 'html', 'tsx', 'ts'],
     engine: createJavaScriptRegexEngine(),
   });
   return highlighter;

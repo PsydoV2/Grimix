@@ -5,7 +5,6 @@ import type { Lang } from '@grimix/shared';
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { GITHUB_URL } from '@/lib/config';
-import type { Messages } from '@/lib/messages';
 import { SNIPPETS, type SnippetId } from '@/lib/snippets';
 import { FlowDiagram } from './FlowDiagram';
 import { useLang } from './LangProvider';
@@ -112,20 +111,6 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-const TAB_LABEL = {
-  html: (t: Messages) => t.quick.html,
-  react: (t: Messages) => t.quick.react,
-  verify: (t: Messages) => t.quick.verify,
-  docker: (t: Messages) => t.quick.docker,
-} satisfies Record<SnippetId, (t: Messages) => string>;
-
-const TAB_NOTE = {
-  html: (t: Messages) => t.quick.htmlNote,
-  react: (t: Messages) => t.quick.reactNote,
-  verify: (t: Messages) => t.quick.verifyNote,
-  docker: (t: Messages) => t.quick.dockerNote,
-} satisfies Record<SnippetId, (t: Messages) => string>;
-
 /**
  * Tabbed code panel. `highlighted` is HTML that Shiki produced at build time from our own
  * snippets (see lib/highlight.ts), never user input.
@@ -133,7 +118,7 @@ const TAB_NOTE = {
 export function Quickstart({ highlighted }: { highlighted: Record<SnippetId, string> }) {
   const { t } = useLang();
   const ids = useId();
-  const [active, setActive] = useState<SnippetId>('html');
+  const [active, setActive] = useState<SnippetId>('server');
   const [copy, setCopy] = useState<CopyState>('idle');
   const tabRefs = useRef(new Map<SnippetId, HTMLButtonElement>());
   const snippet = SNIPPETS.find((s) => s.id === active) ?? SNIPPETS[0]!;
@@ -177,6 +162,16 @@ export function Quickstart({ highlighted }: { highlighted: Record<SnippetId, str
         <h2 id="quick-title">{t.quick.title}</h2>
         <p>{t.quick.intro}</p>
       </div>
+      <ol className="pieces">
+        {t.quick.pieces.map((piece) => (
+          <li key={piece.title}>
+            <h3>{piece.title}</h3>
+            <p className="pieces__where">{piece.where}</p>
+            <p>{piece.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="quick__glue">{t.quick.glue}</p>
       <div className="codepanel">
         <div
           className="codepanel__tabs"
@@ -200,7 +195,7 @@ export function Quickstart({ highlighted }: { highlighted: Record<SnippetId, str
               className="codepanel__tab"
               onClick={() => select(s.id)}
             >
-              {TAB_LABEL[s.id](t)}
+              {t.quick.steps[s.id].label}
             </button>
           ))}
         </div>
@@ -229,7 +224,13 @@ export function Quickstart({ highlighted }: { highlighted: Record<SnippetId, str
           />
         </div>
       </div>
-      <p className="codepanel__note">{TAB_NOTE[snippet.id](t)}</p>
+      <p className="codepanel__note">{t.quick.steps[snippet.id].note}</p>
+      <p className="codepanel__note">
+        {t.quick.more}{' '}
+        <a href={`${GITHUB_URL}#quickstart`} rel="noopener noreferrer">
+          {t.quick.moreLink}
+        </a>
+      </p>
     </section>
   );
 }

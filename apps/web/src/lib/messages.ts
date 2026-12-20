@@ -3,10 +3,16 @@
  * key in either language is a type error.
  */
 import type { Lang } from '@grimix/shared';
+import type { SnippetId } from './snippets';
 
 export interface TitledText {
   title: string;
   body: string;
+}
+
+/** One part of a Grimix setup in the Quickstart: what it is and where it lives. */
+export interface Piece extends TitledText {
+  where: string;
 }
 
 export interface Messages {
@@ -90,15 +96,12 @@ export interface Messages {
   quick: {
     title: string;
     intro: string;
+    pieces: [Piece, Piece, Piece];
+    glue: string;
     tabs: string;
-    html: string;
-    htmlNote: string;
-    react: string;
-    reactNote: string;
-    verify: string;
-    verifyNote: string;
-    docker: string;
-    dockerNote: string;
+    steps: Record<SnippetId, { label: string; note: string }>;
+    more: string;
+    moreLink: string;
     copy: string;
     copied: string;
     copyFailed: string;
@@ -279,20 +282,51 @@ const en: Messages = {
   },
   quick: {
     title: 'Quickstart',
-    intro: 'One custom element, one tiny server. Works with any framework, or none.',
-    tabs: 'Code examples',
-    html: 'HTML',
-    htmlNote:
-      'Drop the element into any form. The browser refuses to submit it until a challenge is solved; the token is sent as grimix-token.',
-    react: 'React / Next.js',
-    reactNote:
-      'Load the widget on the client from your own origin. It is not bundled, because MediaPipe’s dynamic import trips up bundlers.',
-    verify: 'Verify token',
-    verifyNote:
-      'Your backend checks the token once, with the secret, and only accepts the form if success is true.',
-    docker: 'Docker',
-    dockerNote:
-      'Set GRIMIX_SECRET (32+ characters) and CORS_ORIGIN (your site’s origin) in a .env next to the file first (template: packages/server/.env.example).',
+    intro:
+      'A Grimix setup has three parts, and each one lives in a different place. Set them up in this order, about 15 minutes in total.',
+    pieces: [
+      {
+        title: 'Grimix backend',
+        where: 'Your server, as a Docker container',
+        body: 'A small service that hands out challenges and one-time tokens. Ready-made image, configured with one .env file.',
+      },
+      {
+        title: 'Widget files',
+        where: 'Your website, as static files',
+        body: 'The <grimix-captcha> script, two AI models and the MediaPipe runtime, served from the same domain as your form.',
+      },
+      {
+        title: 'Token check',
+        where: 'Your website’s backend',
+        body: 'A few lines in the code that already handles the form, asking the Grimix backend whether the token is real.',
+      },
+    ],
+    glue: 'Two settings connect everything: CORS_ORIGIN is the address of your website (only it may use the API), and GRIMIX_SECRET is a shared password between the Grimix backend and your backend that never reaches the browser.',
+    tabs: 'Setup steps',
+    steps: {
+      server: {
+        label: '1 · Backend',
+        note: 'Runs on your server. Replace https://www.example.com with your website’s address. Put the backend behind HTTPS on its own subdomain (Caddy, nginx or your hosting panel’s proxy to port 3001). Run exactly one container: open challenges live in memory. Update later with docker compose pull && docker compose up -d.',
+      },
+      files: {
+        label: '2 · Widget files',
+        note: 'Build once on your computer, then upload the three folders to the root of your website, next to your own pages. They must be served over HTTPS (the camera needs it). If they cannot go into the root, set assets-base on the element to their folder.',
+      },
+      html: {
+        label: '3 · Form (HTML)',
+        note: 'Goes into your page. Put the element inside the form and use your API URL from step 1. The browser refuses to submit the form until a challenge is solved; then the token is sent as the field grimix-token. Using a Content-Security-Policy? Allow your API in connect-src and add wasm-unsafe-eval to script-src.',
+      },
+      react: {
+        label: '3 · Form (React)',
+        note: 'The same as the HTML tab, for React and Next.js. The widget files from step 2 go into public/, and the script is loaded on the client from your own domain instead of being bundled, because MediaPipe’s dynamic import trips up bundlers.',
+      },
+      verify: {
+        label: '4 · Check token',
+        note: 'Goes into your website’s backend, where the form arrives. Each token works once and for 120 seconds. Only accept the form if success is true. The example uses Express; it is a single POST request in any language.',
+      },
+    },
+    more: 'All options, events, theming and a troubleshooting table:',
+    moreLink: 'README on GitHub',
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Copy failed',
@@ -498,20 +532,50 @@ const de: Messages = {
   quick: {
     title: 'Quickstart',
     intro:
-      'Ein Custom Element, ein kleiner Server. Funktioniert mit jedem Framework oder ganz ohne.',
-    tabs: 'Code-Beispiele',
-    html: 'HTML',
-    htmlNote:
-      'Das Element in ein beliebiges Formular setzen. Der Browser schickt es erst ab, wenn eine Challenge gelöst ist; das Token geht als grimix-token mit.',
-    react: 'React / Next.js',
-    reactNote:
-      'Das Widget clientseitig von der eigenen Origin laden. Es wird nicht gebündelt, weil der dynamische Import von MediaPipe Bundler stolpern lässt.',
-    verify: 'Token prüfen',
-    verifyNote:
-      'Dein Backend prüft das Token genau einmal mit dem Secret und nimmt das Formular nur bei success: true an.',
-    docker: 'Docker',
-    dockerNote:
-      'Vorher GRIMIX_SECRET (mindestens 32 Zeichen) und CORS_ORIGIN (Origin deiner Seite) in einer .env neben der Datei setzen (Vorlage: packages/server/.env.example).',
+      'Ein Grimix-Setup besteht aus drei Teilen, und jeder lebt an einem anderen Ort. In dieser Reihenfolge einrichten, insgesamt etwa 15 Minuten.',
+    pieces: [
+      {
+        title: 'Grimix-Backend',
+        where: 'Dein Server, als Docker-Container',
+        body: 'Ein kleiner Dienst, der Challenges und Einmal-Tokens ausgibt. Fertiges Image, konfiguriert über eine einzige .env-Datei.',
+      },
+      {
+        title: 'Widget-Dateien',
+        where: 'Deine Website, als statische Dateien',
+        body: 'Das <grimix-captcha>-Skript, zwei KI-Modelle und die MediaPipe-Runtime, ausgeliefert von derselben Domain wie dein Formular.',
+      },
+      {
+        title: 'Token-Prüfung',
+        where: 'Das Backend deiner Website',
+        body: 'Ein paar Zeilen in dem Code, der das Formular ohnehin verarbeitet: Er fragt das Grimix-Backend, ob das Token echt ist.',
+      },
+    ],
+    glue: 'Zwei Einstellungen verbinden alles: CORS_ORIGIN ist die Adresse deiner Website (nur sie darf die API nutzen), und GRIMIX_SECRET ist ein gemeinsames Passwort zwischen Grimix-Backend und deinem Backend, das nie im Browser landet.',
+    tabs: 'Einrichtungsschritte',
+    steps: {
+      server: {
+        label: '1 · Backend',
+        note: 'Läuft auf deinem Server. https://www.example.com durch die Adresse deiner Website ersetzen. Das Backend per HTTPS auf einer eigenen Subdomain erreichbar machen (Caddy, nginx oder der Proxy deines Hosting-Panels auf Port 3001). Genau ein Container: Offene Challenges liegen im Speicher. Später aktualisieren mit docker compose pull && docker compose up -d.',
+      },
+      files: {
+        label: '2 · Widget-Dateien',
+        note: 'Einmal auf deinem Rechner bauen, dann die drei Ordner ins Hauptverzeichnis deiner Website hochladen, neben deine eigenen Seiten. Sie müssen über HTTPS ausgeliefert werden (die Kamera verlangt das). Wenn sie nicht ins Hauptverzeichnis können, am Element assets-base auf ihren Ordner setzen.',
+      },
+      html: {
+        label: '3 · Formular (HTML)',
+        note: 'Kommt in deine Seite. Das Element ins Formular setzen und deine API-URL aus Schritt 1 eintragen. Der Browser schickt das Formular erst ab, wenn eine Challenge gelöst ist; dann geht das Token als Feld grimix-token mit. Du nutzt eine Content-Security-Policy? Deine API in connect-src erlauben und wasm-unsafe-eval zu script-src hinzufügen.',
+      },
+      react: {
+        label: '3 · Formular (React)',
+        note: 'Dasselbe wie im HTML-Tab, für React und Next.js. Die Widget-Dateien aus Schritt 2 kommen nach public/, und das Skript wird clientseitig von deiner eigenen Domain geladen statt gebündelt, weil der dynamische Import von MediaPipe Bundler stolpern lässt.',
+      },
+      verify: {
+        label: '4 · Token prüfen',
+        note: 'Kommt ins Backend deiner Website, dort wo das Formular ankommt. Jedes Token gilt einmal und 120 Sekunden lang. Das Formular nur bei success: true annehmen. Das Beispiel nutzt Express; in jeder Sprache ist es ein einziger POST-Request.',
+      },
+    },
+    more: 'Alle Optionen, Events, Theming und eine Tabelle für die Fehlersuche:',
+    moreLink: 'README auf GitHub',
     copy: 'Kopieren',
     copied: 'Kopiert',
     copyFailed: 'Kopieren fehlgeschlagen',

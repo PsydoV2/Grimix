@@ -1077,6 +1077,56 @@ grimix-captcha {
 
 /* Quickstart */
 
+.pieces {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: piece;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 760px) {
+  .pieces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+.pieces li {
+  counter-increment: piece;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+
+.pieces h3 {
+  font-size: 18px;
+}
+
+.pieces h3::before {
+  content: counter(piece) '. ';
+  color: var(--accent-ink);
+}
+
+.pieces__where {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.pieces p:not(.pieces__where) {
+  color: var(--muted);
+}
+
+.quick__glue {
+  max-width: 70ch;
+  margin-bottom: 28px;
+  color: var(--muted);
+}
+
 .codepanel {
   --code-bg: #0c0a14;
   min-width: 0;
