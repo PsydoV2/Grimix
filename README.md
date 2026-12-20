@@ -13,8 +13,9 @@ form, a bot will get in in about two seconds and twenty lines of code – we eve
 ([`tools/bypass-demo`](tools/bypass-demo)). Read [Security & limitations](#security--limitations)
 before you get ideas.
 
-> **Status: work in progress.** Nothing is published to npm or a container registry yet; you run
-> everything from this repository.
+> **Status: work in progress.** The backend is published as a Docker image
+> (`ghcr.io/psydov2/grimix`); the widget is not on npm yet – you build its files from this
+> repository ([Quickstart](#quickstart)).
 
 ## Features
 
@@ -74,18 +75,55 @@ Every package has its own README with the details; this one gets you from zero t
 
 ## Quickstart
 
+### The three pieces – and where each one goes
+
+Every Grimix setup has exactly three pieces, and they live in three different places:
+
+| #   | Piece              | What it is                                                                      | Where it goes                                                                                                             |
+| --- | ------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Grimix backend** | Small Node service that hands out challenges and one-time tokens                 | A **Docker container** on a server of yours (image `ghcr.io/psydov2/grimix`), reachable over HTTPS                         |
+| 2   | **Widget files**   | The `<grimix-captcha>` JavaScript, the two AI models and the MediaPipe WASM      | **Static files on your website**, served from the same origin as the page with the form                                   |
+| 3   | **Token check**    | About 15 lines of code that ask the Grimix backend "is this token real?"         | **Your website backend** – the code that already handles the form submit                                                  |
+
+```text
+  Browser ──── loads widget files ────▶ your website (static files)          ← piece 2
+     │
+     │  POST /api/challenge, /api/complete
+     ▼
+  Grimix backend (Docker)                                                     ← piece 1
+     ▲
+     │  POST /api/verify  +  Authorization: Bearer GRIMIX_SECRET
+     │
+  your website backend (form handler)                                         ← piece 3
+```
+
+Two settings tie the pieces together. Get these two right and everything else has working
+defaults:
+
+- **`CORS_ORIGIN`** – set in the backend's `.env`. The origin of the page that shows the captcha,
+  e.g. `https://www.example.com`. Only pages from this origin may talk to the API from the browser.
+- **`GRIMIX_SECRET`** – a random string of at least 32 characters. Set in the backend's `.env`
+  **and** in your website backend (same value). It never goes into the browser.
+
+Now pick a path:
+
+- **[A. Try it locally](#a-try-it-locally)** – everything on your machine, nothing to host, 5 minutes.
+- **[B. Add Grimix to your own website](#b-add-grimix-to-your-own-website)** – backend on your
+  server with Docker, widget in your site, token check in your backend.
+
 ### Prerequisites
 
-- **Node.js 24** (current LTS)
-- **pnpm 12** via Corepack: `corepack enable` (the version is pinned in `package.json`)
-- Internet access once for `pnpm install` and the first build (the two MediaPipe models are
-  downloaded from Google's model storage **at build time** and then served by you)
-- Docker – optional, only for running the backend in a container
-- A webcam – optional, there is a keyboard demo
+- **Docker** with Compose v2 (`docker compose …`) – runs the backend.
+- **Node.js 24** and **pnpm 12** (`corepack enable`; the version is pinned in `package.json`) – only
+  needed on the machine where you **build the widget files** (and the landing page), not on the
+  server.
+- Internet access once for `pnpm install` and the first build: the two MediaPipe models are
+  downloaded from Google's model storage **at build time** and from then on served by you.
+- A webcam – optional, there is a keyboard demo.
 
-### 1. Install and build
+### A. Try it locally
 
-From the root of your copy of this repository:
+**1. Build the widget and the landing page.** From the root of your copy of this repository:
 
 ```bash
 corepack enable
@@ -93,63 +131,58 @@ pnpm install
 pnpm build
 ```
 
-`pnpm build` compiles all packages in dependency order, copies the MediaPipe WASM files and
-downloads `face_landmarker.task` (3.8 MB) and `gesture_recognizer.task` (8.4 MB) into
-`apps/web/public/` (cached afterwards), and writes the static landing page to `apps/web/out/`.
+`pnpm build` compiles all packages, copies the MediaPipe WASM files, downloads
+`face_landmarker.task` (3.8 MB) and `gesture_recognizer.task` (8.4 MB) (cached afterwards) and
+writes the static landing page to `apps/web/out/`.
 
-### 2. Start the backend
+**2. Start the backend in Docker.** Create its config file from the template:
 
-The server needs a secret (at least 32 characters) and the origin of the page that embeds the
-widget. Generate a secret with:
+```bash
+cp packages/server/.env.example packages/server/.env
+```
+
+Open `packages/server/.env` and put a random string into `GRIMIX_SECRET=` – for example the output
+of
 
 ```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-Then start it (Git Bash / macOS / Linux):
+`CORS_ORIGIN=http://localhost:3000` in the template is already right for the local landing page.
+Then start the released image and check that it is alive:
 
 ```bash
-GRIMIX_SECRET=<your 32+ char secret> CORS_ORIGIN=http://localhost:3000 pnpm --filter @grimix/server start
-```
-
-PowerShell:
-
-```powershell
-$env:GRIMIX_SECRET = '<your 32+ char secret>'; $env:CORS_ORIGIN = 'http://localhost:3000'
-pnpm --filter @grimix/server start
-```
-
-Or copy `packages/server/.env.example` to `packages/server/.env`, fill it in and run
-`pnpm --filter @grimix/server dev` (watch mode, loads `.env`). Check it is alive:
-
-```bash
+docker compose -f packages/server/docker-compose.yml up -d
 curl http://localhost:3001/health
 # {"status":"ok","uptimeS":3,"version":"0.1.0"}
 ```
 
-### 3. Start the landing page
+> No Docker? `pnpm --filter @grimix/server dev` runs the same backend directly with Node (watch
+> mode, reads the same `packages/server/.env`).
 
-In a second terminal, either the Next.js dev server:
-
-```bash
-pnpm --filter @grimix/web dev
-```
-
-or the production build you just made (`apps/web/out/` is plain static files):
+**3. Start the landing page** in a second terminal:
 
 ```bash
-pnpm --filter @grimix/web start      # = npx serve@14 out -l 3000
+pnpm --filter @grimix/web start      # serves apps/web/out on port 3000
+# or the Next.js dev server with hot reload: pnpm --filter @grimix/web dev
 ```
 
 Open **<http://localhost:3000>** and tick "I'm human". No camera (or no desire to be filmed by your
-own laptop)? Open **<http://localhost:3000/?mock>** or pick _Keyboard_ under _Demo options_: hold `Space` for
-the pose that is asked for.
+own laptop)? Open **<http://localhost:3000/?mock>** or pick _Keyboard_ under _Demo options_: hold
+`Space` for the pose that is asked for.
+
+**4. Stop the backend** when you are done:
+
+```bash
+docker compose -f packages/server/docker-compose.yml down
+```
 
 > If port 3000 is taken, `serve` silently picks a random port – check its output – and you have to
-> add that origin to `CORS_ORIGIN`. The page talks to `http://localhost:3001/api` by default; see
-> `NEXT_PUBLIC_GRIMIX_API_URL` below.
+> add that origin to `CORS_ORIGIN` (then `docker compose … up -d` again). The page talks to
+> `http://localhost:3001/api` by default; see `NEXT_PUBLIC_GRIMIX_API_URL` under
+> [Configuration](#landing-page-appsweb).
 
-### Camera, HTTPS and phones
+#### Camera, HTTPS and phones
 
 Browsers only grant camera access in a **secure context**: `https://` or `localhost`. Opening the
 dev server via your LAN IP over plain HTTP will not work (the widget falls back with
@@ -162,18 +195,209 @@ warning:
 - `pnpm --filter @grimix/widget dev` – the widget in a plain HTML form (port 5174, `/api` proxied
   to the local backend), see [`packages/widget/README.md`](packages/widget/README.md).
 
-### All at once
+`pnpm dev` starts every package's dev server in parallel (backend, vision page, widget example,
+landing page). The backend part needs `packages/server/.env`, otherwise it refuses to start.
 
-`pnpm dev` starts every package's dev server in parallel (server, vision page, widget example,
-landing page). The server part needs `packages/server/.env`, otherwise it refuses to start.
+### B. Add Grimix to your own website
+
+The examples use two made-up addresses – replace them with your own everywhere:
+
+- `https://www.example.com` – **your website**, the page with the form
+- `https://grimix-api.example.com` – **the Grimix backend**, a (sub)domain pointing at your server
+
+#### Step 1 – Run the backend on your server with Docker
+
+On the server you need Docker and nothing else: no checkout of this repository, no Node, no edits
+to the compose file. Create a folder and download two files into it:
+
+```bash
+mkdir -p /opt/grimix && cd /opt/grimix
+curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
+```
+
+Open `.env` and change these four lines (leave the rest as it is):
+
+```dotenv
+# random, at least 32 characters – e.g. the output of: openssl rand -hex 32
+GRIMIX_SECRET=<your secret>
+# origin of the page with the form: scheme + host (+ port), no path, no trailing slash.
+# Several sites: comma-separated, e.g. https://www.example.com,https://example.com
+CORS_ORIGIN=https://www.example.com
+# publish on localhost only – the outside world comes in through the reverse proxy (step 2)
+GRIMIX_PUBLISH=127.0.0.1:3001
+# there is exactly one reverse proxy in front, so trust its X-Forwarded-For header
+TRUST_PROXY=true
+```
+
+Start it and check it:
+
+```bash
+docker compose up -d
+docker compose ps                     # STATUS turns "healthy" after a few seconds
+curl http://127.0.0.1:3001/health     # {"status":"ok",...}
+```
+
+That is the whole backend installation:
+
+```text
+/opt/grimix/
+├── docker-compose.yml   ← downloaded, never edited
+└── .env                 ← your settings (contains the secret – keep it private)
+```
+
+Later: `docker compose pull && docker compose up -d` updates to the latest release
+(`GRIMIX_VERSION=0.1.0` in `.env` pins one); after changing `.env`, `docker compose up -d` applies
+it; `docker compose logs` shows why it does not start.
+
+> **Exactly one container.** Challenges and tokens live in the memory of one process. Several
+> replicas behind a load balancer do not work – instance A does not know the challenge instance B
+> issued. A restart forgets open challenges, which only costs users a retry.
+
+#### Step 2 – Make the backend reachable over HTTPS
+
+Point `grimix-api.example.com` at your server and let your web server terminate TLS and forward to
+the container. nginx:
+
+```nginx
+server {
+  server_name grimix-api.example.com;
+  # listen 443 ssl; ssl_certificate …; – as for any other HTTPS site, e.g. via Let's Encrypt
+
+  location / {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+Caddy is a one-liner: `grimix-api.example.com { reverse_proxy 127.0.0.1:3001 }`. Hosting panels
+such as Plesk have a "proxy to a local port" option or accept the `location` block as additional
+nginx directives. Check from your laptop:
+
+```bash
+curl https://grimix-api.example.com/health
+```
+
+Your **API URL** is now **`https://grimix-api.example.com/api`** – the widget needs it in step 4.
+
+#### Step 3 – Put the widget files on your website
+
+On your development machine (Node + pnpm), in this repository:
+
+```bash
+pnpm install
+pnpm build
+```
+
+Afterwards everything the browser needs is in `apps/web/public/`. Copy these three folders into the
+**web root** of your website (the folder your web server serves as `/`):
+
+```bash
+cp -r apps/web/public/grimix apps/web/public/models apps/web/public/mediapipe /path/to/your/webroot/
+```
+
+Your website then looks like this:
+
+```text
+<web root>/
+├── grimix/
+│   ├── grimix-captcha.js         ← the widget (ES module) – this is what you include
+│   ├── grimix-captcha.iife.js    ← optional loader for a classic <script defer>
+│   └── chunks/                   ← loaded on demand, must stay next to grimix-captcha.js
+├── models/
+│   ├── face_landmarker.task      ← face model (3.8 MB)
+│   └── gesture_recognizer.task   ← hand model (8.4 MB)
+├── mediapipe/
+│   └── wasm/                     ← MediaPipe runtime (vision_wasm_*.js / .wasm)
+├── index.html                    ← your pages, as before
+└── …
+```
+
+- `grimix/` may live in any folder, as long as `chunks/` stays next to `grimix-captcha.js`.
+- `models/` and `mediapipe/` belong side by side. If they are not in the web root, tell the widget
+  where they are with `assets-base`, e.g. `assets-base="/static/"` for `/static/models/…` and
+  `/static/mediapipe/wasm/…`.
+- The site must be served over **HTTPS** (camera), `.wasm` files as `application/wasm` (default in
+  nginx, Apache and Caddy), and a `Permissions-Policy` header – if you send one – must allow the
+  camera (`camera=(self)`, not `camera=()`).
+
+#### Step 4 – Add the captcha to your form
+
+Put the element inside the `<form>` and load the script once per page:
+
+```html
+<form action="/login" method="post">
+  <input type="email" name="email" required />
+
+  <grimix-captcha api-url="https://grimix-api.example.com/api"></grimix-captcha>
+
+  <button type="submit">Log in</button>
+</form>
+
+<script type="module" src="/grimix/grimix-captcha.js"></script>
+```
+
+That is all on the page. The browser refuses to submit the form until the captcha is solved;
+afterwards the form sends an extra field **`grimix-token`** along with `email`. Language, debug
+overlay, theming, events and React / Next.js: see [Embedding the widget](#embedding-the-widget).
+
+If your site sends a **Content-Security-Policy**, it has to allow the API and MediaPipe:
+
+```text
+connect-src 'self' https://grimix-api.example.com;
+script-src  'self' 'wasm-unsafe-eval';
+worker-src  'self' blob:;
+media-src   'self' blob: mediastream:;
+style-src   'self' 'unsafe-inline';
+```
+
+#### Step 5 – Check the token in your website backend
+
+The browser can claim anything, so your form handler has to ask the Grimix backend whether the
+token is real – with the secret from step 1, which your website backend gets as an environment
+variable (`GRIMIX_SECRET`, same value as in `/opt/grimix/.env`):
+
+```ts
+// in your form handler, e.g. POST /login (Node 18+)
+const res = await fetch('https://grimix-api.example.com/api/verify', {
+  method: 'POST',
+  headers: { Authorization: `Bearer ${process.env.GRIMIX_SECRET}`, 'Content-Type': 'application/json' },
+  body: JSON.stringify({ token: req.body['grimix-token'] }),
+});
+const { success } = await res.json();
+if (!success) return res.status(400).send('Captcha not solved'); // missing, expired or already used
+// … go on with the login as usual
+```
+
+Each token works **once** and for 120 s. curl, error codes and a typed version:
+[Verify the token on your backend](#verify-the-token-on-your-backend).
+
+#### When it does not work
+
+| Symptom                                                         | Likely cause and fix                                                                                                      |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `docker compose up` stops with "set GRIMIX_SECRET …"            | `.env` is not next to `docker-compose.yml`, or `GRIMIX_SECRET` / `CORS_ORIGIN` is empty                                   |
+| Container keeps restarting                                      | `docker compose logs` – usually the secret is shorter than 32 characters or `CORS_ORIGIN` is not a valid origin           |
+| Widget shows a network error, browser console says "CORS"       | `CORS_ORIGIN` does not match the page's origin exactly (`https` vs `http`, `www.` or not, port, trailing `/`)             |
+| Widget says the camera is not supported, never asks for it      | Page is not on HTTPS, or a `Permissions-Policy` header blocks `camera`                                                    |
+| 404 for `/models/…` or `/mediapipe/wasm/…` in the network tab   | Folders not in the web root – copy them there or set `assets-base`                                                        |
+| Console reports a CSP violation                                 | Add the directives from step 4 to your policy                                                                             |
+| `/api/verify` answers `401`                                     | Your website backend uses a different `GRIMIX_SECRET` than the Grimix backend                                             |
+| `/api/verify` answers `success: false`                          | `reason` says why: `used` (verified twice), `expired` (older than 120 s), `invalid` (unknown token)                   |
+| All visitors get `429` at the same time                         | Behind a proxy without `TRUST_PROXY=true`, so everyone shares the proxy's IP                                              |
 
 ## Embedding the widget
 
 ### Plain HTML
 
-Serve the widget's `dist/` folder (incl. `chunks/`) and the assets (`models/`,
-`mediapipe/wasm/`) from your own origin. `node packages/vision/scripts/fetch-assets.mjs <publicDir>`
-puts the assets in place; `packages/widget/dist` is the widget.
+Which files go where is described in [Quickstart B, step 3](#step-3--put-the-widget-files-on-your-website):
+`grimix/` (the widget incl. `chunks/`), `models/` and `mediapipe/wasm/` on your own origin. Without
+a full `pnpm build`, `pnpm --filter @grimix/widget... build` builds just the widget
+(`packages/widget/dist`) and `node packages/vision/scripts/fetch-assets.mjs <webroot>` puts
+`models/` and `mediapipe/wasm/` in place.
 
 ```html
 <form action="/login" method="post">
@@ -323,21 +547,11 @@ Every release tag `vX.Y.Z` builds the backend image and pushes it to
 docker pull ghcr.io/psydov2/grimix:latest
 ```
 
-On a server you need neither a checkout nor edits to the compose file: download it and the
-`.env` template, set the two required values, start.
-
-```bash
-mkdir grimix && cd grimix
-curl -fsSLO https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/docker-compose.yml
-curl -fsSL -o .env https://raw.githubusercontent.com/PsydoV2/Grimix/main/packages/server/.env.example
-# in .env: GRIMIX_SECRET (32+ chars) and CORS_ORIGIN (your site's origin)
-docker compose up -d
-docker compose pull && docker compose up -d   # later: update to the latest release
-```
-
-Everything else is optional in the same `.env`: `GRIMIX_PUBLISH` (host port, e.g.
-`127.0.0.1:3001` behind a proxy, together with `TRUST_PROXY=true`) and `GRIMIX_VERSION` (pin a
-release such as `0.1.0`).
+Setting it up on a server with Docker Compose (two downloaded files, four lines in `.env`) is
+walked through step by step in
+[Quickstart B, step 1](#step-1--run-the-backend-on-your-server-with-docker). Besides the values
+shown there, `.env` takes every variable from [Configuration](#backend-packagesserver) plus
+`GRIMIX_VERSION` (pin a release such as `0.1.0`).
 
 ### Backend with Docker / Docker Compose (local build)
 
